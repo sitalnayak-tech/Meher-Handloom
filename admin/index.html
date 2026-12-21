@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Overview — Meher Handloom Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    /** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary-navy': '#17243A',
+            'on-primary-navy': '#FFFFFF',
+            'navy-hover': '#243147',
+            'navy-border': '#2A3952',
+            'navy-muted': '#9FABC7',
+            'main-background': '#F4F6FA',
+            'card-background': '#FFFFFF',
+            'surface-subtle': '#F9FAFB',
+            'primary-blue': '#3B82F6',
+            'primary-action': '#2563EB',
+            'on-primary-action': '#FFFFFF',
+            'accent-teal': '#16A085',
+            'main-text': '#1F2937',
+            'secondary-text': '#6B7280',
+            'muted-text': '#9CA3AF',
+            'border': '#E5E7EB',
+            'border-strong': '#D1D5DB',
+            'info-bg': '#EFF6FF',
+            'on-info-bg': '#1E40AF',
+            'success-bg': '#ECFDF5',
+            'on-success-bg': '#065F46',
+            'warning-bg': '#FFFBEB',
+            'on-warning-bg': '#92400E',
+            'error-bg': '#FEF2F2',
+            'on-error-bg': '#991B1B',
+            'neutral-bg': '#F3F4F6',
+            'on-neutral-bg': '#374151',
+            'chart-indigo': '#6366F1',
+            'chart-amber': '#F59E0B',
+            'chart-rose': '#EF4444',
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '8px',
+            'md': '10px',
+            'lg': '12px',
+            'full': '9999px',
+          },
+          spacing: {
+            'xs': '4px',
+            'sm': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '20px',
+            '2xl': '24px',
+            '3xl': '32px',
+          },
+          fontFamily: {
+            'headline': ['"Inter"', 'sans-serif'],
+            'title': ['"Inter"', 'sans-serif'],
+            'metric': ['"Inter"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+            'caption': ['"Inter"', 'sans-serif'],
+          },
+          fontSize: {
+            'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.02em', fontWeight: '700' }],
+            'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.015em', fontWeight: '600' }],
+            'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.01em', fontWeight: '600' }],
+            'metric-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.025em', fontWeight: '700' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+            'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+            'caption-xs': ['11px', { lineHeight: '16px', letterSpacing: '0.04em', fontWeight: '600' }],
+          },
+          transitionDuration: {
+            'state-change': '150ms',
+            'surface-enter': '320ms',
+            'chart-draw': '500ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+            'chart-draw': 'cubic-bezier(0.22, 1, 0.36, 1)',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-section {
+      animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .delay-1 { animation-delay: 0.03s; }
+    .delay-2 { animation-delay: 0.07s; }
+    .delay-3 { animation-delay: 0.11s; }
+    .delay-4 { animation-delay: 0.15s; }
+    .delay-5 { animation-delay: 0.19s; }
+    .delay-6 { animation-delay: 0.23s; }
+
+    .donut-segment {
+      transition: stroke-width 150ms ease-out, opacity 150ms ease-out;
+      cursor: pointer;
+    }
+    .donut-segment:hover {
+      opacity: 0.85;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-section {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .animate-pulse {
+        animation: none !important;
+      }
+      .animate-spin {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-main-background text-main-text font-body">
+
+  <div class="min-h-screen flex bg-main-background">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-primary-navy/50 z-40 lg:hidden hidden transition-opacity" aria-hidden="true"></div>
+
+    <!-- Fixed Left Sidebar -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 min-h-screen bg-primary-navy text-on-primary-navy flex flex-col justify-between border-r border-navy-border transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
+      <!-- Top Brand + Nav -->
+      <div>
+        <!-- Brand Header with Exact Original Logo -->
+        <div class="px-xl py-lg border-b border-navy-border flex items-center justify-between gap-md">
+          <a href="index.html" class="flex flex-col items-start gap-xs focus:outline-none">
+            <div class="rounded-lg bg-white/95 px-md py-xs inline-flex items-center justify-center shadow-sm">
+              <img src="../frontend/assets/images/logo/meher-handloom-logo.svg" alt="Meher Handloom" class="h-9 w-auto object-contain">
+            </div>
+            <span class="font-caption text-caption-xs uppercase tracking-wider text-navy-muted pl-xs">Admin Panel</span>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden p-xs rounded text-navy-muted hover:text-on-primary-navy hover:bg-navy-hover transition-colors">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Admin Navigation" class="px-md py-lg flex flex-col gap-xs">
+          <a href="index.html" aria-current="page" class="relative flex items-center gap-md px-md py-sm rounded bg-navy-hover text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <span class="absolute left-0 top-1.5 bottom-1.5 w-1 rounded-r bg-primary-blue" aria-hidden="true"></span>
+            <i data-lucide="layout-dashboard" class="w-4 h-4 text-primary-blue shrink-0" aria-hidden="true"></i>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="products.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="package" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Products</span>
+          </a>
+
+          <a href="orders.html" class="flex items-center justify-between px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <span class="flex items-center gap-md">
+              <i data-lucide="shopping-bag" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span>Orders</span>
+            </span>
+            <span id="sidebar-pending-orders" hidden class="px-sm py-0.5 rounded-full bg-primary-action text-on-primary-action font-caption text-caption-xs tabular-nums">0</span>
+          </a>
+
+          <a href="customers.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="users" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Customers</span>
+          </a>
+
+          <a href="memberships.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="award" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Membership</span>
+          </a>
+
+          <a href="suggestions.html" class="flex items-center justify-between px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <span class="flex items-center gap-md">
+              <i data-lucide="message-square" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span>Suggestions</span>
+            </span>
+            <span id="sidebar-new-suggestions" hidden class="px-sm py-0.5 rounded-full bg-navy-hover text-navy-muted font-caption text-caption-xs tabular-nums">0</span>
+          </a>
+
+          <a href="banners.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="image" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Banners</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Account Actions -->
+      <div class="px-md py-lg border-t border-navy-border flex flex-col gap-xs">
+        <a href="profile.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+          <i data-lucide="user-cog" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span>Admin Profile</span>
+        </a>
+        <button type="button" data-logout-btn class="w-full text-left flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+          <i data-lucide="log-out" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 lg:pl-64 flex flex-col min-w-0">
+      <!-- Top Navigation Bar -->
+      <header class="sticky top-0 z-30 bg-card-background border-b border-border px-lg sm:px-2xl py-md">
+        <div class="flex flex-wrap items-center justify-between gap-lg">
+          <!-- Left: Mobile Toggle + Page Title & Welcome -->
+          <div class="flex items-center gap-md">
+            <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border text-main-text hover:bg-surface-subtle transition-colors">
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+            <div>
+              <h1 class="font-headline text-headline-lg text-main-text">Dashboard Overview</h1>
+              <div class="flex flex-wrap items-center gap-sm text-secondary-text">
+                <span id="welcome-msg" class="font-body text-body-sm">Welcome back, Admin!</span>
+                <span class="text-border-strong" aria-hidden="true">&bull;</span>
+                <time id="current-date" class="font-body text-body-sm tabular-nums"></time>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Search, Refresh, Notifications, Profile Dropdown -->
+          <div class="flex items-center gap-sm sm:gap-md">
+            <!-- Search Bar -->
+            <div class="relative hidden md:block w-60 xl:w-72">
+              <i data-lucide="search" class="w-4 h-4 text-muted-text absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+              <input id="dashboard-search" type="search" aria-label="Search recent orders" placeholder="Search orders, products, customers..." class="w-full pl-9 pr-md py-sm rounded bg-surface-subtle border border-border text-body-sm font-body text-main-text placeholder:text-muted-text focus:outline-none focus:bg-card-background focus:border-primary-blue focus:ring-1 focus:ring-primary-blue transition-colors">
+            </div>
+
+            <!-- Refresh Button -->
+            <button id="refresh-btn" type="button" aria-label="Refresh dashboard data" title="Refresh data" class="inline-flex items-center justify-center w-9 h-9 rounded bg-card-background text-secondary-text border border-border hover:bg-surface-subtle hover:text-main-text transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+              <i id="refresh-icon" data-lucide="refresh-cw" class="w-4 h-4"></i>
+            </button>
+
+            <!-- Notification Bell -->
+            <div class="relative">
+              <button id="notif-btn" type="button" aria-label="Notifications" aria-expanded="false" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-card-background text-secondary-text border border-border hover:bg-surface-subtle hover:text-main-text transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+                <i data-lucide="bell" class="w-4 h-4"></i>
+                <span id="notif-dot" hidden class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary-blue ring-2 ring-card-background"></span>
+              </button>
+
+              <!-- Notification Dropdown -->
+              <div id="notif-menu" hidden class="absolute right-0 mt-sm w-80 bg-card-background border border-border rounded-lg shadow-lg z-40 py-sm">
+                <div class="px-lg py-sm border-b border-border flex items-center justify-between">
+                  <span class="font-title text-title-md text-main-text">Notifications</span>
+                  <span id="notif-count-badge" class="font-label text-label-sm text-primary-action">0 alerts</span>
+                </div>
+                <div id="notif-list" class="divide-y divide-border max-h-80 overflow-y-auto">
+                  <div class="px-lg py-md text-body-sm text-secondary-text">Loading alerts...</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Admin Profile Dropdown -->
+            <div class="relative">
+              <button id="profile-btn" type="button" aria-expanded="false" class="flex items-center gap-sm pl-xs pr-sm py-xs rounded border border-transparent hover:bg-surface-subtle hover:border-border transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+                <span id="admin-avatar-initials" class="w-8 h-8 rounded-full bg-primary-navy text-on-primary-navy text-label-sm font-label flex items-center justify-center border border-border shrink-0">MH</span>
+                <div class="hidden sm:flex flex-col items-start text-left">
+                  <span id="admin-display-name" class="font-label text-label-md text-main-text leading-tight">Admin</span>
+                  <span id="admin-display-role" class="font-label text-label-sm text-secondary-text leading-tight">Administrator</span>
+                </div>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-secondary-text hidden sm:block" aria-hidden="true"></i>
+              </button>
+
+              <!-- Profile Dropdown Menu -->
+              <div id="profile-menu" hidden class="absolute right-0 mt-sm w-48 bg-card-background border border-border rounded-lg shadow-lg z-40 py-xs">
+                <a href="profile.html" class="flex items-center gap-sm px-lg py-sm text-body-sm font-body text-main-text hover:bg-surface-subtle transition-colors">
+                  <i data-lucide="user-cog" class="w-4 h-4 text-secondary-text" aria-hidden="true"></i>
+                  <span>Admin Profile</span>
+                </a>
+                <div class="my-xs border-t border-border"></div>
+                <button type="button" data-logout-btn class="w-full text-left flex items-center gap-sm px-lg py-sm text-body-sm font-body text-on-error-bg hover:bg-error-bg transition-colors">
+                  <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+                  <span>Logout</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Dashboard Content -->
+      <main class="flex-1 p-lg sm:p-2xl flex flex-col gap-2xl max-w-[1440px] w-full mx-auto">
+
+        <!-- Error Alert Banner -->
+        <div id="dashboard-error" hidden role="alert" class="bg-error-bg border border-chart-rose/30 text-on-error-bg rounded-lg px-lg py-md flex items-center justify-between gap-md">
+          <div class="flex items-center gap-sm text-body-sm">
+            <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+            <span id="dashboard-error-text">Unable to load dashboard metrics.</span>
+          </div>
+          <button id="retry-btn" type="button" class="px-md py-xs rounded bg-card-background border border-border text-label-sm font-label text-main-text hover:bg-surface-subtle transition-colors">Retry</button>
+        </div>
+
+        <!-- Section B: Four Business KPI Cards -->
+        <section aria-label="Key Performance Indicators" class="animate-section delay-1 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-lg items-stretch">
+          <!-- KPI 1: Total Revenue -->
+          <article class="h-full bg-card-background border border-border rounded-lg p-xl shadow-sm hover:border-border-strong hover:shadow-md transition-all duration-state-change ease-state-change flex flex-col justify-between gap-md">
+            <div class="flex items-center justify-between gap-md">
+              <span class="font-label text-label-md text-secondary-text">Total Revenue</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-info-bg text-primary-action shrink-0">
+                <i data-lucide="indian-rupee" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </div>
+            <div class="flex items-end justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <p id="kpi-revenue" class="font-metric text-metric-lg text-main-text tabular-nums"><span class="inline-block h-7 w-28 rounded bg-neutral-bg animate-pulse"></span></p>
+                <div id="kpi-revenue-sub" class="flex items-center gap-xs flex-wrap text-label-sm text-secondary-text"></div>
+              </div>
+              <svg id="kpi-revenue-spark" viewBox="0 0 64 28" class="w-14 h-7 shrink-0" aria-hidden="true">
+                <path id="kpi-revenue-spark-path" d="M2 22 L62 22" fill="none" stroke="#16A085" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </article>
+
+          <!-- KPI 2: Total Orders -->
+          <article class="h-full bg-card-background border border-border rounded-lg p-xl shadow-sm hover:border-border-strong hover:shadow-md transition-all duration-state-change ease-state-change flex flex-col justify-between gap-md">
+            <div class="flex items-center justify-between gap-md">
+              <span class="font-label text-label-md text-secondary-text">Total Orders</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-info-bg text-primary-action shrink-0">
+                <i data-lucide="shopping-cart" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <p id="kpi-orders" class="font-metric text-metric-lg text-main-text tabular-nums"><span class="inline-block h-7 w-20 rounded bg-neutral-bg animate-pulse"></span></p>
+              <div id="kpi-orders-sub" class="flex items-center gap-xs flex-wrap text-label-sm text-secondary-text"></div>
+            </div>
+          </article>
+
+          <!-- KPI 3: Registered Customers -->
+          <article class="h-full bg-card-background border border-border rounded-lg p-xl shadow-sm hover:border-border-strong hover:shadow-md transition-all duration-state-change ease-state-change flex flex-col justify-between gap-md">
+            <div class="flex items-center justify-between gap-md">
+              <span class="font-label text-label-md text-secondary-text">Registered Customers</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-success-bg text-on-success-bg shrink-0">
+                <i data-lucide="users" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <p id="kpi-customers" class="font-metric text-metric-lg text-main-text tabular-nums"><span class="inline-block h-7 w-20 rounded bg-neutral-bg animate-pulse"></span></p>
+              <div id="kpi-customers-sub" class="flex items-center gap-xs flex-wrap text-label-sm text-secondary-text"></div>
+            </div>
+          </article>
+
+          <!-- KPI 4: Active Memberships -->
+          <article class="h-full bg-card-background border border-border rounded-lg p-xl shadow-sm hover:border-border-strong hover:shadow-md transition-all duration-state-change ease-state-change flex flex-col justify-between gap-md">
+            <div class="flex items-center justify-between gap-md">
+              <span class="font-label text-label-md text-secondary-text">Active Memberships</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-info-bg text-primary-action shrink-0">
+                <i data-lucide="award" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <p id="kpi-members" class="font-metric text-metric-lg text-main-text tabular-nums"><span class="inline-block h-7 w-20 rounded bg-neutral-bg animate-pulse"></span></p>
+              <div id="kpi-members-sub" class="flex items-center gap-xs flex-wrap text-label-sm text-secondary-text"></div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Section C: Sales Analytics -->
+        <section aria-label="Sales Analytics" class="animate-section delay-2 bg-card-background border border-border rounded-lg p-xl shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-lg mb-xl">
+            <div class="flex flex-col gap-xs">
+              <h2 class="font-headline text-headline-md text-main-text">Sales Analytics</h2>
+              <p class="font-body text-body-sm text-secondary-text">Revenue performance and order volume across Sambalpuri collections</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-xl">
+              <!-- Summary Metrics -->
+              <div class="flex flex-wrap items-center gap-lg">
+                <div>
+                  <span class="block font-label text-label-sm text-secondary-text">Total sales</span>
+                  <span id="sales-total-revenue" class="font-title text-title-md text-main-text tabular-nums">—</span>
+                </div>
+                <div class="h-8 w-px bg-border" aria-hidden="true"></div>
+                <div>
+                  <span class="block font-label text-label-sm text-secondary-text">Total orders</span>
+                  <span id="sales-total-orders" class="font-title text-title-md text-main-text tabular-nums">—</span>
+                </div>
+                <div class="h-8 w-px bg-border" aria-hidden="true"></div>
+                <div>
+                  <span class="block font-label text-label-sm text-secondary-text">Average order value</span>
+                  <span id="sales-avg-order" class="font-title text-title-md text-main-text tabular-nums">—</span>
+                </div>
+              </div>
+
+              <!-- Timeframe Filter -->
+              <div role="tablist" aria-label="Sales timeframe" class="inline-flex items-center p-xs rounded bg-surface-subtle border border-border gap-xs">
+                <button type="button" role="tab" aria-selected="true" data-period="daily" class="sales-tab px-md py-xs rounded bg-card-background text-main-text shadow-sm font-label text-label-sm transition-colors">Daily</button>
+                <button type="button" role="tab" aria-selected="false" data-period="weekly" class="sales-tab px-md py-xs rounded font-label text-label-sm text-secondary-text hover:text-main-text transition-colors">Weekly</button>
+                <button type="button" role="tab" aria-selected="false" data-period="monthly" class="sales-tab px-md py-xs rounded font-label text-label-sm text-secondary-text hover:text-main-text transition-colors">Monthly</button>
+                <button type="button" role="tab" aria-selected="false" data-period="yearly" class="sales-tab px-md py-xs rounded font-label text-label-sm text-secondary-text hover:text-main-text transition-colors">Yearly</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive SVG Area Chart -->
+          <div class="relative w-full" id="sales-chart-wrapper">
+            <div id="sales-chart-empty" hidden class="h-64 flex flex-col items-center justify-center text-secondary-text gap-xs border border-dashed border-border rounded-lg bg-surface-subtle">
+              <i data-lucide="bar-chart-2" class="w-8 h-8 text-muted-text"></i>
+              <p class="font-label text-label-md text-main-text">No sales recorded for this timeframe</p>
+              <p class="font-body text-body-sm text-secondary-text">Switch timeframe or check back when new orders arrive.</p>
+            </div>
+
+            <svg id="sales-chart-svg" viewBox="0 0 920 260" class="w-full h-64 overflow-visible" role="img" aria-label="Revenue trend area chart">
+              <defs>
+                <linearGradient id="revenueAreaFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.18"></stop>
+                  <stop offset="100%" stop-color="#3B82F6" stop-opacity="0.01"></stop>
+                </linearGradient>
+              </defs>
+              <g id="sales-grid" font-family="Inter, sans-serif" font-size="11"></g>
+              <path id="sales-area-path" fill="url(#revenueAreaFill)" d=""></path>
+              <path id="sales-line-path" fill="none" stroke="#3B82F6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d=""></path>
+              <line id="sales-hover-line" x1="0" y1="20" x2="0" y2="220" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 4" hidden></line>
+              <g id="sales-points"></g>
+              <g id="sales-x-labels" font-family="Inter, sans-serif" font-size="11"></g>
+            </svg>
+
+            <!-- Floating Tooltip -->
+            <div id="sales-tooltip" hidden class="pointer-events-none absolute z-20 bg-primary-navy text-on-primary-navy rounded px-md py-sm shadow-lg text-label-sm font-label whitespace-nowrap">
+              <div id="tooltip-date" class="text-navy-muted text-caption-xs mb-0.5"></div>
+              <div id="tooltip-rev" class="font-semibold tabular-nums"></div>
+              <div id="tooltip-ord" class="text-navy-muted text-label-sm tabular-nums"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section D: Business Analytics (Three Donut Charts) -->
+        <section aria-label="Business Analytics" class="animate-section delay-3 grid grid-cols-1 lg:grid-cols-3 gap-lg items-stretch">
+          <!-- Chart A: Order Status Distribution -->
+          <article class="h-full bg-card-background border border-border rounded-lg p-xl shadow-sm flex flex-col justify-between gap-lg">
+            <div class="flex items-center justify-between gap-md">
+              <h2 class="font-title text-title-md text-main-text">Order Status Distribution</h2>
+              <span id="status-chart-badge" class="font-label text-label-sm text-secondary-text tabular-nums">0 orders</span>
+            </div>
+
+            <div class="flex items-center justify-center relative py-sm">
+              <svg viewBox="0 0 160 160" class="w-40 h-40 -rotate-90" role="img" aria-label="Order Status Distribution Donut Chart">
+                <circle cx="80" cy="80" r="60" fill="none" stroke="#F3F4F6" stroke-width="20"></circle>
+                <g id="donut-order-status"></g>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                <span id="status-chart-total" class="font-headline text-headline-md text-main-text tabular-nums">0</span>
+                <span class="font-label text-label-sm text-secondary-text">Orders</span>
+              </div>
+              <div id="tooltip-order-status" hidden class="pointer-events-none absolute -top-2 bg-primary-navy text-on-primary-navy px-sm py-xs rounded text-label-sm font-label shadow-md whitespace-nowrap tabular-nums"></div>
+            </div>
+
+            <div id="legend-order-status" class="grid grid-cols-2 gap-x-md gap-y-xs pt-sm border-t border-border"></div>
+          </article>
+
+          <!-- Chart B: Product Category Distribution -->
+          <article class="h-full bg-card-background border border-border rounded-lg p-xl shadow-sm flex flex-col justify-between gap-lg">
+            <div class="flex items-center justify-between gap-md">
+              <h2 class="font-title text-title-md text-main-text">Product Category Distribution</h2>
+              <span class="font-label text-label-sm text-secondary-text">Units sold</span>
+            </div>
+
+            <div class="flex items-center justify-center relative py-sm">
+              <svg viewBox="0 0 160 160" class="w-40 h-40 -rotate-90" role="img" aria-label="Product Category Distribution Donut Chart">
+                <circle cx="80" cy="80" r="60" fill="none" stroke="#F3F4F6" stroke-width="20"></circle>
+                <g id="donut-category"></g>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                <span id="category-chart-total" class="font-headline text-headline-md text-main-text tabular-nums">0</span>
+                <span class="font-label text-label-sm text-secondary-text">Units</span>
+              </div>
+              <div id="tooltip-category" hidden class="pointer-events-none absolute -top-2 bg-primary-navy text-on-primary-navy px-sm py-xs rounded text-label-sm font-label shadow-md whitespace-nowrap tabular-nums"></div>
+            </div>
+
+            <div id="legend-category" class="flex flex-col gap-sm pt-sm border-t border-border"></div>
+          </article>
+
+          <!-- Chart C: Payment Method Distribution -->
+          <article class="h-full bg-card-background border border-border rounded-lg p-xl shadow-sm flex flex-col justify-between gap-lg">
+            <div class="flex items-center justify-between gap-md">
+              <h2 class="font-title text-title-md text-main-text">Payment Method Distribution</h2>
+              <span class="font-label text-label-sm text-secondary-text">Share</span>
+            </div>
+
+            <div class="flex items-center justify-center relative py-sm">
+              <svg viewBox="0 0 160 160" class="w-40 h-40 -rotate-90" role="img" aria-label="Payment Method Distribution Donut Chart">
+                <circle cx="80" cy="80" r="60" fill="none" stroke="#F3F4F6" stroke-width="20"></circle>
+                <g id="donut-payment"></g>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                <span id="payment-chart-total" class="font-headline text-headline-md text-main-text tabular-nums">₹0</span>
+                <span class="font-label text-label-sm text-secondary-text">Processed</span>
+              </div>
+              <div id="tooltip-payment" hidden class="pointer-events-none absolute -top-2 bg-primary-navy text-on-primary-navy px-sm py-xs rounded text-label-sm font-label shadow-md whitespace-nowrap tabular-nums"></div>
+            </div>
+
+            <div id="legend-payment" class="grid grid-cols-2 gap-x-md gap-y-xs pt-sm border-t border-border"></div>
+          </article>
+        </section>
+
+        <!-- Section E: Recent Orders Table -->
+        <section aria-label="Recent Orders" class="animate-section delay-4 bg-card-background border border-border rounded-lg shadow-sm overflow-hidden">
+          <div class="px-xl py-lg border-b border-border flex flex-wrap items-center justify-between gap-md">
+            <div>
+              <h2 class="font-headline text-headline-md text-main-text">Recent Orders</h2>
+              <p class="font-body text-body-sm text-secondary-text">Latest customer purchases requiring fulfillment or tracking</p>
+            </div>
+            <a href="orders.html" class="inline-flex items-center gap-xs font-label text-label-md text-primary-action hover:underline">
+              <span>View All Orders</span>
+              <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <div class="w-full overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-subtle border-b border-border">
+                  <th scope="col" class="px-lg py-md font-caption text-caption-xs uppercase text-secondary-text">Order ID</th>
+                  <th scope="col" class="px-lg py-md font-caption text-caption-xs uppercase text-secondary-text">Customer</th>
+                  <th scope="col" class="px-lg py-md font-caption text-caption-xs uppercase text-secondary-text">Product</th>
+                  <th scope="col" class="px-lg py-md font-caption text-caption-xs uppercase text-secondary-text">Order Date</th>
+                  <th scope="col" class="px-lg py-md font-caption text-caption-xs uppercase text-secondary-text text-right">Amount</th>
+                  <th scope="col" class="px-lg py-md font-caption text-caption-xs uppercase text-secondary-text">Payment Status</th>
+                  <th scope="col" class="px-lg py-md font-caption text-caption-xs uppercase text-secondary-text">Order Status</th>
+                  <th scope="col" class="px-lg py-md font-caption text-caption-xs uppercase text-secondary-text text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="recent-orders-body" class="divide-y divide-border">
+                <tr><td colspan="8" class="px-lg py-xl text-center text-body-sm text-secondary-text">Loading recent orders...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Section F & G: Best-Selling Products & Low Stock Alerts -->
+        <section aria-label="Product Performance and Inventory" class="animate-section delay-4 grid grid-cols-1 lg:grid-cols-12 gap-lg items-stretch">
+          <!-- F. Best-Selling Products -->
+          <article class="lg:col-span-6 h-full bg-card-background border border-border rounded-lg p-xl shadow-sm flex flex-col justify-between gap-lg">
+            <div class="flex items-center justify-between gap-md">
+              <div>
+                <h2 class="font-title text-title-md text-main-text">Best-Selling Products</h2>
+                <p class="font-body text-body-sm text-secondary-text">Top Sambalpuri sarees &amp; dress sets by units sold</p>
+              </div>
+              <a href="products.html" class="font-label text-label-sm text-primary-action hover:underline shrink-0">View All</a>
+            </div>
+
+            <div id="best-selling-list" class="divide-y divide-border flex-1 flex flex-col justify-center">
+              <div class="py-xl text-center text-body-sm text-secondary-text">Loading best-selling products...</div>
+            </div>
+          </article>
+
+          <!-- G. Low Stock Alerts -->
+          <article class="lg:col-span-6 h-full bg-card-background border border-border rounded-lg shadow-sm overflow-hidden flex flex-col justify-between">
+            <div class="px-xl py-lg border-b border-border flex items-center justify-between gap-md">
+              <div>
+                <h2 class="font-title text-title-md text-main-text">Low Stock Alerts</h2>
+                <p id="low-stock-subtitle" class="font-body text-body-sm text-secondary-text">Inventory items requiring restock</p>
+              </div>
+              <a href="products.html" class="font-label text-label-sm text-primary-action hover:underline shrink-0">View Products</a>
+            </div>
+
+            <div class="w-full overflow-x-auto flex-1">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-surface-subtle border-b border-border">
+                    <th scope="col" class="px-md py-sm font-caption text-caption-xs uppercase text-secondary-text">Product</th>
+                    <th scope="col" class="px-md py-sm font-caption text-caption-xs uppercase text-secondary-text">Available Stock</th>
+                    <th scope="col" class="px-md py-sm font-caption text-caption-xs uppercase text-secondary-text">Stock Status</th>
+                    <th scope="col" class="px-md py-sm font-caption text-caption-xs uppercase text-secondary-text text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="low-stock-body" class="divide-y divide-border">
+                  <tr><td colspan="4" class="px-md py-xl text-center text-body-sm text-secondary-text">Checking inventory...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- Section H: Recent Customer Suggestions -->
+        <section aria-label="Recent Customer Suggestions" class="animate-section delay-5 bg-card-background border border-border rounded-lg p-xl shadow-sm flex flex-col gap-lg">
+          <div class="flex items-center justify-between gap-md">
+            <div>
+              <h2 class="font-title text-title-md text-main-text">Recent Customer Suggestions</h2>
+              <p class="font-body text-body-sm text-secondary-text">Direct feedback from Sambalpuri handloom shoppers</p>
+            </div>
+            <a href="suggestions.html" class="font-label text-label-sm text-primary-action hover:underline shrink-0">View All Suggestions</a>
+          </div>
+
+          <div id="suggestions-grid" class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+            <div class="col-span-full py-lg text-center text-body-sm text-secondary-text">Loading suggestions...</div>
+          </div>
+        </section>
+
+        <!-- Section I: Quick Actions -->
+        <section aria-label="Quick Actions" class="animate-section delay-6 flex flex-col gap-md">
+          <h2 class="font-title text-title-md text-main-text">Quick Actions</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-lg items-stretch">
+            <a href="products.html" class="h-full group flex items-center gap-md bg-card-background border border-border rounded-lg p-lg shadow-sm hover:border-primary-blue hover:shadow-md active:scale-[0.99] transition-all duration-state-change ease-state-change">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-info-bg text-primary-action shrink-0">
+                <i data-lucide="package-plus" class="w-5 h-5" aria-hidden="true"></i>
+              </span>
+              <div>
+                <h3 class="font-title text-title-md text-main-text group-hover:text-primary-action transition-colors">Add New Product</h3>
+                <p class="font-body text-body-sm text-secondary-text">Create or update handloom SKUs</p>
+              </div>
+            </a>
+
+            <a href="orders.html" class="h-full group flex items-center gap-md bg-card-background border border-border rounded-lg p-lg shadow-sm hover:border-primary-blue hover:shadow-md active:scale-[0.99] transition-all duration-state-change ease-state-change">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-success-bg text-on-success-bg shrink-0">
+                <i data-lucide="clipboard-list" class="w-5 h-5" aria-hidden="true"></i>
+              </span>
+              <div>
+                <h3 class="font-title text-title-md text-main-text group-hover:text-primary-action transition-colors">Manage Orders</h3>
+                <p id="qa-orders-sub" class="font-body text-body-sm text-secondary-text">Review customer orders</p>
+              </div>
+            </a>
+
+            <a href="customers.html" class="h-full group flex items-center gap-md bg-card-background border border-border rounded-lg p-lg shadow-sm hover:border-primary-blue hover:shadow-md active:scale-[0.99] transition-all duration-state-change ease-state-change">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-info-bg text-primary-action shrink-0">
+                <i data-lucide="users" class="w-5 h-5" aria-hidden="true"></i>
+              </span>
+              <div>
+                <h3 class="font-title text-title-md text-main-text group-hover:text-primary-action transition-colors">View Customers</h3>
+                <p class="font-body text-body-sm text-secondary-text">Browse customer directory</p>
+              </div>
+            </a>
+
+            <a href="memberships.html" class="h-full group flex items-center gap-md bg-card-background border border-border rounded-lg p-lg shadow-sm hover:border-primary-blue hover:shadow-md active:scale-[0.99] transition-all duration-state-change ease-state-change">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-info-bg text-primary-action shrink-0">
+                <i data-lucide="award" class="w-5 h-5" aria-hidden="true"></i>
+              </span>
+              <div>
+                <h3 class="font-title text-title-md text-main-text group-hover:text-primary-action transition-colors">Manage Memberships</h3>
+                <p id="qa-members-sub" class="font-body text-body-sm text-secondary-text">Active handloom members</p>
+              </div>
+            </a>
+
+            <a href="banners.html" class="h-full group flex items-center gap-md bg-card-background border border-border rounded-lg p-lg shadow-sm hover:border-primary-blue hover:shadow-md active:scale-[0.99] transition-all duration-state-change ease-state-change">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-neutral-bg text-on-neutral-bg shrink-0">
+                <i data-lucide="image" class="w-5 h-5" aria-hidden="true"></i>
+              </span>
+              <div>
+                <h3 class="font-title text-title-md text-main-text group-hover:text-primary-action transition-colors">Update Banner</h3>
+                <p class="font-body text-body-sm text-secondary-text">Refresh storefront hero</p>
+              </div>
+            </a>
+
+            <a href="suggestions.html" class="h-full group flex items-center gap-md bg-card-background border border-border rounded-lg p-lg shadow-sm hover:border-primary-blue hover:shadow-md active:scale-[0.99] transition-all duration-state-change ease-state-change">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-success-bg text-on-success-bg shrink-0">
+                <i data-lucide="message-square" class="w-5 h-5" aria-hidden="true"></i>
+              </span>
+              <div>
+                <h3 class="font-title text-title-md text-main-text group-hover:text-primary-action transition-colors">View Suggestions</h3>
+                <p class="font-body text-body-sm text-secondary-text">Read customer feedback</p>
+              </div>
+            </a>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/js/admin-api.js"></script>
+  <script>
+    (function () {
+      const DONUT_CIRC = 2 * Math.PI * 60; // 376.9911
+      const STATUS_COLORS = {
+        delivered: '#16A085',
+        confirmed: '#17243A',
+        placed: '#F59E0B',
+        processing: '#6366F1',
+        packed: '#0EA5E9',
+        shipped: '#3B82F6',
+        cancelled: '#EF4444',
+        returned: '#9CA3AF',
+      };
+      const PALETTE = ['#3B82F6', '#16A085', '#17243A', '#6366F1', '#F59E0B', '#EF4444'];
+      const PAYMENT_LABELS = {
+        upi: 'UPI',
+        cod: 'Cash on Delivery',
+        card: 'Cards',
+        netbanking: 'Net Banking',
+        razorpay: 'Razorpay',
+      };
+
+      let activePeriod = 'daily';
+      let cachedOrders = [];
+
+      function esc(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatINR(val, decimals = 0) {
+        const num = Number(val) || 0;
+        return '₹' + num.toLocaleString('en-IN', {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals,
+        });
+      }
+
+      function formatCompactINR(val) {
+        const num = Number(val) || 0;
+        if (num >= 100000) return '₹' + (num / 100000).toFixed(2).replace(/\.00$/, '') + 'L';
+        if (num >= 1000) return '₹' + (num / 1000).toFixed(1).replace(/\.0$/, '') + 'K';
+        return formatINR(num, 0);
+      }
+
+      function formatDate(iso) {
+        if (!iso) return '—';
+        const d = new Date(iso.replace(' ', 'T'));
+        if (Number.isNaN(d.getTime())) return esc(iso);
+        return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+      }
+
+      function resolveImageUrl(url) {
+        if (!url) return '';
+        if (/^(https?:)?\/\//i.test(url) || url.startsWith('/') || url.startsWith('data:')) return url;
+        return '../frontend/' + url.replace(/^\.?\//, '');
+      }
+
+      function titleCase(str) {
+        return String(str || '').replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+      }
+
+      function animateCounter(el, target, prefix = '') {
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const finalVal = Math.round(Number(target) || 0);
+        if (prefersReduced) {
+          el.textContent = prefix + finalVal.toLocaleString('en-IN');
+          return;
+        }
+        const duration = 550;
+        const start = performance.now();
+        function tick(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = prefix + Math.round(finalVal * eased).toLocaleString('en-IN');
+          if (progress < 1) requestAnimationFrame(tick);
+          else el.textContent = prefix + finalVal.toLocaleString('en-IN');
+        }
+        requestAnimationFrame(tick);
+      }
+
+      function renderComparison(container, pct, fallbackText) {
+        if (!container) return;
+        if (pct === null || pct === undefined || Number.isNaN(Number(pct))) {
+          container.innerHTML = `<span class="font-label text-label-sm text-secondary-text">${esc(fallbackText)}</span>`;
+          return;
+        }
+        const num = Number(pct);
+        const up = num >= 0;
+        const badgeCls = up ? 'bg-success-bg text-on-success-bg' : 'bg-error-bg text-on-error-bg';
+        const icon = up ? 'trending-up' : 'trending-down';
+        const sign = up ? '+' : '';
+        container.innerHTML = `
+          <span class="inline-flex items-center gap-xs px-xs py-0.5 rounded ${badgeCls} font-label text-label-sm tabular-nums">
+            <i data-lucide="${icon}" class="w-3 h-3" aria-hidden="true"></i>
+            <span>${sign}${num}%</span>
+          </span>
+          <span class="font-label text-label-sm text-secondary-text">compared to last month</span>
+        `;
+      }
+
+      function renderSparkline(series) {
+        const pathEl = document.getElementById('kpi-revenue-spark-path');
+        if (!pathEl) return;
+        if (!Array.isArray(series) || series.length === 0) {
+          pathEl.setAttribute('d', 'M2 22 L62 22');
+          return;
+        }
+        const vals = series.map((s) => Number(s.revenue) || 0);
+        const max = Math.max(...vals, 1);
+        const min = Math.min(...vals, 0);
+        const span = Math.max(max - min, 1);
+        if (vals.length === 1) {
+          const y = 24 - ((vals[0] - min) / span) * 18;
+          pathEl.setAttribute('d', `M2 ${y.toFixed(1)} L62 ${y.toFixed(1)}`);
+          return;
+        }
+        const d = vals.map((v, i) => {
+          const x = 2 + (60 * i) / (vals.length - 1);
+          const y = 24 - ((v - min) / span) * 18;
+          return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)} ${y.toFixed(1)}`;
+        }).join(' ');
+        pathEl.setAttribute('d', d);
+      }
+
+      function renderSalesChart(series, summary) {
+        const revSummary = document.getElementById('sales-total-revenue');
+        const ordSummary = document.getElementById('sales-total-orders');
+        const avgSummary = document.getElementById('sales-avg-order');
+        if (revSummary) revSummary.textContent = formatINR(summary?.total_revenue || 0);
+        if (ordSummary) ordSummary.textContent = String(summary?.total_orders || 0);
+        if (avgSummary) avgSummary.textContent = formatINR(summary?.avg_order_value || 0);
+
+        const svgEl = document.getElementById('sales-chart-svg');
+        const emptyEl = document.getElementById('sales-chart-empty');
+        const gridGroup = document.getElementById('sales-grid');
+        const areaPath = document.getElementById('sales-area-path');
+        const linePath = document.getElementById('sales-line-path');
+        const pointsGroup = document.getElementById('sales-points');
+        const xLabelsGroup = document.getElementById('sales-x-labels');
+        const hoverLine = document.getElementById('sales-hover-line');
+        const tooltip = document.getElementById('sales-tooltip');
+        const chartWrapper = document.getElementById('sales-chart-wrapper');
+
+        if (!Array.isArray(series) || series.length === 0) {
+          svgEl.setAttribute('hidden', '');
+          emptyEl.removeAttribute('hidden');
+          return;
+        }
+        emptyEl.setAttribute('hidden', '');
+        svgEl.removeAttribute('hidden');
+
+        const values = series.map((r) => Number(r.revenue) || 0);
+        const maxVal = Math.max(...values, 0);
+        const yMax = maxVal > 0 ? Math.ceil(maxVal * 1.2) : 10000;
+
+        const padLeft = 64;
+        const padRight = 24;
+        const padTop = 20;
+        const padBottom = 38;
+        const width = 920;
+        const height = 260;
+        const plotW = width - padLeft - padRight;
+        const plotH = height - padTop - padBottom;
+
+        gridGroup.innerHTML = '';
+        for (let i = 0; i <= 4; i++) {
+          const y = padTop + (plotH * i) / 4;
+          const val = Math.round(yMax * (1 - i / 4));
+          const label = i === 4 ? '₹0' : formatCompactINR(val);
+
+          const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          line.setAttribute('x1', padLeft);
+          line.setAttribute('y1', y);
+          line.setAttribute('x2', width - padRight);
+          line.setAttribute('y2', y);
+          line.setAttribute('stroke', '#E5E7EB');
+          line.setAttribute('stroke-width', '1');
+          gridGroup.appendChild(line);
+
+          const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          text.setAttribute('x', padLeft - 10);
+          text.setAttribute('y', y + 4);
+          text.setAttribute('text-anchor', 'end');
+          text.setAttribute('fill', '#6B7280');
+          text.textContent = label;
+          gridGroup.appendChild(text);
+        }
+
+        const coords = series.map((row, idx) => {
+          const x = series.length === 1
+            ? padLeft + plotW / 2
+            : padLeft + (plotW * idx) / (series.length - 1);
+          const rev = Number(row.revenue) || 0;
+          const y = padTop + plotH * (1 - rev / yMax);
+          return { x, y, v: rev, label: row.label, orders: Number(row.order_count) || 0 };
+        });
+
+        let dLine = '';
+        let dArea = '';
+        if (coords.length === 1) {
+          const pt = coords[0];
+          dLine = `M ${padLeft} ${pt.y} L ${pt.x} ${pt.y} L ${width - padRight} ${pt.y}`;
+          dArea = `${dLine} L ${width - padRight} ${padTop + plotH} L ${padLeft} ${padTop + plotH} Z`;
+        } else {
+          dLine = `M ${coords[0].x} ${coords[0].y}`;
+          for (let i = 0; i < coords.length - 1; i++) {
+            const p0 = coords[i];
+            const p1 = coords[i + 1];
+            const cx = (p0.x + p1.x) / 2;
+            dLine += ` C ${cx} ${p0.y}, ${cx} ${p1.y}, ${p1.x} ${p1.y}`;
+          }
+          dArea = `${dLine} L ${coords[coords.length - 1].x} ${padTop + plotH} L ${coords[0].x} ${padTop + plotH} Z`;
+        }
+
+        linePath.setAttribute('d', dLine);
+        areaPath.setAttribute('d', dArea);
+
+        xLabelsGroup.innerHTML = '';
+        pointsGroup.innerHTML = '';
+
+        coords.forEach((pt) => {
+          const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          txt.setAttribute('x', pt.x);
+          txt.setAttribute('y', height - 10);
+          txt.setAttribute('text-anchor', 'middle');
+          txt.setAttribute('fill', '#6B7280');
+          txt.textContent = pt.label;
+          xLabelsGroup.appendChild(txt);
+
+          const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          dot.setAttribute('cx', pt.x);
+          dot.setAttribute('cy', pt.y);
+          dot.setAttribute('r', '4.5');
+          dot.setAttribute('fill', '#FFFFFF');
+          dot.setAttribute('stroke', '#3B82F6');
+          dot.setAttribute('stroke-width', '2.5');
+          dot.style.cursor = 'pointer';
+
+          const hit = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          hit.setAttribute('cx', pt.x);
+          hit.setAttribute('cy', pt.y);
+          hit.setAttribute('r', '18');
+          hit.setAttribute('fill', 'transparent');
+          hit.style.cursor = 'pointer';
+
+          hit.addEventListener('mouseenter', () => {
+            dot.setAttribute('r', '6');
+            dot.setAttribute('fill', '#3B82F6');
+            hoverLine.setAttribute('x1', pt.x);
+            hoverLine.setAttribute('x2', pt.x);
+            hoverLine.removeAttribute('hidden');
+
+            document.getElementById('tooltip-date').textContent = pt.label;
+            document.getElementById('tooltip-rev').textContent = `Revenue: ${formatINR(pt.v)}`;
+            document.getElementById('tooltip-ord').textContent = `Orders: ${pt.orders}`;
+            tooltip.removeAttribute('hidden');
+
+            const wrapperRect = chartWrapper.getBoundingClientRect();
+            const svgRect = svgEl.getBoundingClientRect();
+            const pxX = (pt.x / 920) * svgRect.width;
+            const pxY = (pt.y / 260) * svgRect.height;
+            const left = Math.min(Math.max(pxX - 65, 8), Math.max(wrapperRect.width - 170, 8));
+            const top = Math.max(pxY - 72, 0);
+            tooltip.style.left = `${left}px`;
+            tooltip.style.top = `${top}px`;
+          });
+
+          hit.addEventListener('mouseleave', () => {
+            dot.setAttribute('r', '4.5');
+            dot.setAttribute('fill', '#FFFFFF');
+            hoverLine.setAttribute('hidden', '');
+            tooltip.setAttribute('hidden', '');
+          });
+
+          pointsGroup.appendChild(dot);
+          pointsGroup.appendChild(hit);
+        });
+      }
+
+      function renderDonut(groupId, legendId, tooltipId, items) {
+        const group = document.getElementById(groupId);
+        const legend = document.getElementById(legendId);
+        const tooltipEl = document.getElementById(tooltipId);
+        if (!group || !legend) return;
+
+        group.innerHTML = '';
+        legend.innerHTML = '';
+
+        const total = items.reduce((acc, it) => acc + it.value, 0);
+        if (total <= 0) {
+          legend.innerHTML = `<div class="col-span-full text-center text-label-sm text-secondary-text py-xs">No data recorded yet</div>`;
+          return;
+        }
+
+        let offset = 0;
+        items.forEach((item) => {
+          const pct = Math.round((item.value / total) * 100);
+          const segLen = (item.value / total) * DONUT_CIRC;
+          const rest = Math.max(DONUT_CIRC - segLen, 0);
+
+          const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          circle.setAttribute('cx', '80');
+          circle.setAttribute('cy', '80');
+          circle.setAttribute('r', '60');
+          circle.setAttribute('fill', 'none');
+          circle.setAttribute('stroke', item.color);
+          circle.setAttribute('stroke-width', '20');
+          circle.setAttribute('stroke-dasharray', `${segLen.toFixed(2)} ${rest.toFixed(2)}`);
+          circle.setAttribute('stroke-dashoffset', (-offset).toFixed(2));
+          circle.setAttribute('class', 'donut-segment');
+
+          if (tooltipEl) {
+            circle.addEventListener('mouseenter', () => {
+              tooltipEl.textContent = `${item.label}: ${pct}% (${item.detail})`;
+              tooltipEl.removeAttribute('hidden');
+            });
+            circle.addEventListener('mouseleave', () => {
+              tooltipEl.setAttribute('hidden', '');
+            });
+          }
+
+          group.appendChild(circle);
+          offset += segLen;
+
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between text-label-sm font-label gap-sm';
+          row.innerHTML = `
+            <span class="flex items-center gap-xs text-secondary-text truncate">
+              <span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background-color:${esc(item.color)}"></span>
+              <span class="truncate">${esc(item.label)}</span>
+            </span>
+            <span class="text-main-text tabular-nums shrink-0">${pct}%</span>
+          `;
+          legend.appendChild(row);
+        });
+      }
+
+      function statusBadge(status) {
+        const s = String(status || '').toLowerCase();
+        if (['paid', 'delivered'].includes(s)) return 'bg-success-bg text-on-success-bg';
+        if (['confirmed', 'shipped', 'processing', 'packed'].includes(s)) return 'bg-info-bg text-on-info-bg';
+        if (['placed', 'pending'].includes(s)) return 'bg-warning-bg text-on-warning-bg';
+        if (['cancelled', 'failed', 'refunded', 'returned'].includes(s)) return 'bg-error-bg text-on-error-bg';
+        return 'bg-neutral-bg text-on-neutral-bg';
+      }
+
+      function renderRecentOrders(orders, query = '') {
+        const tbody = document.getElementById('recent-orders-body');
+        if (!tbody) return;
+        const q = query.trim().toLowerCase();
+        const filtered = (orders || []).filter((o) => {
+          if (!q) return true;
+          return (
+            String(o.order_number || '').toLowerCase().includes(q) ||
+            String(o.customer_name || '').toLowerCase().includes(q) ||
+            String(o.first_product_name || '').toLowerCase().includes(q)
+          );
+        });
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="8" class="px-lg py-xl text-center text-body-sm text-secondary-text">${q ? 'No matching orders found.' : 'No orders placed yet.'}</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map((o) => {
+          const extra = Number(o.item_count) > 1 ? ` <span class="text-secondary-text text-label-sm">+${Number(o.item_count) - 1} more</span>` : '';
+          const prodLabel = o.first_product_name ? esc(o.first_product_name) + extra : `${Number(o.item_count) || 0} item(s)`;
+          return `
+            <tr class="hover:bg-surface-subtle transition-colors duration-state-change">
+              <td class="px-lg py-md font-label text-label-md text-primary-action tabular-nums">#${esc(o.order_number)}</td>
+              <td class="px-lg py-md font-body text-body-md text-main-text">${esc(o.customer_name)}</td>
+              <td class="px-lg py-md font-body text-body-sm text-main-text">${prodLabel}</td>
+              <td class="px-lg py-md font-body text-body-sm text-secondary-text tabular-nums">${formatDate(o.created_at)}</td>
+              <td class="px-lg py-md font-label text-label-md text-main-text text-right tabular-nums">${formatINR(o.total)}</td>
+              <td class="px-lg py-md">
+                <span class="inline-flex items-center whitespace-nowrap px-sm py-xs rounded font-label text-label-sm ${statusBadge(o.payment_status)}">${esc(titleCase(o.payment_status))}</span>
+              </td>
+              <td class="px-lg py-md">
+                <span class="inline-flex items-center whitespace-nowrap px-sm py-xs rounded font-label text-label-sm ${statusBadge(o.order_status)}">${esc(titleCase(o.order_status))}</span>
+              </td>
+              <td class="px-lg py-md text-right">
+                <a href="orders.html?order=${encodeURIComponent(o.order_number || '')}" class="inline-flex items-center gap-xs px-sm py-xs rounded border border-border text-label-sm font-label text-main-text hover:bg-card-background hover:border-border-strong transition-colors">
+                  <i data-lucide="eye" class="w-3.5 h-3.5 text-secondary-text" aria-hidden="true"></i>
+                  <span>View</span>
+                </a>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function renderBestSelling(products) {
+        const list = document.getElementById('best-selling-list');
+        if (!list) return;
+        if (!Array.isArray(products) || products.length === 0) {
+          list.innerHTML = `<div class="py-xl text-center text-body-sm text-secondary-text">No Sambalpuri saree or dress set sales recorded yet.</div>`;
+          return;
+        }
+        list.innerHTML = products.map((p) => {
+          const img = resolveImageUrl(p.primary_image);
+          const thumb = img
+            ? `<img src="${esc(img)}" alt="${esc(p.name)}" class="w-11 h-11 rounded object-cover border border-border shrink-0">`
+            : `<span class="w-11 h-11 rounded bg-surface-subtle border border-border flex items-center justify-center shrink-0 text-muted-text"><i data-lucide="image" class="w-4 h-4"></i></span>`;
+          const priceSuffix = p.price ? ` &ndash; ${formatINR(p.price)}` : '';
+          return `
+            <div class="py-md first:pt-0 last:pb-0 flex items-center justify-between gap-md">
+              <div class="flex items-center gap-md min-w-0">
+                ${thumb}
+                <div class="min-w-0">
+                  <p class="font-label text-label-md text-main-text truncate">${esc(p.name)}${priceSuffix}</p>
+                  <p class="font-label text-label-sm text-secondary-text tabular-nums">${Number(p.units_sold) || 0} units sold</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-sm shrink-0">
+                <span class="font-label text-label-md text-main-text tabular-nums text-right">${formatINR(p.revenue)}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderLowStock(products, threshold) {
+        const sub = document.getElementById('low-stock-subtitle');
+        if (sub && threshold !== undefined) {
+          sub.textContent = `Products with ${threshold} or fewer units remaining`;
+        }
+        const tbody = document.getElementById('low-stock-body');
+        if (!tbody) return;
+        if (!Array.isArray(products) || products.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="4" class="px-md py-xl text-center text-body-sm text-secondary-text">All active products are well stocked.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = products.map((p) => {
+          const qty = Number(p.stock_qty) || 0;
+          const out = qty <= 0;
+          const badgeCls = out ? 'bg-error-bg text-on-error-bg' : 'bg-warning-bg text-on-warning-bg';
+          const statusLabel = out ? 'Out of Stock' : 'Low Stock';
+          const actionLabel = out ? 'Restock' : 'View';
+          const img = resolveImageUrl(p.primary_image);
+          const thumb = img
+            ? `<img src="${esc(img)}" alt="${esc(p.name)}" class="w-9 h-9 rounded object-cover border border-border shrink-0">`
+            : `<span class="w-9 h-9 rounded bg-surface-subtle border border-border flex items-center justify-center shrink-0 text-muted-text"><i data-lucide="package" class="w-4 h-4"></i></span>`;
+          return `
+            <tr class="hover:bg-surface-subtle transition-colors duration-state-change">
+              <td class="px-md py-md">
+                <div class="flex items-center gap-sm min-w-0">
+                  ${thumb}
+                  <span class="font-label text-label-md text-main-text truncate">${esc(p.name)}</span>
+                </div>
+              </td>
+              <td class="px-md py-md font-body text-body-sm text-secondary-text tabular-nums whitespace-nowrap">${qty} units</td>
+              <td class="px-md py-md">
+                <span class="inline-flex items-center whitespace-nowrap px-sm py-xs rounded font-label text-label-sm ${badgeCls}">${statusLabel}</span>
+              </td>
+              <td class="px-md py-md text-right">
+                <a href="products.html?search=${encodeURIComponent(p.sku || p.name || '')}" class="font-label text-label-sm text-primary-action hover:underline whitespace-nowrap">${actionLabel}</a>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderSuggestions(suggestions) {
+        const grid = document.getElementById('suggestions-grid');
+        if (!grid) return;
+        if (!Array.isArray(suggestions) || suggestions.length === 0) {
+          grid.innerHTML = `<div class="col-span-full py-lg text-center text-body-sm text-secondary-text">No customer suggestions submitted yet.</div>`;
+          return;
+        }
+        grid.innerHTML = suggestions.slice(0, 3).map((s) => `
+          <div class="h-full p-lg rounded bg-surface-subtle border border-border flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-label text-label-md text-main-text">${esc(s.customer_name)}</span>
+                <span class="font-label text-label-sm text-secondary-text tabular-nums">${formatDate(s.created_at)}</span>
+              </div>
+              <span class="font-label text-label-sm text-secondary-text">${esc(s.location || 'Customer')}</span>
+              <p class="font-body text-body-sm text-main-text pt-xs line-clamp-3">${esc(s.message || '')}</p>
+            </div>
+            <a href="suggestions.html" class="inline-flex items-center gap-xs font-label text-label-sm text-primary-action hover:underline">
+              <span>View Details</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            </a>
+          </div>
+        `).join('');
+      }
+
+      function renderNotifications(data) {
+        const alerts = [];
+        (data.recent_orders || []).forEach((o) => {
+          if (['placed', 'confirmed', 'processing'].includes(String(o.order_status).toLowerCase())) {
+            alerts.push({
+              href: `orders.html?order=${encodeURIComponent(o.order_number || '')}`,
+              title: `Order #${o.order_number} (${titleCase(o.order_status)})`,
+              sub: `${o.customer_name} • ${formatINR(o.total)}`,
+            });
+          }
+        });
+        (data.low_stock_products || []).forEach((p) => {
+          const qty = Number(p.stock_qty) || 0;
+          alerts.push({
+            href: `products.html?search=${encodeURIComponent(p.sku || p.name || '')}`,
+            title: `${qty <= 0 ? 'Out of stock' : 'Low stock'}: ${p.name}`,
+            sub: `${qty} units remaining in inventory`,
+          });
+        });
+        (data.recent_suggestions || []).forEach((s) => {
+          if (String(s.status).toLowerCase() === 'new') {
+            alerts.push({
+              href: 'suggestions.html',
+              title: 'New customer suggestion',
+              sub: `${s.customer_name}${s.location ? ' from ' + s.location : ''}`,
+            });
+          }
+        });
+
+        const dot = document.getElementById('notif-dot');
+        const badge = document.getElementById('notif-count-badge');
+        const list = document.getElementById('notif-list');
+        if (dot) dot.toggleAttribute('hidden', alerts.length === 0);
+        if (badge) badge.textContent = `${alerts.length} alert${alerts.length === 1 ? '' : 's'}`;
+        if (list) {
+          if (alerts.length === 0) {
+            list.innerHTML = `<div class="px-lg py-md text-body-sm text-secondary-text">You're all caught up.</div>`;
+          } else {
+            list.innerHTML = alerts.slice(0, 6).map((a) => `
+              <a href="${esc(a.href)}" class="block px-lg py-md hover:bg-surface-subtle transition-colors">
+                <p class="font-label text-label-md text-main-text">${esc(a.title)}</p>
+                <p class="font-body text-body-sm text-secondary-text">${esc(a.sub)}</p>
+              </a>
+            `).join('');
+          }
+        }
+      }
+
+      async function loadOverview(period) {
+        const errBox = document.getElementById('dashboard-error');
+        const refreshIcon = document.getElementById('refresh-icon');
+        if (errBox) errBox.setAttribute('hidden', '');
+        if (refreshIcon) refreshIcon.classList.add('animate-spin');
+
+        try {
+          const res = await MeherAdminAPI.dashboard.overview({ period });
+          if (res.status === 401) {
+            window.location.replace('login.html');
+            return;
+          }
+          const data = res.ok && res.data?.success ? res.data.data : null;
+          if (!data) throw new Error(res.data?.message || 'Empty dashboard response');
+
+          const kpis = data.kpis || {};
+          const cmp = data.comparisons || {};
+
+          // Sidebar & Quick Action live counts
+          const pendingCount = Number(kpis.pending_orders) || 0;
+          const sidebarOrdersBadge = document.getElementById('sidebar-pending-orders');
+          if (sidebarOrdersBadge) {
+            sidebarOrdersBadge.textContent = String(pendingCount);
+            sidebarOrdersBadge.toggleAttribute('hidden', pendingCount <= 0);
+          }
+          const newSugCount = Number(kpis.new_suggestions) || 0;
+          const sidebarSugBadge = document.getElementById('sidebar-new-suggestions');
+          if (sidebarSugBadge) {
+            sidebarSugBadge.textContent = String(newSugCount);
+            sidebarSugBadge.toggleAttribute('hidden', newSugCount <= 0);
+          }
+          const qaOrders = document.getElementById('qa-orders-sub');
+          if (qaOrders) qaOrders.textContent = pendingCount > 0 ? `Review ${pendingCount} pending order${pendingCount === 1 ? '' : 's'}` : 'Review all customer orders';
+          const qaMembers = document.getElementById('qa-members-sub');
+          if (qaMembers) qaMembers.textContent = `${Number(kpis.active_members) || 0} active handloom member${Number(kpis.active_members) === 1 ? '' : 's'}`;
+
+          // KPI Cards
+          animateCounter(document.getElementById('kpi-revenue'), kpis.total_revenue || 0, '₹');
+          animateCounter(document.getElementById('kpi-orders'), kpis.total_orders || 0);
+          animateCounter(document.getElementById('kpi-customers'), kpis.total_customers || 0);
+          animateCounter(document.getElementById('kpi-members'), kpis.active_members || 0);
+
+          renderComparison(document.getElementById('kpi-revenue-sub'), cmp.total_revenue, 'Across active & paid orders');
+          renderComparison(document.getElementById('kpi-orders-sub'), cmp.total_orders, `${pendingCount} pending fulfillment`);
+          renderComparison(document.getElementById('kpi-customers-sub'), cmp.total_customers, 'Registered store accounts');
+          renderComparison(document.getElementById('kpi-members-sub'), cmp.active_members, 'Active Meher memberships');
+
+          renderSparkline(data.sales_analytics || []);
+          renderSalesChart(data.sales_analytics || [], data.period_summary || {});
+
+          // Donut 1: Order Status
+          const statuses = (data.status_breakdown || []).map((s, idx) => {
+            const key = String(s.order_status || '').toLowerCase();
+            const cnt = Number(s.count) || 0;
+            return {
+              label: titleCase(key || 'Unknown'),
+              value: cnt,
+              detail: `${cnt} order${cnt === 1 ? '' : 's'}`,
+              color: STATUS_COLORS[key] || PALETTE[idx % PALETTE.length],
+            };
+          });
+          const statusTotal = statuses.reduce((a, b) => a + b.value, 0);
+          document.getElementById('status-chart-total').textContent = String(statusTotal);
+          document.getElementById('status-chart-badge').textContent = `${statusTotal} order${statusTotal === 1 ? '' : 's'}`;
+          renderDonut('donut-order-status', 'legend-order-status', 'tooltip-order-status', statuses);
+
+          // Donut 2: Product Categories
+          const cats = (data.category_distribution || []).map((c, idx) => {
+            const units = Number(c.units_sold) || 0;
+            return {
+              label: c.category_name || 'Category',
+              value: units,
+              detail: `${units} unit${units === 1 ? '' : 's'} (${formatINR(c.revenue)})`,
+              color: PALETTE[idx % PALETTE.length],
+            };
+          });
+          const catTotal = cats.reduce((a, b) => a + b.value, 0);
+          document.getElementById('category-chart-total').textContent = String(catTotal);
+          renderDonut('donut-category', 'legend-category', 'tooltip-category', cats);
+
+          // Donut 3: Payment Methods
+          const pays = (data.payment_distribution || []).map((p, idx) => {
+            const methodKey = String(p.payment_method || '').toLowerCase();
+            const rev = Number(p.revenue) || 0;
+            const cnt = Number(p.order_count) || 0;
+            return {
+              label: PAYMENT_LABELS[methodKey] || titleCase(methodKey || 'Other'),
+              value: rev > 0 ? rev : cnt,
+              detail: `${cnt} order${cnt === 1 ? '' : 's'} • ${formatINR(rev)}`,
+              color: PALETTE[idx % PALETTE.length],
+            };
+          });
+          const payTotalRev = (data.payment_distribution || []).reduce((a, b) => a + (Number(b.revenue) || 0), 0);
+          document.getElementById('payment-chart-total').textContent = formatCompactINR(payTotalRev);
+          renderDonut('donut-payment', 'legend-payment', 'tooltip-payment', pays);
+
+          // Tables & Lists
+          cachedOrders = data.recent_orders || [];
+          const searchInput = document.getElementById('dashboard-search');
+          renderRecentOrders(cachedOrders, searchInput ? searchInput.value : '');
+          renderBestSelling(data.best_selling_products || []);
+          renderLowStock(data.low_stock_products || [], data.low_stock_threshold);
+          renderSuggestions(data.recent_suggestions || []);
+          renderNotifications(data);
+
+          if (window.lucide) lucide.createIcons();
+        } catch (err) {
+          if (errBox) {
+            document.getElementById('dashboard-error-text').textContent = err?.message || 'Unable to load dashboard metrics.';
+            errBox.removeAttribute('hidden');
+          }
+        } finally {
+          if (refreshIcon) refreshIcon.classList.remove('animate-spin');
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', async () => {
+        if (window.lucide) lucide.createIcons();
+
+        // Set current date
+        const dateEl = document.getElementById('current-date');
+        if (dateEl) {
+          const now = new Date();
+          dateEl.setAttribute('datetime', now.toISOString().slice(0, 10));
+          dateEl.textContent = now.toLocaleDateString('en-IN', {
+            weekday: 'long',
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric',
+          });
+        }
+
+        // Auth guard
+        try {
+          const meRes = await MeherAdminAPI.auth.me();
+          const admin = meRes.ok && meRes.data?.success ? meRes.data.data?.admin : null;
+          if (!admin) {
+            window.location.replace('login.html');
+            return;
+          }
+          const name = admin.name || 'Admin';
+          const role = titleCase(admin.role || 'admin');
+          const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('') || 'MH';
+
+          document.getElementById('welcome-msg').textContent = `Welcome back, ${name}!`;
+          document.getElementById('admin-display-name').textContent = name;
+          document.getElementById('admin-display-role').textContent = role;
+          document.getElementById('admin-avatar-initials').textContent = initials;
+        } catch {
+          window.location.replace('login.html');
+          return;
+        }
+
+        // Logout handlers
+        document.querySelectorAll('[data-logout-btn]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            try { await MeherAdminAPI.auth.logout(); } catch {}
+            window.location.replace('login.html');
+          });
+        });
+
+        // Mobile Sidebar Drawer
+        const sidebar = document.getElementById('sidebar');
+        const backdrop = document.getElementById('sidebar-backdrop');
+        const openBtn = document.getElementById('open-sidebar-btn');
+        const closeBtn = document.getElementById('close-sidebar-btn');
+
+        function setSidebar(open) {
+          if (!sidebar || !backdrop) return;
+          sidebar.classList.toggle('-translate-x-full', !open);
+          backdrop.classList.toggle('hidden', !open);
+        }
+        if (openBtn) openBtn.addEventListener('click', () => setSidebar(true));
+        if (closeBtn) closeBtn.addEventListener('click', () => setSidebar(false));
+        if (backdrop) backdrop.addEventListener('click', () => setSidebar(false));
+
+        // Header Dropdowns
+        const notifBtn = document.getElementById('notif-btn');
+        const notifMenu = document.getElementById('notif-menu');
+        const profileBtn = document.getElementById('profile-btn');
+        const profileMenu = document.getElementById('profile-menu');
+
+        function toggleDropdown(btn, menu, otherBtn, otherMenu) {
+          if (!btn || !menu) return;
+          const isHidden = menu.hasAttribute('hidden');
+          if (otherMenu) otherMenu.setAttribute('hidden', '');
+          if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+          if (isHidden) {
+            menu.removeAttribute('hidden');
+            btn.setAttribute('aria-expanded', 'true');
+          } else {
+            menu.setAttribute('hidden', '');
+            btn.setAttribute('aria-expanded', 'false');
+          }
+        }
+
+        if (notifBtn) {
+          notifBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleDropdown(notifBtn, notifMenu, profileBtn, profileMenu);
+          });
+        }
+        if (profileBtn) {
+          profileBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleDropdown(profileBtn, profileMenu, notifBtn, notifMenu);
+          });
+        }
+        document.addEventListener('click', () => {
+          if (notifMenu) notifMenu.setAttribute('hidden', '');
+          if (notifBtn) notifBtn.setAttribute('aria-expanded', 'false');
+          if (profileMenu) profileMenu.setAttribute('hidden', '');
+          if (profileBtn) profileBtn.setAttribute('aria-expanded', 'false');
+        });
+
+        // Search filter for Recent Orders
+        const searchInput = document.getElementById('dashboard-search');
+        if (searchInput) {
+          searchInput.addEventListener('input', () => {
+            renderRecentOrders(cachedOrders, searchInput.value);
+          });
+        }
+
+        // Sales Analytics Timeframe Tabs
+        document.querySelectorAll('.sales-tab').forEach((tab) => {
+          tab.addEventListener('click', () => {
+            const period = tab.getAttribute('data-period') || 'daily';
+            if (period === activePeriod) return;
+            activePeriod = period;
+            document.querySelectorAll('.sales-tab').forEach((t) => {
+              t.classList.remove('bg-card-background', 'text-main-text', 'shadow-sm');
+              t.classList.add('text-secondary-text');
+              t.setAttribute('aria-selected', 'false');
+            });
+            tab.classList.add('bg-card-background', 'text-main-text', 'shadow-sm');
+            tab.classList.remove('text-secondary-text');
+            tab.setAttribute('aria-selected', 'true');
+            loadOverview(activePeriod);
+          });
+        });
+
+        // Refresh & Retry
+        const refreshBtn = document.getElementById('refresh-btn');
+        const retryBtn = document.getElementById('retry-btn');
+        if (refreshBtn) refreshBtn.addEventListener('click', () => loadOverview(activePeriod));
+        if (retryBtn) retryBtn.addEventListener('click', () => loadOverview(activePeriod));
+
+        // Initial Data Load
+        await loadOverview(activePeriod);
+      });
+    })();
+  </script>
+</body>
+</html>

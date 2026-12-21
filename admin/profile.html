@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Profile — Meher Handloom Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary-navy': '#17243A',
+            'on-primary-navy': '#FFFFFF',
+            'navy-hover': '#243147',
+            'navy-border': '#2A3952',
+            'navy-muted': '#9FABC7',
+            'main-background': '#F4F6FA',
+            'card-background': '#FFFFFF',
+            'surface-subtle': '#F9FAFB',
+            'primary-blue': '#3B82F6',
+            'primary-action': '#2563EB',
+            'on-primary-action': '#FFFFFF',
+            'accent-teal': '#16A085',
+            'main-text': '#1F2937',
+            'secondary-text': '#6B7280',
+            'muted-text': '#9CA3AF',
+            'border': '#E5E7EB',
+            'border-strong': '#D1D5DB',
+            'info-bg': '#EFF6FF',
+            'on-info-bg': '#1E40AF',
+            'success-bg': '#ECFDF5',
+            'on-success-bg': '#065F46',
+            'warning-bg': '#FFFBEB',
+            'on-warning-bg': '#92400E',
+            'error-bg': '#FEF2F2',
+            'on-error-bg': '#991B1B',
+            'neutral-bg': '#F3F4F6',
+            'on-neutral-bg': '#374151',
+            'chart-indigo': '#6366F1',
+            'chart-amber': '#F59E0B',
+            'chart-rose': '#EF4444',
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '8px',
+            'md': '10px',
+            'lg': '12px',
+            'full': '9999px',
+          },
+          spacing: {
+            'xs': '4px',
+            'sm': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '20px',
+            '2xl': '24px',
+            '3xl': '32px',
+          },
+          fontFamily: {
+            'headline': ['"Inter"', 'sans-serif'],
+            'title': ['"Inter"', 'sans-serif'],
+            'metric': ['"Inter"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+            'caption': ['"Inter"', 'sans-serif'],
+          },
+          fontSize: {
+            'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.02em', fontWeight: '700' }],
+            'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.015em', fontWeight: '600' }],
+            'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.01em', fontWeight: '600' }],
+            'metric-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.025em', fontWeight: '700' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+            'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+            'caption-xs': ['11px', { lineHeight: '16px', letterSpacing: '0.04em', fontWeight: '600' }],
+          },
+          transitionDuration: {
+            'state-change': '150ms',
+            'surface-enter': '320ms',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes modalPop {
+      from { transform: scale(0.98) translateY(6px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .animate-section {
+      animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .delay-1 { animation-delay: 0.03s; }
+    .delay-2 { animation-delay: 0.07s; }
+    .delay-3 { animation-delay: 0.11s; }
+    .modal-panel-enter {
+      animation: modalPop 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .btn-spin {
+      animation: spin 0.7s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-section,
+      .modal-panel-enter,
+      .btn-spin {
+        animation: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-main-background text-main-text font-body">
+
+  <div class="min-h-screen flex bg-main-background">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-primary-navy/50 z-40 lg:hidden hidden transition-opacity" aria-hidden="true"></div>
+
+    <!-- Fixed Left Sidebar -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 min-h-screen bg-primary-navy text-on-primary-navy flex flex-col justify-between border-r border-navy-border transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
+      <div>
+        <!-- Brand Header with Exact Original Logo -->
+        <div class="px-xl py-lg border-b border-navy-border flex items-center justify-between gap-md">
+          <div class="flex flex-col items-start gap-xs">
+            <a href="index.html" class="inline-flex items-center bg-white/95 px-md py-xs rounded-lg shadow-sm">
+              <img src="../frontend/assets/images/logo/meher-handloom-logo.svg" alt="Meher Handloom" class="h-8 w-auto object-contain">
+            </a>
+            <span class="font-caption text-caption-xs uppercase text-navy-muted tracking-wider">Admin Console</span>
+          </div>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden p-xs rounded text-navy-muted hover:text-on-primary-navy hover:bg-navy-hover transition-colors">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Admin Navigation" class="px-md py-lg flex flex-col gap-xs">
+          <a href="index.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="products.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="package" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Products</span>
+          </a>
+
+          <a href="orders.html" class="flex items-center justify-between px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <span class="flex items-center gap-md">
+              <i data-lucide="shopping-bag" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span>Orders</span>
+            </span>
+            <span id="sidebar-pending-orders" class="hidden px-sm py-0.5 rounded-full bg-primary-action text-on-primary-action font-caption text-caption-xs tabular-nums">0</span>
+          </a>
+
+          <a href="customers.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="users" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Customers</span>
+          </a>
+
+          <a href="memberships.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="award" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Membership</span>
+          </a>
+
+          <a href="suggestions.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="message-square" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Suggestions</span>
+          </a>
+
+          <a href="banners.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="image" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Banners</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Account Actions -->
+      <div class="px-md py-lg border-t border-navy-border flex flex-col gap-xs">
+        <a href="profile.html" aria-current="page" class="relative flex items-center gap-md px-md py-sm rounded bg-navy-hover text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+          <span class="absolute left-0 top-1.5 bottom-1.5 w-1 rounded-r bg-primary-blue" aria-hidden="true"></span>
+          <i data-lucide="user-cog" class="w-4 h-4 text-primary-blue shrink-0" aria-hidden="true"></i>
+          <span>Admin Profile</span>
+        </a>
+        <button id="sidebar-logout-btn" type="button" class="w-full flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change text-left">
+          <i data-lucide="log-out" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 lg:pl-64 flex flex-col min-w-0">
+      <!-- Top Navigation Bar -->
+      <header class="sticky top-0 z-30 bg-card-background border-b border-border px-lg sm:px-2xl py-md">
+        <div class="flex flex-wrap items-center justify-between gap-lg">
+          <div class="flex items-center gap-md">
+            <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border text-main-text hover:bg-surface-subtle transition-colors">
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+            <div>
+              <h1 class="font-headline text-headline-lg text-main-text">Admin Profile</h1>
+              <p class="font-body text-body-sm text-secondary-text">Manage your administrator identity, password and session security.</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-md">
+            <!-- Notification Bell -->
+            <div class="relative">
+              <button id="notif-btn" type="button" aria-label="Notifications" aria-expanded="false" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-card-background text-secondary-text border border-border hover:bg-surface-subtle hover:text-main-text transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+                <i data-lucide="bell" class="w-4 h-4"></i>
+                <span id="notif-dot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary-blue ring-2 ring-card-background"></span>
+              </button>
+
+              <div id="notif-menu" hidden class="absolute right-0 mt-sm w-80 bg-card-background border border-border rounded-lg shadow-lg z-40 py-sm">
+                <div class="px-lg py-sm border-b border-border flex items-center justify-between">
+                  <span class="font-title text-title-md text-main-text">Notifications</span>
+                  <span id="notif-count" class="font-label text-label-sm text-primary-action">0 active</span>
+                </div>
+                <div id="notif-list" class="divide-y divide-border">
+                  <div class="px-lg py-md text-body-sm text-secondary-text">Checking updates...</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Admin Profile Dropdown -->
+            <div class="relative">
+              <button id="profile-btn" type="button" aria-expanded="false" class="flex items-center gap-sm pl-xs pr-sm py-xs rounded border border-transparent hover:bg-surface-subtle hover:border-border transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+                <span id="topbar-avatar-initials" class="w-8 h-8 rounded-full bg-primary-navy text-on-primary-navy font-label text-label-sm flex items-center justify-center shrink-0">AD</span>
+                <div class="hidden sm:flex flex-col items-start text-left">
+                  <span id="topbar-name" class="font-label text-label-md text-main-text leading-tight">Admin</span>
+                  <span id="topbar-role" class="font-label text-label-sm text-secondary-text leading-tight">Administrator</span>
+                </div>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-secondary-text hidden sm:block" aria-hidden="true"></i>
+              </button>
+
+              <div id="profile-menu" hidden class="absolute right-0 mt-sm w-48 bg-card-background border border-border rounded-lg shadow-lg z-40 py-xs">
+                <a href="profile.html" class="flex items-center gap-sm px-lg py-sm text-body-sm font-body text-main-text hover:bg-surface-subtle transition-colors">
+                  <i data-lucide="user-cog" class="w-4 h-4 text-secondary-text" aria-hidden="true"></i>
+                  <span>Admin Profile</span>
+                </a>
+                <div class="my-xs border-t border-border"></div>
+                <button id="topbar-logout-btn" type="button" class="w-full flex items-center gap-sm px-lg py-sm text-body-sm font-body text-on-error-bg hover:bg-error-bg transition-colors text-left">
+                  <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+                  <span>Logout</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-lg sm:p-2xl flex flex-col gap-xl max-w-[1440px] w-full mx-auto">
+
+        <!-- Error Banner -->
+        <div id="profile-error-banner" hidden class="bg-error-bg border border-border rounded-lg px-lg py-md flex flex-wrap items-center justify-between gap-md">
+          <div class="flex items-center gap-sm text-on-error-bg">
+            <i data-lucide="alert-circle" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span id="profile-error-text" class="font-label text-label-md">Failed to load administrator profile.</span>
+          </div>
+          <button id="retry-load-btn" type="button" class="px-md py-xs rounded bg-card-background border border-border text-main-text font-label text-label-sm hover:bg-surface-subtle transition-colors">Retry</button>
+        </div>
+
+        <!-- Clean Profile Header Card -->
+        <section aria-label="Administrator Overview" class="animate-section delay-1 bg-card-background border border-border rounded-lg p-xl hover:border-border-strong transition-colors shadow-xs">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-lg">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-lg">
+              <!-- Initials Avatar -->
+              <div class="relative inline-flex self-start sm:self-auto shrink-0">
+                <div id="header-avatar-initials" class="w-20 h-20 rounded-full bg-primary-navy text-on-primary-navy font-headline text-2xl font-bold flex items-center justify-center border-2 border-border shadow-xs select-none">AD</div>
+                <span id="header-active-dot" class="absolute bottom-0.5 right-0.5 w-4 h-4 rounded-full bg-on-success-bg border-2 border-card-background" title="Account Active"></span>
+              </div>
+
+              <!-- Name, Email & Badges -->
+              <div class="flex flex-col gap-xs">
+                <div class="flex flex-wrap items-center gap-sm">
+                  <h2 id="header-admin-name" class="font-headline text-headline-md text-main-text">Loading profile...</h2>
+                  <span id="header-role-badge" class="inline-flex items-center gap-1 px-sm py-0.5 rounded-full bg-info-bg text-on-info-bg font-label text-label-sm whitespace-nowrap">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+                    <span id="header-admin-role" class="whitespace-nowrap">—</span>
+                  </span>
+                  <span id="header-status-badge" class="inline-flex items-center gap-1.5 px-sm py-0.5 rounded-full bg-success-bg text-on-success-bg font-label text-label-sm whitespace-nowrap">
+                    <span id="header-status-dot" class="w-1.5 h-1.5 rounded-full bg-on-success-bg shrink-0"></span>
+                    <span id="header-admin-status" class="whitespace-nowrap">Active</span>
+                  </span>
+                </div>
+                <p id="header-admin-email" class="font-body text-body-sm text-secondary-text">—</p>
+                <p id="header-admin-meta" class="font-body text-body-sm text-secondary-text">Meher Handloom Admin Console</p>
+              </div>
+            </div>
+
+            <!-- Quick Edit Trigger -->
+            <div class="flex flex-wrap items-center gap-sm">
+              <button id="header-edit-btn" type="button" class="inline-flex items-center gap-sm px-lg py-sm rounded bg-primary-action text-on-primary-action font-label text-label-md hover:bg-primary-blue transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+                <i data-lucide="pencil" class="w-4 h-4" aria-hidden="true"></i>
+                <span>Edit Profile</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Main Two-Column Account & Security Layout -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-xl items-start">
+
+          <!-- Left Column (7 cols): Profile Information + Change Password -->
+          <div class="xl:col-span-7 flex flex-col gap-xl">
+
+            <!-- Profile Information Section -->
+            <section aria-label="Profile Information" class="animate-section delay-2 bg-card-background border border-border rounded-lg overflow-hidden hover:border-border-strong transition-colors shadow-xs">
+              <div class="px-xl py-lg border-b border-border flex flex-wrap items-center justify-between gap-md">
+                <div class="flex items-center gap-sm">
+                  <div class="w-9 h-9 rounded-lg bg-info-bg text-on-info-bg flex items-center justify-center shrink-0">
+                    <i data-lucide="user" class="w-4 h-4" aria-hidden="true"></i>
+                  </div>
+                  <div>
+                    <h2 class="font-title text-title-md text-main-text">Profile Information</h2>
+                    <p class="font-body text-body-sm text-secondary-text">View your administrator account details and update your display name.</p>
+                  </div>
+                </div>
+                <span id="profile-mode-pill" class="inline-flex items-center px-sm py-0.5 rounded bg-surface-subtle border border-border font-label text-label-sm text-secondary-text whitespace-nowrap">Read-only</span>
+              </div>
+
+              <form id="profile-form" class="p-xl flex flex-col gap-lg" novalidate>
+                <!-- Initials Avatar Summary Row -->
+                <div class="flex flex-wrap items-center justify-between gap-md pb-lg border-b border-border">
+                  <div class="flex items-center gap-md">
+                    <div id="form-avatar-initials" class="w-14 h-14 rounded-full bg-primary-navy text-on-primary-navy font-headline text-lg font-bold flex items-center justify-center border border-border select-none">AD</div>
+                    <div class="flex flex-col gap-0.5">
+                      <span class="font-label text-label-md text-main-text">Administrator Badge</span>
+                      <span class="font-body text-body-sm text-secondary-text">Initials badge automatically generated from your display name.</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Form Fields Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-lg">
+                  <!-- Full Name -->
+                  <div class="flex flex-col gap-xs">
+                    <label for="input-fullname" class="font-label text-label-md text-main-text">Full Name <span class="text-on-error-bg">*</span></label>
+                    <input id="input-fullname" type="text" value="" disabled required class="w-full px-md py-sm rounded bg-surface-subtle border border-border text-body-sm font-body text-main-text disabled:text-secondary-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue focus:border-primary-blue transition-colors">
+                    <p id="err-fullname" hidden class="font-label text-label-sm text-on-error-bg">Full name must be at least 2 characters.</p>
+                  </div>
+
+                  <!-- Email Address (Read-only) -->
+                  <div class="flex flex-col gap-xs">
+                    <label for="input-email" class="font-label text-label-md text-main-text">Email Address</label>
+                    <input id="input-email" type="email" value="" readonly disabled class="w-full px-md py-sm rounded bg-surface-subtle border border-border text-body-sm font-body text-secondary-text cursor-not-allowed">
+                    <p class="font-body text-label-sm text-muted-text">Login email is locked for session security.</p>
+                  </div>
+
+                  <!-- Admin Role (Read-only) -->
+                  <div class="flex flex-col gap-xs">
+                    <label for="input-role" class="font-label text-label-md text-main-text">Admin Role</label>
+                    <input id="input-role" type="text" value="" readonly disabled class="w-full px-md py-sm rounded bg-surface-subtle border border-border text-body-sm font-body text-secondary-text cursor-not-allowed">
+                  </div>
+
+                  <!-- Account Created Date (Read-only) -->
+                  <div class="flex flex-col gap-xs">
+                    <label for="input-created" class="font-label text-label-md text-main-text">Account Created Date</label>
+                    <input id="input-created" type="text" value="" readonly disabled class="w-full px-md py-sm rounded bg-surface-subtle border border-border text-body-sm font-body text-secondary-text tabular-nums cursor-not-allowed">
+                  </div>
+                </div>
+
+                <!-- Profile Actions -->
+                <div class="flex flex-wrap items-center justify-end gap-sm pt-md border-t border-border">
+                  <button id="edit-profile-btn" type="button" class="inline-flex items-center gap-sm px-lg py-sm rounded border border-border bg-card-background text-main-text font-label text-label-md hover:bg-surface-subtle transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+                    <i data-lucide="pencil" class="w-4 h-4 text-secondary-text" aria-hidden="true"></i>
+                    <span>Edit Profile</span>
+                  </button>
+
+                  <button id="cancel-profile-btn" type="button" hidden class="inline-flex items-center gap-sm px-md py-sm rounded border border-border bg-card-background text-main-text font-label text-label-md hover:bg-surface-subtle transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+                    <span>Cancel</span>
+                  </button>
+
+                  <button id="save-profile-btn" type="submit" hidden class="inline-flex items-center gap-sm px-lg py-sm rounded bg-primary-action text-on-primary-action font-label text-label-md hover:bg-primary-blue transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+                    <i id="save-profile-icon" data-lucide="check" class="w-4 h-4" aria-hidden="true"></i>
+                    <span id="save-profile-text">Save Changes</span>
+                  </button>
+                </div>
+              </form>
+            </section>
+
+            <!-- Security Settings Section: Change Password -->
+            <section aria-label="Security Settings" class="animate-section delay-3 bg-card-background border border-border rounded-lg overflow-hidden hover:border-border-strong transition-colors shadow-xs">
+              <div class="px-xl py-lg border-b border-border flex items-center gap-sm">
+                <div class="w-9 h-9 rounded-lg bg-warning-bg text-on-warning-bg flex items-center justify-center shrink-0">
+                  <i data-lucide="lock" class="w-4 h-4" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <h2 class="font-title text-title-md text-main-text">Security Settings — Change Password</h2>
+                  <p class="font-body text-body-sm text-secondary-text">Use a strong, unique password to protect your store administrator account.</p>
+                </div>
+              </div>
+
+              <form id="password-form" class="p-xl flex flex-col gap-lg" novalidate>
+                <!-- Current Password -->
+                <div class="flex flex-col gap-xs">
+                  <label for="pwd-current" class="font-label text-label-md text-main-text">Current Password <span class="text-on-error-bg">*</span></label>
+                  <div class="relative">
+                    <input id="pwd-current" type="password" autocomplete="current-password" placeholder="Enter your current password" class="w-full pl-md pr-10 py-sm rounded bg-card-background border border-border text-body-sm font-body text-main-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue focus:border-primary-blue transition-colors">
+                    <button type="button" data-toggle-pwd="pwd-current" aria-label="Show current password" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded text-secondary-text hover:text-main-text transition-transform active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+                      <i data-lucide="eye" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                  <p id="err-pwd-current" hidden class="font-label text-label-sm text-on-error-bg">Please enter your current password.</p>
+                </div>
+
+                <!-- New Password + Confirm New Password -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-lg">
+                  <div class="flex flex-col gap-xs">
+                    <label for="pwd-new" class="font-label text-label-md text-main-text">New Password <span class="text-on-error-bg">*</span></label>
+                    <div class="relative">
+                      <input id="pwd-new" type="password" autocomplete="new-password" placeholder="Minimum 8 characters" class="w-full pl-md pr-10 py-sm rounded bg-card-background border border-border text-body-sm font-body text-main-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue focus:border-primary-blue transition-colors">
+                      <button type="button" data-toggle-pwd="pwd-new" aria-label="Show new password" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded text-secondary-text hover:text-main-text transition-transform active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+                        <i data-lucide="eye" class="w-4 h-4"></i>
+                      </button>
+                    </div>
+                    <p id="err-pwd-new" hidden class="font-label text-label-sm text-on-error-bg">New password must be at least 8 characters.</p>
+                  </div>
+
+                  <!-- Confirm New Password -->
+                  <div class="flex flex-col gap-xs">
+                    <label for="pwd-confirm" class="font-label text-label-md text-main-text">Confirm New Password <span class="text-on-error-bg">*</span></label>
+                    <div class="relative">
+                      <input id="pwd-confirm" type="password" autocomplete="new-password" placeholder="Re-enter new password" class="w-full pl-md pr-10 py-sm rounded bg-card-background border border-border text-body-sm font-body text-main-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue focus:border-primary-blue transition-colors">
+                      <button type="button" data-toggle-pwd="pwd-confirm" aria-label="Show confirm password" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded text-secondary-text hover:text-main-text transition-transform active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+                        <i data-lucide="eye" class="w-4 h-4"></i>
+                      </button>
+                    </div>
+                    <p id="err-pwd-confirm" hidden class="font-label text-label-sm text-on-error-bg">Passwords do not match.</p>
+                  </div>
+                </div>
+
+                <!-- Password Strength Meter -->
+                <div class="p-md rounded-lg bg-surface-subtle border border-border flex flex-col gap-sm">
+                  <div class="flex items-center justify-between gap-sm">
+                    <span class="font-label text-label-sm text-secondary-text">Password Strength</span>
+                    <span id="pwd-strength-label" class="font-label text-label-sm text-secondary-text">Not entered</span>
+                  </div>
+                  <div class="grid grid-cols-4 gap-xs" aria-hidden="true">
+                    <div id="str-bar-1" class="h-1.5 rounded-full bg-border transition-colors"></div>
+                    <div id="str-bar-2" class="h-1.5 rounded-full bg-border transition-colors"></div>
+                    <div id="str-bar-3" class="h-1.5 rounded-full bg-border transition-colors"></div>
+                    <div id="str-bar-4" class="h-1.5 rounded-full bg-border transition-colors"></div>
+                  </div>
+                  <p class="font-body text-body-sm text-secondary-text">Minimum 8 characters required. Mix uppercase letters, numbers and symbols for stronger security.</p>
+                </div>
+
+                <div class="flex items-center justify-end pt-sm border-t border-border">
+                  <button id="update-password-btn" type="submit" class="inline-flex items-center gap-sm px-lg py-sm rounded bg-primary-action text-on-primary-action font-label text-label-md hover:bg-primary-blue transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+                    <i data-lucide="key-round" class="w-4 h-4" aria-hidden="true"></i>
+                    <span id="update-password-text">Update Password</span>
+                  </button>
+                </div>
+              </form>
+            </section>
+          </div>
+
+          <!-- Right Column (5 cols): Account Information + Security & Session Information -->
+          <div class="xl:col-span-5 flex flex-col gap-xl">
+
+            <!-- Account Information Section -->
+            <section aria-label="Account Information" class="animate-section delay-2 bg-card-background border border-border rounded-lg overflow-hidden hover:border-border-strong transition-colors shadow-xs">
+              <div class="px-xl py-lg border-b border-border flex items-center gap-sm">
+                <div class="w-9 h-9 rounded-lg bg-info-bg text-on-info-bg flex items-center justify-center shrink-0">
+                  <i data-lucide="id-card" class="w-4 h-4" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <h2 class="font-title text-title-md text-main-text">Account Information</h2>
+                  <p class="font-body text-body-sm text-secondary-text">Read-only administrator identity details.</p>
+                </div>
+              </div>
+
+              <dl class="divide-y divide-border px-xl">
+                <div class="py-md flex items-center justify-between gap-md">
+                  <dt class="font-body text-body-sm text-secondary-text">Admin ID</dt>
+                  <dd id="info-admin-id" class="font-label text-label-md text-main-text tabular-nums">—</dd>
+                </div>
+                <div class="py-md flex items-center justify-between gap-md">
+                  <dt class="font-body text-body-sm text-secondary-text">Admin Name</dt>
+                  <dd id="info-admin-name" class="font-label text-label-md text-main-text text-right">—</dd>
+                </div>
+                <div class="py-md flex items-center justify-between gap-md">
+                  <dt class="font-body text-body-sm text-secondary-text">Email Address</dt>
+                  <dd id="info-admin-email" class="font-label text-label-md text-main-text text-right break-all">—</dd>
+                </div>
+                <div class="py-md flex items-center justify-between gap-md">
+                  <dt class="font-body text-body-sm text-secondary-text">Account Role</dt>
+                  <dd>
+                    <span class="inline-flex items-center px-sm py-0.5 rounded-full bg-info-bg text-on-info-bg font-label text-label-sm whitespace-nowrap">
+                      <span id="info-admin-role" class="whitespace-nowrap">—</span>
+                    </span>
+                  </dd>
+                </div>
+                <div class="py-md flex items-center justify-between gap-md">
+                  <dt class="font-body text-body-sm text-secondary-text">Account Status</dt>
+                  <dd>
+                    <span id="info-status-badge" class="inline-flex items-center gap-1.5 px-sm py-0.5 rounded-full bg-success-bg text-on-success-bg font-label text-label-sm whitespace-nowrap">
+                      <span id="info-status-dot" class="w-1.5 h-1.5 rounded-full bg-on-success-bg shrink-0"></span>
+                      <span id="info-admin-status" class="whitespace-nowrap">—</span>
+                    </span>
+                  </dd>
+                </div>
+                <div class="py-md flex items-center justify-between gap-md">
+                  <dt class="font-body text-body-sm text-secondary-text">Account Created</dt>
+                  <dd id="info-admin-created" class="font-label text-label-md text-main-text tabular-nums">—</dd>
+                </div>
+              </dl>
+            </section>
+
+            <!-- Security and Session Information Section -->
+            <section aria-label="Security and Session Information" class="animate-section delay-3 bg-card-background border border-border rounded-lg overflow-hidden hover:border-border-strong transition-colors shadow-xs">
+              <div class="px-xl py-lg border-b border-border flex items-center gap-sm">
+                <div class="w-9 h-9 rounded-lg bg-success-bg text-on-success-bg flex items-center justify-center shrink-0">
+                  <i data-lucide="shield" class="w-4 h-4" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <h2 class="font-title text-title-md text-main-text">Security &amp; Session Information</h2>
+                  <p class="font-body text-body-sm text-secondary-text">Current authentication status and recent sign-in activity.</p>
+                </div>
+              </div>
+
+              <div class="p-xl flex flex-col gap-md">
+                <!-- Current Login Status -->
+                <div class="p-md rounded-lg bg-surface-subtle border border-border flex items-center justify-between gap-md">
+                  <div class="flex items-center gap-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-on-success-bg shrink-0"></span>
+                    <div>
+                      <p class="font-label text-label-md text-main-text">Current Login Status</p>
+                      <p class="font-body text-body-sm text-secondary-text">Isolated administrator session active</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center px-sm py-0.5 rounded-full bg-success-bg text-on-success-bg font-label text-label-sm whitespace-nowrap">
+                    <span class="whitespace-nowrap">Signed In</span>
+                  </span>
+                </div>
+
+                <!-- Last Login Info -->
+                <div class="p-md rounded-lg border border-border flex items-start gap-sm">
+                  <i data-lucide="clock" class="w-4 h-4 text-primary-blue mt-0.5 shrink-0" aria-hidden="true"></i>
+                  <div class="flex flex-col gap-0.5">
+                    <span class="font-label text-label-md text-main-text">Last Login</span>
+                    <span id="info-last-login" class="font-body text-body-sm text-secondary-text tabular-nums">—</span>
+                  </div>
+                </div>
+
+                <!-- Logout Action -->
+                <div class="pt-sm border-t border-border flex items-center justify-between gap-md">
+                  <span class="font-body text-body-sm text-secondary-text">End your current admin session safely.</span>
+                  <button id="session-logout-btn" type="button" class="inline-flex items-center gap-sm px-md py-sm rounded border border-border bg-error-bg text-on-error-bg font-label text-label-md hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+                    <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+                    <span>Logout</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal (Password Update & Logout) -->
+  <div id="confirm-modal-overlay" hidden class="fixed inset-0 z-50 flex items-center justify-center p-md bg-primary-navy/50 backdrop-blur-[1px]" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="w-full max-w-md bg-card-background rounded-xl border border-border shadow-xl p-xl flex flex-col gap-md modal-panel-enter">
+      <div class="flex items-start gap-md">
+        <div id="confirm-icon-wrap" class="w-10 h-10 rounded-full bg-warning-bg text-on-warning-bg flex items-center justify-center shrink-0">
+          <i data-lucide="shield-alert" class="w-5 h-5" aria-hidden="true"></i>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <h2 id="confirm-title" class="font-title text-title-md text-main-text">Confirm Action</h2>
+          <p id="confirm-message" class="font-body text-body-sm text-secondary-text">Are you sure you want to proceed?</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-sm pt-sm">
+        <button id="confirm-cancel-btn" type="button" class="px-md py-sm rounded border border-border bg-card-background text-main-text font-label text-label-md hover:bg-surface-subtle transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">Cancel</button>
+        <button id="confirm-proceed-btn" type="button" class="px-lg py-sm rounded bg-primary-action text-on-primary-action font-label text-label-md hover:bg-primary-blue transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" hidden role="status" aria-live="polite" class="fixed bottom-lg right-lg z-50 flex items-center gap-sm px-lg py-md rounded-lg bg-primary-navy text-on-primary-navy shadow-lg border border-navy-border font-label text-label-md">
+    <i id="toast-icon" data-lucide="check-circle-2" class="w-4 h-4 text-primary-blue shrink-0" aria-hidden="true"></i>
+    <span id="toast-message">Changes saved</span>
+  </div>
+
+  <script src="assets/js/admin-api.js"></script>
+  <script>
+    (function () {
+      let currentAdmin = null;
+      let pendingConfirmAction = null;
+      let toastTimer = null;
+
+      // Elements
+      const errorBanner = document.getElementById('profile-error-banner');
+      const errorText = document.getElementById('profile-error-text');
+      const retryLoadBtn = document.getElementById('retry-load-btn');
+
+      const inputFullName = document.getElementById('input-fullname');
+      const inputEmail = document.getElementById('input-email');
+      const inputRole = document.getElementById('input-role');
+      const inputCreated = document.getElementById('input-created');
+      const profileModePill = document.getElementById('profile-mode-pill');
+
+      const editProfileBtn = document.getElementById('edit-profile-btn');
+      const headerEditBtn = document.getElementById('header-edit-btn');
+      const cancelProfileBtn = document.getElementById('cancel-profile-btn');
+      const saveProfileBtn = document.getElementById('save-profile-btn');
+      const saveProfileText = document.getElementById('save-profile-text');
+      const errFullName = document.getElementById('err-fullname');
+
+      // Display targets
+      const topbarAvatarInitials = document.getElementById('topbar-avatar-initials');
+      const topbarName = document.getElementById('topbar-name');
+      const topbarRole = document.getElementById('topbar-role');
+      const headerAvatarInitials = document.getElementById('header-avatar-initials');
+      const headerActiveDot = document.getElementById('header-active-dot');
+      const headerAdminName = document.getElementById('header-admin-name');
+      const headerAdminRole = document.getElementById('header-admin-role');
+      const headerStatusBadge = document.getElementById('header-status-badge');
+      const headerStatusDot = document.getElementById('header-status-dot');
+      const headerAdminStatus = document.getElementById('header-admin-status');
+      const headerAdminEmail = document.getElementById('header-admin-email');
+      const headerAdminMeta = document.getElementById('header-admin-meta');
+      const formAvatarInitials = document.getElementById('form-avatar-initials');
+
+      const infoAdminId = document.getElementById('info-admin-id');
+      const infoAdminName = document.getElementById('info-admin-name');
+      const infoAdminEmail = document.getElementById('info-admin-email');
+      const infoAdminRole = document.getElementById('info-admin-role');
+      const infoStatusBadge = document.getElementById('info-status-badge');
+      const infoStatusDot = document.getElementById('info-status-dot');
+      const infoAdminStatus = document.getElementById('info-admin-status');
+      const infoAdminCreated = document.getElementById('info-admin-created');
+      const infoLastLogin = document.getElementById('info-last-login');
+
+      // Password elements
+      const pwdForm = document.getElementById('password-form');
+      const pwdCurrent = document.getElementById('pwd-current');
+      const pwdNew = document.getElementById('pwd-new');
+      const pwdConfirm = document.getElementById('pwd-confirm');
+      const errPwdCurrent = document.getElementById('err-pwd-current');
+      const errPwdNew = document.getElementById('err-pwd-new');
+      const errPwdConfirm = document.getElementById('err-pwd-confirm');
+      const pwdStrengthLabel = document.getElementById('pwd-strength-label');
+      const updatePasswordBtn = document.getElementById('update-password-btn');
+      const updatePasswordText = document.getElementById('update-password-text');
+      const strBars = [
+        document.getElementById('str-bar-1'),
+        document.getElementById('str-bar-2'),
+        document.getElementById('str-bar-3'),
+        document.getElementById('str-bar-4')
+      ];
+
+      // Confirm Modal
+      const confirmOverlay = document.getElementById('confirm-modal-overlay');
+      const confirmTitle = document.getElementById('confirm-title');
+      const confirmMessage = document.getElementById('confirm-message');
+      const confirmProceedBtn = document.getElementById('confirm-proceed-btn');
+      const confirmIconWrap = document.getElementById('confirm-icon-wrap');
+
+      function showToast(msg, isError = false) {
+        const toast = document.getElementById('toast');
+        const toastIcon = document.getElementById('toast-icon');
+        document.getElementById('toast-message').textContent = msg;
+        toastIcon.setAttribute('data-lucide', isError ? 'alert-circle' : 'check-circle-2');
+        toastIcon.className = `w-4 h-4 shrink-0 ${isError ? 'text-chart-rose' : 'text-primary-blue'}`;
+        lucide.createIcons();
+        toast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toast.hidden = true; }, 3400);
+      }
+
+      function getInitials(name) {
+        const parts = String(name || 'AD').trim().split(/\s+/).filter(Boolean);
+        if (parts.length === 0) return 'AD';
+        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+      }
+
+      function formatRole(role) {
+        const map = {
+          super_admin: 'Super Admin',
+          manager: 'Manager',
+          support: 'Support'
+        };
+        return map[role] || String(role || 'Admin').replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+      }
+
+      function formatDateTime(dt) {
+        if (!dt) return '—';
+        const d = new Date(String(dt).replace(' ', 'T'));
+        if (isNaN(d.getTime())) return String(dt);
+        return d.toLocaleString('en-IN', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true
+        });
+      }
+
+      function renderAdmin(admin) {
+        currentAdmin = Object.assign({}, currentAdmin || {}, admin);
+        const name = currentAdmin.name || 'Administrator';
+        const email = currentAdmin.email || '—';
+        const roleLabel = formatRole(currentAdmin.role);
+        const isActive = Number(currentAdmin.is_active ?? 1) === 1;
+        const initials = getInitials(name);
+        const createdText = AdminUI.date(currentAdmin.created_at);
+        const lastLoginText = formatDateTime(currentAdmin.last_login);
+
+        // Avatars & topbar
+        topbarAvatarInitials.textContent = initials;
+        headerAvatarInitials.textContent = initials;
+        formAvatarInitials.textContent = initials;
+        topbarName.textContent = name;
+        topbarRole.textContent = roleLabel;
+
+        // Overview Header
+        headerAdminName.textContent = name;
+        headerAdminRole.textContent = roleLabel;
+        headerAdminEmail.textContent = email;
+        headerAdminMeta.textContent = `Meher Handloom Admin Console • Admin ID #${currentAdmin.id ?? '—'}`;
+        headerAdminStatus.textContent = isActive ? 'Active' : 'Inactive';
+        headerActiveDot.className = `absolute bottom-0.5 right-0.5 w-4 h-4 rounded-full border-2 border-card-background ${isActive ? 'bg-on-success-bg' : 'bg-on-error-bg'}`;
+        headerStatusBadge.className = `inline-flex items-center gap-1.5 px-sm py-0.5 rounded-full font-label text-label-sm whitespace-nowrap ${isActive ? 'bg-success-bg text-on-success-bg' : 'bg-error-bg text-on-error-bg'}`;
+        headerStatusDot.className = `w-1.5 h-1.5 rounded-full shrink-0 ${isActive ? 'bg-on-success-bg' : 'bg-on-error-bg'}`;
+
+        // Profile Form
+        inputFullName.value = name;
+        inputEmail.value = email;
+        inputRole.value = roleLabel;
+        inputCreated.value = createdText;
+
+        // Account Info card
+        infoAdminId.textContent = `#${currentAdmin.id ?? '—'}`;
+        infoAdminName.textContent = name;
+        infoAdminEmail.textContent = email;
+        infoAdminRole.textContent = roleLabel;
+        infoAdminStatus.textContent = isActive ? 'Active' : 'Inactive';
+        infoStatusBadge.className = `inline-flex items-center gap-1.5 px-sm py-0.5 rounded-full font-label text-label-sm whitespace-nowrap ${isActive ? 'bg-success-bg text-on-success-bg' : 'bg-error-bg text-on-error-bg'}`;
+        infoStatusDot.className = `w-1.5 h-1.5 rounded-full shrink-0 ${isActive ? 'bg-on-success-bg' : 'bg-on-error-bg'}`;
+        infoAdminCreated.textContent = createdText;
+        infoLastLogin.textContent = lastLoginText;
+      }
+
+      async function loadAdminProfile() {
+        errorBanner.hidden = true;
+        try {
+          const data = await MeherAdminAPI.auth.me();
+          if (!data || !data.admin) {
+            throw new Error('Administrator record was not returned.');
+          }
+          renderAdmin(data.admin);
+        } catch (err) {
+          errorText.textContent = err.message || 'Failed to load administrator profile.';
+          errorBanner.hidden = false;
+        }
+      }
+
+      async function loadHeaderNotifications() {
+        try {
+          const ov = await MeherAdminAPI.dashboard.overview();
+          const pendingOrders = Number(ov?.kpis?.pending_orders ?? 0);
+          const pendingSuggestions = Number(ov?.kpis?.pending_suggestions ?? 0);
+          const sidebarBadge = document.getElementById('sidebar-pending-orders');
+          if (pendingOrders > 0) {
+            sidebarBadge.textContent = pendingOrders;
+            sidebarBadge.classList.remove('hidden');
+          } else {
+            sidebarBadge.classList.add('hidden');
+          }
+
+          const items = [];
+          if (pendingOrders > 0) {
+            items.push(`<a href="orders.html" class="block px-lg py-md hover:bg-surface-subtle transition-colors">
+              <p class="font-label text-label-md text-main-text">${pendingOrders} pending order${pendingOrders === 1 ? '' : 's'}</p>
+              <p class="font-body text-body-sm text-secondary-text">Review and process awaiting orders</p>
+            </a>`);
+          }
+          if (pendingSuggestions > 0) {
+            items.push(`<a href="suggestions.html" class="block px-lg py-md hover:bg-surface-subtle transition-colors">
+              <p class="font-label text-label-md text-main-text">${pendingSuggestions} new suggestion${pendingSuggestions === 1 ? '' : 's'}</p>
+              <p class="font-body text-body-sm text-secondary-text">Customer feedback awaiting review</p>
+            </a>`);
+          }
+
+          const notifDot = document.getElementById('notif-dot');
+          const notifCount = document.getElementById('notif-count');
+          const notifList = document.getElementById('notif-list');
+          if (items.length > 0) {
+            notifDot.classList.remove('hidden');
+            notifCount.textContent = `${items.length} active`;
+            notifList.innerHTML = items.join('');
+          } else {
+            notifDot.classList.add('hidden');
+            notifCount.textContent = '0 active';
+            notifList.innerHTML = '<div class="px-lg py-md text-body-sm text-secondary-text">No pending notifications.</div>';
+          }
+        } catch (_) {
+          // Non-critical for profile view
+        }
+      }
+
+      function setEditMode(editing) {
+        inputFullName.disabled = !editing;
+        inputFullName.classList.toggle('bg-surface-subtle', !editing);
+        inputFullName.classList.toggle('bg-card-background', editing);
+
+        editProfileBtn.hidden = editing;
+        cancelProfileBtn.hidden = !editing;
+        saveProfileBtn.hidden = !editing;
+
+        profileModePill.textContent = editing ? 'Editing' : 'Read-only';
+        profileModePill.className = editing
+          ? 'inline-flex items-center px-sm py-0.5 rounded bg-info-bg border border-border font-label text-label-sm text-on-info-bg whitespace-nowrap'
+          : 'inline-flex items-center px-sm py-0.5 rounded bg-surface-subtle border border-border font-label text-label-sm text-secondary-text whitespace-nowrap';
+
+        if (editing) {
+          inputFullName.focus();
+        }
+      }
+
+      editProfileBtn.addEventListener('click', () => setEditMode(true));
+      headerEditBtn.addEventListener('click', () => {
+        setEditMode(true);
+        document.getElementById('profile-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
+      cancelProfileBtn.addEventListener('click', () => {
+        if (currentAdmin) inputFullName.value = currentAdmin.name || '';
+        errFullName.hidden = true;
+        setEditMode(false);
+      });
+
+      document.getElementById('profile-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        const nameVal = inputFullName.value.trim();
+        if (nameVal.length < 2) {
+          errFullName.hidden = false;
+          inputFullName.focus();
+          return;
+        }
+        errFullName.hidden = true;
+
+        saveProfileBtn.disabled = true;
+        saveProfileText.textContent = 'Saving...';
+
+        try {
+          const res = await MeherAdminAPI.auth.updateProfile({ name: nameVal });
+          if (res && res.admin) {
+            renderAdmin(res.admin);
+          } else {
+            renderAdmin({ name: nameVal });
+          }
+          setEditMode(false);
+          showToast('Profile information updated successfully');
+        } catch (err) {
+          showToast(err.message || 'Failed to update profile', true);
+        } finally {
+          saveProfileBtn.disabled = false;
+          saveProfileText.textContent = 'Save Changes';
+        }
+      });
+
+      // Show/Hide Password Toggles
+      document.querySelectorAll('button[data-toggle-pwd]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-toggle-pwd');
+          const input = document.getElementById(targetId);
+          const isPassword = input.type === 'password';
+          input.type = isPassword ? 'text' : 'password';
+          btn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+          btn.innerHTML = `<i data-lucide="${isPassword ? 'eye-off' : 'eye'}" class="w-4 h-4"></i>`;
+          lucide.createIcons();
+        });
+      });
+
+      // Password Strength Meter
+      function evaluateStrength(val) {
+        if (!val) return { score: 0, label: 'Not entered', color: 'bg-border', textClass: 'text-secondary-text' };
+        let score = 0;
+        if (val.length >= 8) score++;
+        if (/[A-Z]/.test(val)) score++;
+        if (/[0-9]/.test(val)) score++;
+        if (/[^A-Za-z0-9]/.test(val)) score++;
+
+        if (score <= 1) return { score: 1, label: 'Weak', color: 'bg-chart-rose', textClass: 'text-on-error-bg' };
+        if (score === 2) return { score: 2, label: 'Fair', color: 'bg-chart-amber', textClass: 'text-on-warning-bg' };
+        if (score === 3) return { score: 3, label: 'Good', color: 'bg-primary-blue', textClass: 'text-on-info-bg' };
+        return { score: 4, label: 'Strong', color: 'bg-on-success-bg', textClass: 'text-on-success-bg' };
+      }
+
+      pwdNew.addEventListener('input', () => {
+        const res = evaluateStrength(pwdNew.value);
+        pwdStrengthLabel.textContent = res.label;
+        pwdStrengthLabel.className = `font-label text-label-sm ${res.textClass}`;
+        strBars.forEach((bar, idx) => {
+          bar.className = `h-1.5 rounded-full transition-colors ${idx < res.score ? res.color : 'bg-border'}`;
+        });
+      });
+
+      function openConfirmModal({ title, message, proceedText, isDanger, onConfirm }) {
+        confirmTitle.textContent = title;
+        confirmMessage.textContent = message;
+        confirmProceedBtn.textContent = proceedText;
+
+        if (isDanger) {
+          confirmIconWrap.className = 'w-10 h-10 rounded-full bg-error-bg text-on-error-bg flex items-center justify-center shrink-0';
+          confirmProceedBtn.className = 'px-lg py-sm rounded bg-on-error-bg text-on-primary-action font-label text-label-md hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue';
+        } else {
+          confirmIconWrap.className = 'w-10 h-10 rounded-full bg-warning-bg text-on-warning-bg flex items-center justify-center shrink-0';
+          confirmProceedBtn.className = 'px-lg py-sm rounded bg-primary-action text-on-primary-action font-label text-label-md hover:bg-primary-blue transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue';
+        }
+
+        pendingConfirmAction = onConfirm;
+        confirmOverlay.hidden = false;
+      }
+
+      pwdForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const cur = pwdCurrent.value;
+        const nw = pwdNew.value;
+        const cnf = pwdConfirm.value;
+
+        let valid = true;
+        if (!cur) {
+          errPwdCurrent.textContent = 'Please enter your current password.';
+          errPwdCurrent.hidden = false;
+          valid = false;
+        } else {
+          errPwdCurrent.hidden = true;
+        }
+        if (nw.length < 8) {
+          errPwdNew.hidden = false;
+          valid = false;
+        } else {
+          errPwdNew.hidden = true;
+        }
+        if (!cnf || nw !== cnf) {
+          errPwdConfirm.hidden = false;
+          valid = false;
+        } else {
+          errPwdConfirm.hidden = true;
+        }
+        if (!valid) return;
+
+        openConfirmModal({
+          title: 'Confirm Password Update',
+          message: 'Your administrator password will be updated immediately. Continue?',
+          proceedText: 'Update Password',
+          isDanger: false,
+          onConfirm: async () => {
+            updatePasswordBtn.disabled = true;
+            updatePasswordText.textContent = 'Updating...';
+            try {
+              const res = await MeherAdminAPI.auth.updateProfile({
+                name: (currentAdmin && currentAdmin.name) ? currentAdmin.name : 'Admin',
+                current_password: cur,
+                new_password: nw
+              });
+              if (res && res.admin) {
+                renderAdmin(res.admin);
+              }
+              pwdCurrent.value = '';
+              pwdNew.value = '';
+              pwdConfirm.value = '';
+              errPwdCurrent.hidden = true;
+              pwdNew.dispatchEvent(new Event('input'));
+              showToast('Administrator password updated successfully');
+            } catch (err) {
+              const msg = err.message || 'Failed to update password.';
+              if (msg.toLowerCase().includes('current password')) {
+                errPwdCurrent.textContent = msg;
+                errPwdCurrent.hidden = false;
+                pwdCurrent.focus();
+              }
+              showToast(msg, true);
+            } finally {
+              updatePasswordBtn.disabled = false;
+              updatePasswordText.textContent = 'Update Password';
+            }
+          }
+        });
+      });
+
+      // Logout triggers
+      function triggerLogoutConfirm() {
+        openConfirmModal({
+          title: 'Sign Out of Admin Panel',
+          message: 'Are you sure you want to end your current administrator session?',
+          proceedText: 'Logout',
+          isDanger: true,
+          onConfirm: async () => {
+            try {
+              await MeherAdminAPI.auth.logout();
+            } finally {
+              window.location.href = 'login.html';
+            }
+          }
+        });
+      }
+
+      document.getElementById('session-logout-btn').addEventListener('click', triggerLogoutConfirm);
+      document.getElementById('sidebar-logout-btn').addEventListener('click', triggerLogoutConfirm);
+      document.getElementById('topbar-logout-btn').addEventListener('click', triggerLogoutConfirm);
+      retryLoadBtn.addEventListener('click', loadAdminProfile);
+
+      document.getElementById('confirm-cancel-btn').addEventListener('click', () => {
+        confirmOverlay.hidden = true;
+        pendingConfirmAction = null;
+      });
+      confirmProceedBtn.addEventListener('click', async () => {
+        const action = pendingConfirmAction;
+        confirmOverlay.hidden = true;
+        pendingConfirmAction = null;
+        if (typeof action === 'function') {
+          await action();
+        }
+      });
+
+      // Sidebar & Header Dropdowns
+      const sidebar = document.getElementById('sidebar');
+      const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+      document.getElementById('open-sidebar-btn').addEventListener('click', () => {
+        sidebar.classList.remove('-translate-x-full');
+        sidebarBackdrop.classList.remove('hidden');
+      });
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        sidebarBackdrop.classList.add('hidden');
+      }
+      document.getElementById('close-sidebar-btn').addEventListener('click', closeSidebar);
+      sidebarBackdrop.addEventListener('click', closeSidebar);
+
+      const notifBtn = document.getElementById('notif-btn');
+      const notifMenu = document.getElementById('notif-menu');
+      const profileBtn = document.getElementById('profile-btn');
+      const profileMenu = document.getElementById('profile-menu');
+
+      notifBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        const next = notifMenu.hidden;
+        notifMenu.hidden = !next;
+        notifBtn.setAttribute('aria-expanded', String(next));
+        profileMenu.hidden = true;
+        profileBtn.setAttribute('aria-expanded', 'false');
+      });
+
+      profileBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        const next = profileMenu.hidden;
+        profileMenu.hidden = !next;
+        profileBtn.setAttribute('aria-expanded', String(next));
+        notifMenu.hidden = true;
+        notifBtn.setAttribute('aria-expanded', 'false');
+      });
+
+      document.addEventListener('click', () => {
+        notifMenu.hidden = true;
+        notifBtn.setAttribute('aria-expanded', 'false');
+        profileMenu.hidden = true;
+        profileBtn.setAttribute('aria-expanded', 'false');
+      });
+
+      lucide.createIcons();
+      loadAdminProfile();
+      loadHeaderNotifications();
+    })();
+  </script>
+</body>
+</html>

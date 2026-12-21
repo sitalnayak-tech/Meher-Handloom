@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Your Order — Meher Handloom</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261211d">
+  <link rel="stylesheet" href="../assets/css/animations.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css?v=20261208k">
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div id="announcementBar" class="announcement-bar">
+    <div class="container-fluid">
+      <div class="container">
+        <div class="d-flex align-items-center w-100" style="overflow:hidden;">
+          <div class="announcement-ticker" style="display:flex;gap:4rem;white-space:nowrap;animation:marquee 32s linear infinite;">
+            <span>Free shipping on orders above ₹999</span>
+            <span>Authentic Handwoven Odisha Textiles</span>
+            <span>Direct from the Weavers — No Middlemen</span>
+            <span>New Festive Collection Now Available</span>
+            <span>Free shipping on orders above ₹999</span>
+            <span>Authentic Handwoven Odisha Textiles</span>
+            <span>Direct from the Weavers — No Middlemen</span>
+            <span>New Festive Collection Now Available</span>
+          </div>
+        </div>
+        <button id="announcementClose" class="announcement-close ms-3 flex-shrink-0" aria-label="Close announcement">
+          <i class="bi bi-x"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+
+      <!-- Logo -->
+      <a href="../index.html" class="site-logo" aria-label="Meher Handloom Home">
+        <img src="../assets/images/logo/meher-handloom-logo.svg" alt="Meher Handloom" width="180" height="52"
+          onerror="this.outerHTML='<span style=\'font-family:var(--font-heading);font-size:1.3rem;font-weight:800;color:var(--color-brand-red);\'>Meher Handloom</span>'">
+      </a>
+
+      <!-- Primary Navigation -->
+      <nav class="primary-nav" aria-label="Main Navigation">
+        <div class="nav-item">
+          <a href="../index.html" class="nav-link">Home</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="shop.html" class="nav-link">Shop <i class="bi bi-chevron-down nav-arrow"></i></a>
+          <div class="nav-dropdown">
+            <a href="shop.html">All Products</a>
+            <a href="sarees.html">All Sarees</a>
+            <a href="sambalpuri-sarees.html">Sambalpuri Sarees</a>
+            <a href="cotton-sarees.html">Cotton Sarees</a>
+            <a href="silk-sarees.html">Silk Sarees</a>
+            <a href="dress-sets.html">Dress Sets</a>
+            <a href="fabrics.html">Fabrics</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="store.html" class="nav-link">Store</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="sarees.html" class="nav-link">Sarees <i class="bi bi-chevron-down nav-arrow"></i></a>
+          <div class="nav-dropdown">
+            <a href="sambalpuri-sarees.html">Sambalpuri Sarees</a>
+            <a href="cotton-sarees.html">Cotton Sarees</a>
+            <a href="silk-sarees.html">Silk Sarees</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="dress-sets.html" class="nav-link">Dress Sets</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="about-us.html" class="nav-link">About</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="contact-us.html" class="nav-link">Contact</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="suggestion.html" class="nav-link">Suggestion Box</a>
+        </div>
+      </nav>
+
+      <!-- Search + Actions -->
+      <div class="header-actions">
+        <!-- Search Bar (desktop) -->
+        <div class="search-bar-wrapper d-none d-xl-block">
+          <i class="bi bi-search search-icon"></i>
+          <input type="text" placeholder="Search sarees, fabrics…" aria-label="Search" id="headerSearchInput"
+            data-search-open readonly>
+        </div>
+
+        <!-- Search icon (smaller screens) -->
+        <button class="header-action-btn d-xl-none" data-search-open aria-label="Search">
+          <i class="bi bi-search"></i>
+        </button>
+
+        <!-- Login / Register buttons (shown when logged out) -->
+        <div class="nav-auth-buttons" id="navAuthButtons">
+          <a href="login.html" class="btn-nav-login">
+            <i class="bi bi-box-arrow-in-right"></i> Login
+          </a>
+          <a href="register.html" class="btn-nav-register">
+            <i class="bi bi-person-plus"></i> Register
+          </a>
+        </div>
+
+        <!-- User menu pill (shown when logged in) -->
+        <div class="nav-user-menu" id="navUserMenu" hidden>
+          <button class="nav-user-trigger" aria-haspopup="true" aria-expanded="false">
+            <div class="nav-user-avatar" id="navUserInitial">U</div>
+            <span class="nav-user-name" id="navUserName">Account</span>
+            <i class="bi bi-chevron-down" style="font-size:0.65rem;color:var(--color-text-muted);"></i>
+          </button>
+          <div class="nav-user-dropdown">
+            <a href="my-account.html"><i class="bi bi-grid"></i> Dashboard</a>
+            <a href="my-orders.html"><i class="bi bi-bag"></i> My Orders</a>
+            <a href="wishlist.html"><i class="bi bi-heart"></i> Wishlist</a>
+            <a href="order-tracking.html"><i class="bi bi-geo-alt"></i> Track Order</a>
+            <div class="dropdown-divider"></div>
+            <button id="navLogoutBtn" class="logout-btn"><i class="bi bi-box-arrow-right"></i> Logout</button>
+          </div>
+        </div>
+
+        <!-- Account icon (hidden on desktop when auth buttons visible, shown on mobile) -->
+        <a href="login.html" class="header-action-btn d-lg-none" id="headerAccountLink" aria-label="My Account"
+          title="My Account">
+          <i class="bi bi-person"></i>
+        </a>
+
+        <!-- Wishlist -->
+        <a href="wishlist.html" class="header-action-btn" aria-label="Wishlist" title="Wishlist">
+          <i class="bi bi-heart"></i>
+          <span class="badge wishlist-badge" aria-live="polite">0</span>
+        </a>
+
+        <!-- Cart -->
+        <a href="cart.html" class="header-action-btn cart-action-btn" aria-label="Shopping Bag" title="Shopping Bag">
+          <i class="bi bi-bag"></i>
+          <span class="badge cart-badge" aria-live="polite">0</span>
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Open Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Overlay -->
+  <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile Navigation">
+    <div class="mobile-nav-header">
+      <img src="../assets/images/logo/meher-handloom-logo.svg" alt="Meher Handloom" height="42"
+        onerror="this.outerHTML='<span style=\'font-family:var(--font-heading);font-weight:800;color:var(--color-brand-red);font-size:1.1rem;\'>Meher Handloom</span>'">
+      <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close Menu">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <div class="mobile-nav-body">
+      <a href="../index.html" class="mobile-nav-link">Home</a>
+
+      <a class="mobile-nav-link" data-toggle="mobileShopMenu" href="#">
+        Shop <i class="bi bi-chevron-right nav-arrow ms-auto"></i>
+      </a>
+      <div class="mobile-nav-submenu" id="mobileShopMenu">
+        <a href="shop.html">All Products</a>
+        <a href="sambalpuri-sarees.html">Sambalpuri Sarees</a>
+        <a href="cotton-sarees.html">Cotton Sarees</a>
+        <a href="silk-sarees.html">Silk Sarees</a>
+        <a href="dress-sets.html">Dress Sets</a>
+        <a href="fabrics.html">Fabrics</a>
+            <a href="fabrics.html">Fabrics</a>
+      </div>
+
+      <a href="store.html" class="mobile-nav-link">Store</a>
+
+      <a href="sarees.html" class="mobile-nav-link">Sarees</a>
+      <a href="dress-sets.html" class="mobile-nav-link">Dress Sets</a>
+      <a href="about-us.html" class="mobile-nav-link">About Us</a>
+      <a href="contact-us.html" class="mobile-nav-link">Contact</a>
+      <a href="suggestion.html" class="mobile-nav-link">Suggestion Box</a>
+
+      <div style="padding: 1.5rem 1.5rem 0.5rem; border-top: 1px solid var(--color-cream); margin-top: 0.5rem;">
+        <a href="login.html" class="btn btn-primary w-full mb-2">
+          <i class="bi bi-person"></i> Sign In
+        </a>
+        <a href="register.html" class="btn btn-outline w-full">
+          <i class="bi bi-person-plus"></i> Create Account
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Search Overlay -->
+  <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-overlay-inner">
+      <form class="search-overlay-input-wrap" id="searchForm">
+        <i class="bi bi-search" style="font-size:1.3rem;color:var(--color-text-muted);"></i>
+        <input type="search" id="searchOverlayInput" placeholder="Search for sarees, fabrics, collections…"
+          autocomplete="off" aria-label="Search products">
+        <button type="button" id="searchOverlayClose" aria-label="Close search">
+          <i class="bi bi-x-lg" style="font-size:1.2rem;color:var(--color-text-muted);"></i>
+        </button>
+      </form>
+      <div id="searchResults" style="max-width:700px;margin:1rem auto 0;"></div>
+    </div>
+  </div>
+
+  <section class="section-padding" style="background:var(--color-ivory);min-height:65vh;">
+    <div class="container" style="max-width:980px;">
+
+      <!-- Header & Search Box -->
+      <div class="text-center mb-5">
+        <span class="section-label">Order Status</span>
+        <h1 style="font-family:var(--font-heading);font-size:2.25rem;font-weight:700;margin:0.35rem 0 0.5rem;">Track Your Order</h1>
+        <p style="color:var(--color-text-muted);max-width:520px;margin:0 auto 1.5rem;">
+          Enter your Meher Handloom order ID to view live order progress, purchased items, and delivery details.
+        </p>
+
+        <form id="trackOrderForm" class="d-flex justify-content-center gap-2 mx-auto flex-wrap" style="max-width:520px;">
+          <input type="text" id="trackOrderId" class="form-control" placeholder="Enter Order ID (e.g. MH2612129EAB)"
+            style="flex:1 1 260px;text-transform:uppercase;" aria-label="Order ID" required>
+          <button type="submit" id="trackOrderBtn" class="btn btn-primary">
+            <i class="bi bi-search"></i> Track Order
+          </button>
+        </form>
+      </div>
+
+      <!-- Loading State -->
+      <div id="trackingLoading" class="text-center py-5" style="display:none;">
+        <span class="spinner-border text-danger" role="status" aria-hidden="true"></span>
+        <p class="mt-2 mb-0" style="color:var(--color-text-muted);font-size:0.95rem;">Fetching order tracking details…</p>
+      </div>
+
+      <!-- Empty State (no order query yet) -->
+      <div id="trackingEmpty" class="text-center py-5 px-4 bg-white rounded-4 shadow-sm" style="display:none;">
+        <i class="bi bi-box-seam" style="font-size:2.5rem;color:var(--color-gold);display:block;margin-bottom:0.75rem;"></i>
+        <h2 style="font-family:var(--font-heading);font-size:1.35rem;font-weight:700;margin-bottom:0.4rem;">No Order Selected</h2>
+        <p style="color:var(--color-text-muted);max-width:420px;margin:0 auto 1.25rem;font-size:0.92rem;">
+          Enter your order number above or select an order from your order history to view its live status.
+        </p>
+        <a href="my-orders.html" class="btn btn-outline btn-sm"><i class="bi bi-bag"></i> Go to My Orders</a>
+      </div>
+
+      <!-- Error State -->
+      <div id="trackingError" class="text-center py-5 px-4 bg-white rounded-4 shadow-sm" style="display:none;border:1px solid #f5c2c7;">
+        <i class="bi bi-exclamation-circle" style="font-size:2.5rem;color:var(--color-brand-red);display:block;margin-bottom:0.75rem;"></i>
+        <h2 style="font-family:var(--font-heading);font-size:1.35rem;font-weight:700;margin-bottom:0.4rem;" id="trackingErrorTitle">Order Not Found</h2>
+        <p id="trackingErrorMsg" style="color:var(--color-text-muted);max-width:440px;margin:0 auto 1.25rem;font-size:0.92rem;">
+          We could not find tracking details for this order number.
+        </p>
+        <div class="d-flex justify-content-center gap-2 flex-wrap">
+          <button type="button" class="btn btn-primary btn-sm" id="trackingRetryBtn"><i class="bi bi-arrow-clockwise"></i> Retry</button>
+          <a href="my-orders.html" class="btn btn-outline btn-sm"><i class="bi bi-bag"></i> View My Orders</a>
+        </div>
+      </div>
+
+      <!-- Tracking Result -->
+      <div id="trackingResult" style="display:none;">
+        <!-- Order Summary Header -->
+        <div class="bg-white rounded-4 shadow-sm p-4 mb-4">
+          <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 pb-3 mb-3" style="border-bottom:1px solid var(--color-beige);">
+            <div>
+              <div style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--color-text-muted);">Order Number</div>
+              <h2 style="font-family:var(--font-heading);font-size:1.5rem;font-weight:700;color:var(--color-brand-red);margin:0.15rem 0 0;" data-order-number>#—</h2>
+              <div style="font-size:0.85rem;color:var(--color-text-muted);margin-top:0.25rem;">
+                Placed on <span id="trackOrderDate">—</span>
+              </div>
+            </div>
+            <div class="d-flex flex-wrap gap-2 align-items-center">
+              <span class="order-status" id="trackOrderStatusBadge">—</span>
+              <span class="pill pill-gold" id="trackPaymentBadge" style="font-size:0.75rem;">—</span>
+            </div>
+          </div>
+
+          <div class="row g-3" style="font-size:0.9rem;">
+            <div class="col-md-4">
+              <div style="color:var(--color-text-muted);font-size:0.78rem;text-transform:uppercase;letter-spacing:0.06em;">Payment</div>
+              <div class="fw-semibold mt-1" id="trackPaymentMethod">—</div>
+            </div>
+            <div class="col-md-4">
+              <div style="color:var(--color-text-muted);font-size:0.78rem;text-transform:uppercase;letter-spacing:0.06em;">Courier &amp; Tracking</div>
+              <div class="fw-semibold mt-1" id="trackCourierInfo">—</div>
+            </div>
+            <div class="col-md-4">
+              <div style="color:var(--color-text-muted);font-size:0.78rem;text-transform:uppercase;letter-spacing:0.06em;">Order Total</div>
+              <div class="fw-bold mt-1" style="color:var(--color-brand-red);font-size:1.05rem;" id="trackOrderTotal">₹0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- Timeline -->
+          <div class="col-lg-6">
+            <div class="bg-white rounded-4 shadow-sm p-4 h-100">
+              <h3 style="font-family:var(--font-heading);font-size:1.2rem;font-weight:700;margin-bottom:1.25rem;">
+                <i class="bi bi-truck" style="color:var(--color-brand-red);margin-right:0.4rem;"></i> Shipment Timeline
+              </h3>
+              <div class="order-timeline" id="trackingTimeline"></div>
+            </div>
+          </div>
+
+          <!-- Items & Delivery Address -->
+          <div class="col-lg-6">
+            <div class="bg-white rounded-4 shadow-sm p-4 mb-4">
+              <h3 style="font-family:var(--font-heading);font-size:1.2rem;font-weight:700;margin-bottom:1rem;">
+                <i class="bi bi-bag-check" style="color:var(--color-brand-red);margin-right:0.4rem;"></i> Purchased Items
+              </h3>
+              <div id="trackingItemsList"></div>
+            </div>
+
+            <div class="bg-white rounded-4 shadow-sm p-4">
+              <h3 style="font-family:var(--font-heading);font-size:1.2rem;font-weight:700;margin-bottom:0.85rem;">
+                <i class="bi bi-geo-alt" style="color:var(--color-brand-red);margin-right:0.4rem;"></i> Delivery Address
+              </h3>
+              <div id="trackingAddressBox" style="font-size:0.9rem;color:var(--color-text-secondary);line-height:1.65;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-grid">
+
+          <!-- Brand Column -->
+          <div class="footer-col footer-col-brand">
+            <img src="../assets/images/logo/meher-handloom-logo.svg" alt="Meher Handloom" class="footer-brand-logo"
+              onerror="this.outerHTML='<div style=\'font-family:var(--font-heading);font-size:1.5rem;font-weight:800;color:var(--color-brand-red);margin-bottom:1.25rem;\'>Meher Handloom</div>'">
+            <p class="footer-brand-desc">
+              Authentic handwoven textiles from the master weavers of Odisha. Connecting you directly with India's
+              finest handloom heritage since 2004.
+            </p>
+            <div class="footer-social">
+              <a href="#" class="footer-social-link" aria-label="Facebook" target="_blank" rel="noopener">
+                <i class="bi bi-facebook"></i>
+              </a>
+              <a href="#" class="footer-social-link" aria-label="Instagram" target="_blank" rel="noopener">
+                <i class="bi bi-instagram"></i>
+              </a>
+              <a href="#" class="footer-social-link" aria-label="WhatsApp" target="_blank" rel="noopener">
+                <i class="bi bi-whatsapp"></i>
+              </a>
+              <a href="#" class="footer-social-link" aria-label="YouTube" target="_blank" rel="noopener">
+                <i class="bi bi-youtube"></i>
+              </a>
+              <a href="#" class="footer-social-link" aria-label="Pinterest" target="_blank" rel="noopener">
+                <i class="bi bi-pinterest"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="footer-col">
+            <h3 class="footer-heading">Shop</h3>
+            <ul class="footer-links">
+              <li><a href="sambalpuri-sarees.html" class="footer-link">Sambalpuri Sarees</a></li>
+              <li><a href="cotton-sarees.html" class="footer-link">Cotton Sarees</a></li>
+              <li><a href="silk-sarees.html" class="footer-link">Silk Sarees</a></li>
+              <li><a href="dress-sets.html" class="footer-link">Dress Sets</a></li>
+              <li><a href="fabrics.html" class="footer-link">Fabrics</a></li>
+              <li><a href="shop.html" class="footer-link">View All</a></li>
+            </ul>
+          </div>
+
+          <!-- Customer Service -->
+          <div class="footer-col">
+            <h3 class="footer-heading">Account</h3>
+            <ul class="footer-links">
+              <li><a href="login.html" class="footer-link">Sign In</a></li>
+              <li><a href="register.html" class="footer-link">Create Account</a></li>
+              <li><a href="my-orders.html" class="footer-link">My Orders</a></li>
+              <li><a href="wishlist.html" class="footer-link">Wishlist</a></li>
+              <li><a href="cart.html" class="footer-link">My Bag</a></li>
+            </ul>
+          </div>
+
+          <!-- Info + Contact -->
+          <div class="footer-col footer-col-info">
+            <h3 class="footer-heading">Information</h3>
+            <ul class="footer-links">
+              <li><a href="about-us.html" class="footer-link">About Meher Handloom</a></li>
+              <li><a href="contact-us.html" class="footer-link">Contact Us</a></li>
+              <li><a href="faq.html" class="footer-link">FAQs</a></li>
+              <li><a href="suggestion.html" class="footer-link">Suggestion Box</a></li>
+              <li><a href="shipping-policy.html" class="footer-link">Shipping Policy</a></li>
+              <li><a href="return-refund-policy.html" class="footer-link">Returns &amp; Refunds</a></li>
+              <li><a href="privacy-policy.html" class="footer-link">Privacy Policy</a></li>
+              <li><a href="terms-conditions.html" class="footer-link">Terms &amp; Conditions</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col footer-col-contact">
+            <h3 class="footer-heading">Contact</h3>
+            <div class="footer-contact-item">
+              <i class="bi bi-geo-alt"></i>
+              <span>Odisha, India<br><small style="opacity:0.7;">(Full address to be updated)</small></span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="bi bi-telephone"></i>
+              <a href="tel:+" style="color:inherit;">+91 XXXXX XXXXX</a>
+            </div>
+            <div class="footer-contact-item">
+              <i class="bi bi-envelope"></i>
+              <a href="mailto:info@meherhandloom.com" style="color:inherit;">info@meherhandloom.com</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <p class="footer-copyright">
+          © 2026 Meher Handloom. All rights reserved. Made with <i class="bi bi-heart-fill"
+            style="color:var(--color-brand-red);font-size:0.7em;"></i> in Odisha, India.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+<div class="cart-drawer-overlay" id="cartDrawerOverlay"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-drawer-header"><h2 class="cart-drawer-title">My Bag</h2><button class="cart-drawer-close" id="cartDrawerClose"><i class="bi bi-x-lg"></i></button></div>
+  <div class="cart-drawer-body" id="cartDrawerBody"></div>
+  <div class="cart-drawer-footer" id="cartDrawerFooter">
+    <div class="cart-summary-row"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
+    <div class="cart-total-row"><span>Total</span><span id="cartTotal">₹0</span></div>
+    <a href="checkout.html" class="btn btn-primary w-full mb-2">Checkout</a>
+  </div>
+</div>
+<button class="back-to-top" id="backToTop"><i class="bi bi-arrow-up"></i></button>
+  <!-- WhatsApp Float -->
+  <div class="whatsapp-float" id="whatsappFloat">
+    <a href="https://wa.me/91XXXXXXXXXX?text=Hello%20Meher%20Handloom%2C%20I%20need%20help." class="whatsapp-btn"
+      target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+      <i class="bi bi-whatsapp"></i>
+    </a>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/main.js?v=20261208l"></script>
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/navigation.js"></script>
+<script src="../assets/js/wishlist.js"></script>
+<script src="../assets/js/cart.js?v=20261209"></script>
+<script src="../assets/js/authentication.js?v=20261208c"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const form       = document.getElementById('trackOrderForm');
+    const input      = document.getElementById('trackOrderId');
+    const loadingEl  = document.getElementById('trackingLoading');
+    const emptyEl    = document.getElementById('trackingEmpty');
+    const errorEl    = document.getElementById('trackingError');
+    const resultEl   = document.getElementById('trackingResult');
+    const retryBtn   = document.getElementById('trackingRetryBtn');
+
+    let lastOrderNo = '';
+
+    function setView(state) {
+      loadingEl.style.display = state === 'loading' ? '' : 'none';
+      emptyEl.style.display   = state === 'empty'   ? '' : 'none';
+      errorEl.style.display   = state === 'error'   ? '' : 'none';
+      resultEl.style.display  = state === 'result'  ? '' : 'none';
+    }
+
+    function resolveImg(src) {
+      const fallback = '../assets/images/products/pasapali-sambalpuri.jpg';
+      if (!src) return fallback;
+      if (src.startsWith('assets/')) return '../' + src;
+      return src;
+    }
+
+    function formatDateTime(dt) {
+      if (!dt) return '';
+      const d = new Date(dt);
+      if (isNaN(d.getTime())) return '';
+      return d.toLocaleString('en-IN', {
+        year: 'numeric', month: 'short', day: 'numeric',
+        hour: '2-digit', minute: '2-digit'
+      });
+    }
+
+    function formatMoney(val) {
+      return typeof MeherUtils !== 'undefined' && MeherUtils.formatPrice
+        ? MeherUtils.formatPrice(val || 0)
+        : `₹${val || 0}`;
+    }
+
+    async function loadTracking(orderNumber) {
+      const cleanNo = String(orderNumber || '').trim().toUpperCase();
+      if (!cleanNo) {
+        setView('empty');
+        return;
+      }
+
+      lastOrderNo = cleanNo;
+      if (input) input.value = cleanNo;
+      setView('loading');
+
+      if (typeof MeherAPI === 'undefined') {
+        document.getElementById('trackingErrorTitle').textContent = 'Service Unavailable';
+        document.getElementById('trackingErrorMsg').textContent = 'Unable to connect to the tracking service.';
+        setView('error');
+        return;
+      }
+
+      try {
+        const res = await MeherAPI.orders.tracking(cleanNo);
+
+        if (!res.ok || !res.data?.success || !res.data.data?.order) {
+          document.getElementById('trackingErrorTitle').textContent =
+            res.status === 403 ? 'Access Denied' : 'Order Not Found';
+          document.getElementById('trackingErrorMsg').textContent =
+            res.data?.message || `No tracking details found for order #${cleanNo}.`;
+          setView('error');
+          return;
+        }
+
+        const { order, timeline } = res.data.data;
+
+        // Order Header
+        resultEl.querySelector('[data-order-number]').textContent = `#${order.order_number}`;
+        document.getElementById('trackOrderDate').textContent = formatDateTime(order.created_at) || '—';
+
+        const statusBadge = document.getElementById('trackOrderStatusBadge');
+        statusBadge.className = `order-status status-${order.order_status || 'placed'}`;
+        statusBadge.textContent = String(order.order_status || 'placed').replace(/_/g, ' ');
+
+        const payStatus = String(order.payment_status || 'pending').replace(/_/g, ' ').toUpperCase();
+        const payMethod = String(order.payment_method || 'cod').toUpperCase();
+        document.getElementById('trackPaymentBadge').textContent = `Payment: ${payStatus}`;
+        document.getElementById('trackPaymentMethod').textContent = `${payMethod} (${payStatus})`;
+        document.getElementById('trackCourierInfo').textContent = order.tracking_number
+          ? `${order.courier || 'Courier'} • ${order.tracking_number}`
+          : 'Awaiting dispatch';
+        document.getElementById('trackOrderTotal').textContent = formatMoney(order.total);
+
+        // Timeline
+        const timelineEl = document.getElementById('trackingTimeline');
+        const steps = Array.isArray(timeline) ? timeline : [];
+        timelineEl.innerHTML = steps.map(step => {
+          const stateClass = step.completed ? 'completed' : (step.active ? 'active' : '');
+          const iconHTML = step.completed
+            ? '<i class="bi bi-check2"></i>'
+            : (step.active
+                ? `<i class="bi bi-${step.status === 'shipped' ? 'truck' : 'circle-fill'}"></i>`
+                : '');
+          let timeNote = 'Pending';
+          if (step.status === 'placed' && order.created_at) {
+            timeNote = formatDateTime(order.created_at);
+          } else if (step.active) {
+            timeNote = order.updated_at ? `Updated ${formatDateTime(order.updated_at)}` : 'Current stage';
+          } else if (step.completed) {
+            timeNote = 'Completed';
+          }
+
+          return `
+            <div class="timeline-item ${stateClass}">
+              <div class="timeline-dot">${iconHTML}</div>
+              <div class="timeline-title">${step.label}</div>
+              <div class="timeline-desc">${step.active ? 'Current status' : (step.completed ? 'Completed' : 'Pending')}</div>
+              <div class="timeline-time">${timeNote}</div>
+            </div>`;
+        }).join('');
+
+        // Purchased Items
+        const itemsEl = document.getElementById('trackingItemsList');
+        const items = Array.isArray(order.items) ? order.items : [];
+        if (items.length) {
+          const fallback = '../assets/images/products/pasapali-sambalpuri.jpg';
+          itemsEl.innerHTML = items.map(item => `
+            <div class="d-flex align-items-center justify-content-between gap-3 py-2" style="border-bottom:1px solid var(--color-cream);">
+              <div class="d-flex align-items-center gap-3">
+                <img src="${resolveImg(item.product_image)}" alt="${item.product_name}"
+                  style="width:52px;height:64px;object-fit:cover;border-radius:8px;background:var(--color-cream);flex-shrink:0;"
+                  onerror="this.onerror=null;this.src='${fallback}';">
+                <div>
+                  <div class="fw-semibold" style="font-size:0.9rem;color:var(--color-text-primary);">${item.product_name}</div>
+                  <div style="font-size:0.8rem;color:var(--color-text-muted);">Qty: ${item.qty} × ${formatMoney(item.price)}</div>
+                </div>
+              </div>
+              <div class="fw-bold" style="font-size:0.9rem;">${formatMoney(item.total)}</div>
+            </div>
+          `).join('');
+        } else {
+          itemsEl.innerHTML = '<p class="mb-0" style="color:var(--color-text-muted);font-size:0.9rem;">No item details available.</p>';
+        }
+
+        // Delivery Address
+        const addrBox = document.getElementById('trackingAddressBox');
+        const addrLines = [
+          order.shipping_name ? `<strong>${order.shipping_name}</strong>` : '',
+          order.shipping_addr1 || '',
+          order.shipping_addr2 || '',
+          [order.shipping_city, order.shipping_state, order.shipping_pin].filter(Boolean).join(', ')
+        ].filter(Boolean);
+        addrBox.innerHTML = addrLines.length ? addrLines.join('<br>') : 'Delivery address not recorded.';
+
+        setView('result');
+      } catch {
+        document.getElementById('trackingErrorTitle').textContent = 'Connection Error';
+        document.getElementById('trackingErrorMsg').textContent = 'Network error while fetching tracking details. Please try again.';
+        setView('error');
+      }
+    }
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = input?.value.trim();
+      if (!val) return;
+      const newUrl = `${window.location.pathname}?order=${encodeURIComponent(val.toUpperCase())}`;
+      window.history.replaceState({}, '', newUrl);
+      loadTracking(val);
+    });
+
+    retryBtn?.addEventListener('click', () => {
+      if (lastOrderNo) loadTracking(lastOrderNo);
+    });
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialOrder = urlParams.get('order');
+    if (initialOrder) {
+      loadTracking(initialOrder);
+    } else {
+      setView('empty');
+    }
+  });
+</script>
+</body>
+</html>

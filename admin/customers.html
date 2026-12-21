@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customers Management — Meher Handloom Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary-navy': '#17243A',
+            'on-primary-navy': '#FFFFFF',
+            'navy-hover': '#243147',
+            'navy-border': '#2A3952',
+            'navy-muted': '#9FABC7',
+            'main-background': '#F4F6FA',
+            'card-background': '#FFFFFF',
+            'surface-subtle': '#F9FAFB',
+            'primary-blue': '#3B82F6',
+            'primary-action': '#2563EB',
+            'on-primary-action': '#FFFFFF',
+            'accent-teal': '#16A085',
+            'main-text': '#1F2937',
+            'secondary-text': '#6B7280',
+            'muted-text': '#9CA3AF',
+            'border': '#E5E7EB',
+            'border-strong': '#D1D5DB',
+            'info-bg': '#EFF6FF',
+            'on-info-bg': '#1E40AF',
+            'success-bg': '#ECFDF5',
+            'on-success-bg': '#065F46',
+            'warning-bg': '#FFFBEB',
+            'on-warning-bg': '#92400E',
+            'error-bg': '#FEF2F2',
+            'on-error-bg': '#991B1B',
+            'neutral-bg': '#F3F4F6',
+            'on-neutral-bg': '#374151',
+            'chart-indigo': '#6366F1',
+            'chart-amber': '#F59E0B',
+            'chart-rose': '#EF4444',
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '8px',
+            'md': '10px',
+            'lg': '12px',
+            'full': '9999px',
+          },
+          spacing: {
+            'xs': '4px',
+            'sm': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '20px',
+            '2xl': '24px',
+            '3xl': '32px',
+          },
+          fontFamily: {
+            'headline': ['"Inter"', 'sans-serif'],
+            'title': ['"Inter"', 'sans-serif'],
+            'metric': ['"Inter"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+            'caption': ['"Inter"', 'sans-serif'],
+          },
+          fontSize: {
+            'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.02em', fontWeight: '700' }],
+            'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.015em', fontWeight: '600' }],
+            'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.01em', fontWeight: '600' }],
+            'metric-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.025em', fontWeight: '700' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+            'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+            'caption-xs': ['11px', { lineHeight: '16px', letterSpacing: '0.04em', fontWeight: '600' }],
+          },
+          transitionDuration: {
+            'state-change': '150ms',
+            'surface-enter': '320ms',
+            'chart-draw': '500ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+            'chart-draw': 'cubic-bezier(0.22, 1, 0.36, 1)',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    @keyframes fadeSlideUp {
+      from { transform: translateY(6px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes slideInRight {
+      from { transform: translateX(24px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes modalPop {
+      from { transform: scale(0.98) translateY(6px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    @keyframes shimmer {
+      0% { background-position: -400px 0; }
+      100% { background-position: 400px 0; }
+    }
+    .animate-section {
+      animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .delay-1 { animation-delay: 0.03s; }
+    .delay-2 { animation-delay: 0.07s; }
+    .delay-3 { animation-delay: 0.11s; }
+    .drawer-enter {
+      animation: slideInRight 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .modal-panel-enter {
+      animation: modalPop 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .skeleton-shimmer {
+      background: linear-gradient(90deg, #F3F4F6 25%, #E5E7EB 50%, #F3F4F6 75%);
+      background-size: 800px 100%;
+      animation: shimmer 1.4s infinite linear;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-section,
+      .drawer-enter,
+      .modal-panel-enter,
+      .skeleton-shimmer {
+        animation: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-main-background text-main-text font-body">
+
+  <div class="min-h-screen flex bg-main-background">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-primary-navy/50 z-40 lg:hidden hidden transition-opacity" aria-hidden="true"></div>
+
+    <!-- Fixed Left Sidebar -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 min-h-screen bg-primary-navy text-on-primary-navy flex flex-col justify-between border-r border-navy-border transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
+      <div>
+        <!-- Brand Header with Exact Original Logo -->
+        <div class="px-xl py-lg border-b border-navy-border flex items-center justify-between gap-md">
+          <div class="flex flex-col items-start gap-xs">
+            <a href="index.html" class="inline-flex items-center bg-white/95 px-md py-xs rounded-lg shadow-sm">
+              <img src="../frontend/assets/images/logo/meher-handloom-logo.svg" alt="Meher Handloom" class="h-8 w-auto object-contain">
+            </a>
+            <span class="font-caption text-caption-xs uppercase tracking-wider text-navy-muted pl-xs">Admin Panel</span>
+          </div>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden p-xs rounded text-navy-muted hover:text-on-primary-navy hover:bg-navy-hover transition-colors">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Admin Navigation" class="px-md py-lg flex flex-col gap-xs">
+          <a href="index.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="products.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="package" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Products</span>
+          </a>
+
+          <a href="orders.html" class="flex items-center justify-between px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <span class="flex items-center gap-md">
+              <i data-lucide="shopping-bag" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span>Orders</span>
+            </span>
+            <span id="sidebar-pending-orders" class="hidden px-sm py-0.5 rounded-full bg-primary-action text-on-primary-action font-caption text-caption-xs tabular-nums">0</span>
+          </a>
+
+          <a href="customers.html" aria-current="page" class="relative flex items-center gap-md px-md py-sm rounded bg-navy-hover text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <span class="absolute left-0 top-1.5 bottom-1.5 w-1 rounded-r bg-primary-blue" aria-hidden="true"></span>
+            <i data-lucide="users" class="w-4 h-4 text-primary-blue shrink-0" aria-hidden="true"></i>
+            <span>Customers</span>
+          </a>
+
+          <a href="memberships.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="award" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Membership</span>
+          </a>
+
+          <a href="suggestions.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="message-square" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Suggestions</span>
+          </a>
+
+          <a href="banners.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="image" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Banners</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Account Actions -->
+      <div class="px-md py-lg border-t border-navy-border flex flex-col gap-xs">
+        <a href="profile.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+          <i data-lucide="user-cog" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span>Admin Profile</span>
+        </a>
+        <button type="button" data-logout-btn class="w-full flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change text-left">
+          <i data-lucide="log-out" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 lg:pl-64 flex flex-col min-w-0">
+      <!-- Top Navigation Bar -->
+      <header class="sticky top-0 z-30 bg-card-background border-b border-border px-lg sm:px-2xl py-md">
+        <div class="flex flex-wrap items-center justify-between gap-lg">
+          <div class="flex items-center gap-md">
+            <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border text-main-text hover:bg-surface-subtle transition-colors">
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+            <div>
+              <h1 class="font-headline text-headline-lg text-main-text">Customers Management</h1>
+              <p class="font-body text-body-sm text-secondary-text">Manage customer accounts, profiles and shopping activity.</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-md">
+            <!-- Global Search -->
+            <div class="relative hidden md:block w-64 xl:w-72">
+              <i data-lucide="search" class="w-4 h-4 text-secondary-text absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+              <input id="header-search" type="search" aria-label="Search customers" placeholder="Search customer name, email, phone..." class="w-full pl-9 pr-md py-sm rounded bg-surface-subtle border border-border text-body-sm font-body text-main-text placeholder:text-secondary-text focus:outline-none focus:bg-card-background focus:border-primary-blue focus:ring-1 focus:ring-primary-blue transition-colors">
+            </div>
+
+            <!-- Notification Bell -->
+            <div class="relative">
+              <button id="notif-btn" type="button" aria-label="Notifications" aria-expanded="false" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-card-background text-secondary-text border border-border hover:bg-surface-subtle hover:text-main-text transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+                <i data-lucide="bell" class="w-4 h-4"></i>
+                <span id="notif-dot" hidden class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary-blue ring-2 ring-card-background"></span>
+              </button>
+
+              <div id="notif-menu" hidden class="absolute right-0 mt-sm w-80 bg-card-background border border-border rounded-lg shadow-lg z-40 py-sm">
+                <div class="px-lg py-sm border-b border-border flex items-center justify-between">
+                  <span class="font-title text-title-md text-main-text">Notifications</span>
+                  <span id="notif-count" class="font-label text-label-sm text-primary-action">0 alerts</span>
+                </div>
+                <div id="notif-list" class="divide-y divide-border max-h-72 overflow-y-auto">
+                  <div class="px-lg py-md text-body-sm text-secondary-text">Loading alerts...</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Admin Profile Dropdown -->
+            <div class="relative">
+              <button id="profile-btn" type="button" aria-expanded="false" class="flex items-center gap-sm pl-xs pr-sm py-xs rounded border border-transparent hover:bg-surface-subtle hover:border-border transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+                <span id="admin-avatar-initials" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary-navy text-on-primary-navy font-label text-label-sm border border-border shrink-0">MH</span>
+                <div class="hidden sm:flex flex-col items-start text-left">
+                  <span id="admin-name-display" class="font-label text-label-md text-main-text leading-tight">Admin</span>
+                  <span id="admin-role-display" class="font-label text-label-sm text-secondary-text leading-tight">Administrator</span>
+                </div>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-secondary-text hidden sm:block" aria-hidden="true"></i>
+              </button>
+
+              <div id="profile-menu" hidden class="absolute right-0 mt-sm w-48 bg-card-background border border-border rounded-lg shadow-lg z-40 py-xs">
+                <a href="profile.html" class="flex items-center gap-sm px-lg py-sm text-body-sm font-body text-main-text hover:bg-surface-subtle transition-colors">
+                  <i data-lucide="user-cog" class="w-4 h-4 text-secondary-text" aria-hidden="true"></i>
+                  <span>Admin Profile</span>
+                </a>
+                <div class="my-xs border-t border-border"></div>
+                <button type="button" data-logout-btn class="w-full flex items-center gap-sm px-lg py-sm text-body-sm font-body text-on-error-bg hover:bg-error-bg transition-colors text-left">
+                  <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+                  <span>Logout</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-lg sm:p-2xl flex flex-col gap-xl max-w-[1440px] w-full mx-auto">
+
+        <!-- Page Action Bar -->
+        <section aria-label="Customer Directory Actions" class="animate-section delay-1 flex flex-wrap items-center justify-between gap-md">
+          <div class="flex flex-wrap items-center gap-sm">
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded bg-card-background border border-border font-label text-label-sm text-secondary-text tabular-nums">
+              <i data-lucide="users" class="w-3.5 h-3.5 text-primary-blue" aria-hidden="true"></i>
+              <span id="directory-summary">Customer Directory • Loading...</span>
+            </span>
+          </div>
+          <div class="flex flex-wrap items-center gap-sm">
+            <button id="refresh-btn" type="button" class="inline-flex items-center justify-center gap-sm px-md py-sm rounded bg-card-background text-main-text border border-border font-label text-label-md hover:bg-surface-subtle hover:border-border-strong active:scale-[0.99] transition-all duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue whitespace-nowrap">
+              <i id="refresh-icon" data-lucide="refresh-cw" class="w-4 h-4 text-secondary-text" aria-hidden="true"></i>
+              <span>Refresh</span>
+            </button>
+
+            <button id="export-btn" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-primary-action text-on-primary-action font-label text-label-md hover:opacity-90 active:scale-[0.99] transition-all duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue focus-visible:ring-offset-2 whitespace-nowrap">
+              <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Export Customers</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Customer Overview KPI Cards -->
+        <section aria-label="Customer Overview" class="animate-section delay-2 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-lg items-stretch">
+          <!-- KPI 1: Total Customers -->
+          <article class="h-full bg-card-background border border-border rounded-lg p-lg shadow-sm hover:border-border-strong hover:shadow-md transition-all duration-state-change ease-state-change flex flex-col justify-between gap-md">
+            <div class="flex items-center justify-between gap-md">
+              <span class="font-label text-label-md text-secondary-text">Total Customers</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-info-bg text-primary-action shrink-0">
+                <i data-lucide="users" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </div>
+            <div class="flex items-end justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <p id="kpi-total-customers" class="font-metric text-metric-lg text-main-text tabular-nums">—</p>
+                <div class="flex items-center gap-xs flex-wrap">
+                  <span class="inline-flex items-center gap-xs px-xs py-0.5 rounded bg-info-bg text-on-info-bg font-label text-label-sm tabular-nums whitespace-nowrap">
+                    <span>Registered</span>
+                  </span>
+                  <span class="font-label text-label-sm text-secondary-text">all accounts</span>
+                </div>
+              </div>
+              <svg viewBox="0 0 64 28" class="w-14 h-7 shrink-0" aria-hidden="true">
+                <path d="M2 22 L14 19 L26 17 L38 14 L50 9 L62 5" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </article>
+
+          <!-- KPI 2: Active Customers -->
+          <article class="h-full bg-card-background border border-border rounded-lg p-lg shadow-sm hover:border-border-strong hover:shadow-md transition-all duration-state-change ease-state-change flex flex-col justify-between gap-md">
+            <div class="flex items-center justify-between gap-md">
+              <span class="font-label text-label-md text-secondary-text">Active Customers</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-success-bg text-on-success-bg shrink-0">
+                <i data-lucide="user-check" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </div>
+            <div class="flex items-end justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <p id="kpi-active-customers" class="font-metric text-metric-lg text-main-text tabular-nums">—</p>
+                <div class="flex items-center gap-xs flex-wrap">
+                  <span id="kpi-active-pct" class="inline-flex items-center gap-xs px-xs py-0.5 rounded bg-success-bg text-on-success-bg font-label text-label-sm tabular-nums whitespace-nowrap">0%</span>
+                  <span class="font-label text-label-sm text-secondary-text">active accounts</span>
+                </div>
+              </div>
+              <svg viewBox="0 0 64 28" class="w-14 h-7 shrink-0" aria-hidden="true">
+                <path d="M2 20 L14 18 L26 15 L38 13 L50 9 L62 6" fill="none" stroke="#16A085" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </article>
+
+          <!-- KPI 3: New Customers -->
+          <article class="h-full bg-card-background border border-border rounded-lg p-lg shadow-sm hover:border-border-strong hover:shadow-md transition-all duration-state-change ease-state-change flex flex-col justify-between gap-md">
+            <div class="flex items-center justify-between gap-md">
+              <span class="font-label text-label-md text-secondary-text">New Customers</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-info-bg text-on-info-bg shrink-0">
+                <i data-lucide="user-plus" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </div>
+            <div class="flex items-end justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <p id="kpi-new-customers" class="font-metric text-metric-lg text-main-text tabular-nums">—</p>
+                <div class="flex items-center gap-xs flex-wrap">
+                  <span class="inline-flex items-center gap-xs px-xs py-0.5 rounded bg-info-bg text-on-info-bg font-label text-label-sm tabular-nums whitespace-nowrap">Last 30 days</span>
+                  <span class="font-label text-label-sm text-secondary-text">new signups</span>
+                </div>
+              </div>
+              <svg viewBox="0 0 64 28" class="w-14 h-7 shrink-0" aria-hidden="true">
+                <path d="M2 24 L14 21 L26 16 L38 18 L50 11 L62 7" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </article>
+
+          <!-- KPI 4: Customers with Orders -->
+          <article class="h-full bg-card-background border border-border rounded-lg p-lg shadow-sm hover:border-border-strong hover:shadow-md transition-all duration-state-change ease-state-change flex flex-col justify-between gap-md">
+            <div class="flex items-center justify-between gap-md">
+              <span class="font-label text-label-md text-secondary-text">Customers with Orders</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-success-bg text-on-success-bg shrink-0">
+                <i data-lucide="shopping-bag" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </div>
+            <div class="flex items-end justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <p id="kpi-with-orders" class="font-metric text-metric-lg text-main-text tabular-nums">—</p>
+                <div class="flex items-center gap-xs flex-wrap">
+                  <span id="kpi-conversion-pct" class="inline-flex items-center gap-xs px-xs py-0.5 rounded bg-success-bg text-on-success-bg font-label text-label-sm tabular-nums whitespace-nowrap">0%</span>
+                  <span class="font-label text-label-sm text-secondary-text">buyer conversion</span>
+                </div>
+              </div>
+              <svg viewBox="0 0 64 28" class="w-14 h-7 shrink-0" aria-hidden="true">
+                <path d="M2 21 L14 19 L26 15 L38 14 L50 10 L62 6" fill="none" stroke="#16A085" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </article>
+        </section>
+
+        <!-- Customers Table & Filters Container -->
+        <section aria-label="Customer Accounts" class="animate-section delay-3 bg-card-background border border-border rounded-lg shadow-sm flex flex-col">
+
+          <!-- Search & Filters Toolbar -->
+          <div class="p-lg border-b border-border flex flex-col gap-md">
+            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-md">
+              <!-- Search by Name, Email or Phone -->
+              <div class="relative flex-1 max-w-md">
+                <i data-lucide="search" class="w-4 h-4 text-secondary-text absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+                <input id="customer-search" type="search" aria-label="Search by Customer Name, Email or Phone Number" placeholder="Search by name, email or phone..." class="w-full pl-9 pr-md py-sm rounded bg-surface-subtle border border-border text-body-sm font-body text-main-text placeholder:text-secondary-text focus:outline-none focus:bg-card-background focus:border-primary-blue focus:ring-1 focus:ring-primary-blue transition-colors">
+              </div>
+
+              <!-- Filters -->
+              <div class="flex flex-wrap items-center gap-sm">
+                <select id="filter-reg-date" aria-label="Filter by registration date" class="pl-md pr-2xl py-sm rounded bg-card-background border border-border font-label text-label-sm text-main-text focus:outline-none focus:border-primary-blue focus-visible:ring-2 focus-visible:ring-primary-blue transition-colors">
+                  <option value="all">Joined: All</option>
+                  <option value="7days">Last 7 Days</option>
+                  <option value="30days">Last 30 Days</option>
+                  <option value="this_year">This Year</option>
+                </select>
+
+                <select id="filter-status" aria-label="Filter by customer status" class="pl-md pr-2xl py-sm rounded bg-card-background border border-border font-label text-label-sm text-main-text focus:outline-none focus:border-primary-blue focus-visible:ring-2 focus-visible:ring-primary-blue transition-colors">
+                  <option value="all">Status: All</option>
+                  <option value="active">Active</option>
+                  <option value="inactive">Inactive</option>
+                </select>
+
+                <select id="filter-location" aria-label="Filter by location" class="pl-md pr-2xl py-sm rounded bg-card-background border border-border font-label text-label-sm text-main-text focus:outline-none focus:border-primary-blue focus-visible:ring-2 focus-visible:ring-primary-blue transition-colors">
+                  <option value="all">Location: All</option>
+                </select>
+
+                <select id="sort-customers" aria-label="Sort customers" class="pl-md pr-2xl py-sm rounded bg-card-background border border-border font-label text-label-sm text-main-text focus:outline-none focus:border-primary-blue focus-visible:ring-2 focus-visible:ring-primary-blue transition-colors">
+                  <option value="newest">Sort: Newest</option>
+                  <option value="oldest">Oldest</option>
+                  <option value="most-orders">Most Orders</option>
+                </select>
+
+                <button id="clear-filters-btn" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded bg-surface-subtle border border-border font-label text-label-sm text-secondary-text hover:text-main-text hover:border-border-strong transition-colors whitespace-nowrap">
+                  <i data-lucide="rotate-ccw" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  <span>Clear Filters</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Bulk Selection Bar -->
+            <div id="bulk-bar" hidden class="px-md py-sm rounded bg-info-bg border border-primary-blue/30 flex flex-wrap items-center justify-between gap-md">
+              <div class="flex items-center gap-sm">
+                <span id="bulk-count" class="font-label text-label-md text-on-info-bg tabular-nums">0 customers selected</span>
+                <button id="clear-selection-btn" type="button" class="font-label text-label-sm text-primary-action hover:underline">Clear</button>
+              </div>
+              <div class="flex flex-wrap items-center gap-sm">
+                <button id="bulk-activate-btn" type="button" class="inline-flex items-center gap-xs px-md py-xs rounded bg-card-background border border-border text-on-success-bg font-label text-label-sm hover:bg-success-bg transition-colors whitespace-nowrap">
+                  <i data-lucide="user-check" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  <span>Activate Selected</span>
+                </button>
+                <button id="bulk-deactivate-btn" type="button" class="inline-flex items-center gap-xs px-md py-xs rounded bg-card-background border border-border text-on-warning-bg font-label text-label-sm hover:bg-warning-bg transition-colors whitespace-nowrap">
+                  <i data-lucide="user-x" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  <span>Deactivate Selected</span>
+                </button>
+                <button id="bulk-export-btn" type="button" class="inline-flex items-center gap-xs px-md py-xs rounded bg-card-background border border-border text-main-text font-label text-label-sm hover:bg-surface-subtle transition-colors whitespace-nowrap">
+                  <i data-lucide="download" class="w-3.5 h-3.5 text-secondary-text" aria-hidden="true"></i>
+                  <span>Export Selected</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Loading Skeletons -->
+          <div id="loading-skeleton" class="p-lg flex flex-col gap-md" aria-busy="true" aria-label="Loading customers">
+            <div class="flex items-center gap-lg py-sm border-b border-border">
+              <div class="w-4 h-4 rounded skeleton-shimmer"></div>
+              <div class="w-9 h-9 rounded-full skeleton-shimmer shrink-0"></div>
+              <div class="flex-1 h-4 rounded skeleton-shimmer"></div>
+              <div class="h-4 w-32 rounded skeleton-shimmer hidden sm:block"></div>
+              <div class="h-4 w-20 rounded skeleton-shimmer"></div>
+              <div class="h-6 w-16 rounded-full skeleton-shimmer"></div>
+            </div>
+            <div class="flex items-center gap-lg py-sm border-b border-border">
+              <div class="w-4 h-4 rounded skeleton-shimmer"></div>
+              <div class="w-9 h-9 rounded-full skeleton-shimmer shrink-0"></div>
+              <div class="flex-1 h-4 rounded skeleton-shimmer"></div>
+              <div class="h-4 w-32 rounded skeleton-shimmer hidden sm:block"></div>
+              <div class="h-4 w-20 rounded skeleton-shimmer"></div>
+              <div class="h-6 w-16 rounded-full skeleton-shimmer"></div>
+            </div>
+            <div class="flex items-center gap-lg py-sm">
+              <div class="w-4 h-4 rounded skeleton-shimmer"></div>
+              <div class="w-9 h-9 rounded-full skeleton-shimmer shrink-0"></div>
+              <div class="flex-1 h-4 rounded skeleton-shimmer"></div>
+              <div class="h-4 w-32 rounded skeleton-shimmer hidden sm:block"></div>
+              <div class="h-4 w-20 rounded skeleton-shimmer"></div>
+              <div class="h-6 w-16 rounded-full skeleton-shimmer"></div>
+            </div>
+          </div>
+
+          <!-- Empty State -->
+          <div id="empty-state" hidden class="p-3xl flex flex-col items-center justify-center text-center gap-md">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-subtle border border-border text-secondary-text">
+              <i data-lucide="user-search" class="w-6 h-6" aria-hidden="true"></i>
+            </span>
+            <div class="flex flex-col gap-xs max-w-sm">
+              <h2 class="font-title text-title-md text-main-text">No customers match your filters</h2>
+              <p class="font-body text-body-sm text-secondary-text">Adjust your search query, registration date, location, or account status filters.</p>
+            </div>
+            <button id="empty-reset-btn" type="button" class="inline-flex items-center gap-sm px-lg py-sm rounded bg-primary-action text-on-primary-action font-label text-label-md hover:opacity-90 transition-opacity">
+              <i data-lucide="rotate-ccw" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Clear Filters</span>
+            </button>
+          </div>
+
+          <!-- Error State -->
+          <div id="error-state" hidden class="p-3xl flex flex-col items-center justify-center text-center gap-md">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-error-bg text-on-error-bg">
+              <i data-lucide="alert-triangle" class="w-6 h-6" aria-hidden="true"></i>
+            </span>
+            <div class="flex flex-col gap-xs max-w-sm">
+              <h2 class="font-title text-title-md text-main-text">Unable to load customer accounts</h2>
+              <p id="error-state-msg" class="font-body text-body-sm text-secondary-text">A temporary connection issue interrupted the customer sync. Please retry.</p>
+            </div>
+            <button id="retry-btn" type="button" class="inline-flex items-center gap-sm px-lg py-sm rounded bg-primary-action text-on-primary-action font-label text-label-md hover:opacity-90 transition-opacity">
+              <i data-lucide="refresh-cw" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Retry Sync</span>
+            </button>
+          </div>
+
+          <!-- Customers Data Table -->
+          <div id="table-container" hidden class="w-full overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-subtle border-b border-border">
+                  <th scope="col" class="pl-lg pr-sm py-md w-10">
+                    <input id="select-all-checkbox" type="checkbox" aria-label="Select all customers on page" class="w-4 h-4 rounded border-border-strong text-primary-action focus:ring-primary-blue">
+                  </th>
+                  <th scope="col" class="px-sm py-md font-caption text-caption-xs uppercase text-secondary-text">Customer</th>
+                  <th scope="col" class="px-sm py-md font-caption text-caption-xs uppercase text-secondary-text">Email Address</th>
+                  <th scope="col" class="px-sm py-md font-caption text-caption-xs uppercase text-secondary-text">Phone Number</th>
+                  <th scope="col" class="px-sm py-md font-caption text-caption-xs uppercase text-secondary-text">Location</th>
+                  <th scope="col" class="px-sm py-md font-caption text-caption-xs uppercase text-secondary-text">Registered</th>
+                  <th scope="col" class="px-sm py-md font-caption text-caption-xs uppercase text-secondary-text text-right">Orders</th>
+                  <th scope="col" class="px-sm py-md font-caption text-caption-xs uppercase text-secondary-text text-right">Total Spent</th>
+                  <th scope="col" class="px-sm py-md font-caption text-caption-xs uppercase text-secondary-text">Status</th>
+                  <th scope="col" class="pl-md pr-lg py-md font-caption text-caption-xs uppercase text-secondary-text text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="customers-tbody" class="divide-y divide-border"></tbody>
+            </table>
+          </div>
+
+          <!-- Pagination Footer -->
+          <div id="pagination-bar" hidden class="px-lg py-md border-t border-border flex flex-wrap items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <span id="pagination-summary" class="font-body text-body-sm text-secondary-text tabular-nums">Showing 0–0 of 0 customers</span>
+              <div class="flex items-center gap-xs">
+                <label for="items-per-page" class="font-body text-body-sm text-secondary-text">Rows:</label>
+                <select id="items-per-page" class="pl-sm pr-xl py-xs rounded bg-card-background border border-border font-label text-label-sm text-main-text tabular-nums focus:outline-none focus:border-primary-blue focus-visible:ring-2 focus-visible:ring-primary-blue">
+                  <option value="8" selected>8</option>
+                  <option value="12">12</option>
+                  <option value="24">24</option>
+                </select>
+              </div>
+            </div>
+
+            <nav id="pagination-controls" aria-label="Pagination" class="flex items-center gap-xs"></nav>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Customer Details Slide-Over Panel -->
+  <div id="customer-drawer" hidden class="fixed inset-0 z-50 flex justify-end bg-primary-navy/50" role="dialog" aria-modal="true" aria-labelledby="drawer-customer-name">
+    <div class="drawer-enter bg-card-background border-l border-border w-full max-w-2xl h-full flex flex-col shadow-xl overflow-hidden">
+      <!-- Drawer Header -->
+      <div class="px-xl py-lg border-b border-border flex items-center justify-between gap-md">
+        <div class="flex items-center gap-md">
+          <span id="drawer-avatar" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-info-bg text-on-info-bg font-headline text-title-md shrink-0">MH</span>
+          <div>
+            <div class="flex items-center gap-sm flex-wrap">
+              <h2 id="drawer-customer-name" class="font-headline text-headline-md text-main-text">Customer Name</h2>
+              <span id="drawer-status-badge" class="inline-flex items-center px-sm py-0.5 rounded-full bg-success-bg text-on-success-bg font-label text-label-sm">Active</span>
+            </div>
+            <p id="drawer-customer-id" class="font-body text-body-sm text-secondary-text tabular-nums">CUS-0 • Registered —</p>
+          </div>
+        </div>
+        <button id="close-drawer-btn" type="button" aria-label="Close customer profile" class="inline-flex items-center justify-center w-8 h-8 rounded text-secondary-text hover:bg-surface-subtle hover:text-main-text transition-colors">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Drawer Scrollable Body -->
+      <div id="drawer-body" class="p-xl overflow-y-auto flex-1 flex flex-col gap-xl">
+        <!-- Profile & Membership Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-lg">
+          <div class="p-lg rounded-lg bg-surface-subtle border border-border flex flex-col gap-xs">
+            <span class="font-caption text-caption-xs uppercase text-secondary-text">Profile Information</span>
+            <p id="drawer-email" class="font-body text-body-sm text-main-text break-all">—</p>
+            <p id="drawer-phone" class="font-body text-body-sm text-main-text tabular-nums">—</p>
+            <p id="drawer-location" class="font-body text-body-sm text-secondary-text">—</p>
+            <p id="drawer-verified" class="font-body text-body-sm text-secondary-text">—</p>
+          </div>
+
+          <div class="p-lg rounded-lg bg-surface-subtle border border-border flex flex-col gap-xs">
+            <span class="font-caption text-caption-xs uppercase text-secondary-text">Membership &amp; Saved Addresses</span>
+            <p id="drawer-membership" class="font-label text-label-md text-primary-action tabular-nums">—</p>
+            <div id="drawer-addresses" class="flex flex-col gap-xs text-body-sm font-body text-main-text"></div>
+          </div>
+        </div>
+
+        <!-- Shopping Overview -->
+        <div class="flex flex-col gap-sm">
+          <span class="font-caption text-caption-xs uppercase text-secondary-text">Shopping Overview</span>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-md">
+            <div class="p-md rounded-lg border border-border bg-card-background">
+              <span class="font-label text-label-sm text-secondary-text">Total Orders</span>
+              <p id="drawer-orders" class="font-title text-title-md text-main-text tabular-nums">0</p>
+            </div>
+            <div class="p-md rounded-lg border border-border bg-card-background">
+              <span class="font-label text-label-sm text-secondary-text">Total Spent</span>
+              <p id="drawer-spent" class="font-title text-title-md text-main-text tabular-nums">₹0</p>
+            </div>
+            <div class="p-md rounded-lg border border-border bg-card-background">
+              <span class="font-label text-label-sm text-secondary-text">Avg. Order</span>
+              <p id="drawer-aov" class="font-title text-title-md text-main-text tabular-nums">₹0</p>
+            </div>
+            <div class="p-md rounded-lg border border-border bg-card-background">
+              <span class="font-label text-label-sm text-secondary-text">Last Order</span>
+              <p id="drawer-last-order" class="font-title text-title-md text-main-text tabular-nums">—</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Orders -->
+        <div class="border border-border rounded-lg overflow-hidden">
+          <div class="px-lg py-sm bg-surface-subtle border-b border-border flex items-center justify-between">
+            <span class="font-caption text-caption-xs uppercase text-secondary-text">Recent Orders</span>
+            <a id="drawer-orders-link" href="orders.html" class="font-label text-label-sm text-primary-action hover:underline">View Customer Orders</a>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-border bg-card-background">
+                  <th class="px-md py-sm font-caption text-caption-xs uppercase text-secondary-text">Order ID</th>
+                  <th class="px-md py-sm font-caption text-caption-xs uppercase text-secondary-text">Date</th>
+                  <th class="px-md py-sm font-caption text-caption-xs uppercase text-secondary-text">Items</th>
+                  <th class="px-md py-sm font-caption text-caption-xs uppercase text-secondary-text text-right">Amount</th>
+                  <th class="px-md py-sm font-caption text-caption-xs uppercase text-secondary-text">Payment</th>
+                  <th class="px-md py-sm font-caption text-caption-xs uppercase text-secondary-text">Status</th>
+                </tr>
+              </thead>
+              <tbody id="drawer-orders-tbody" class="divide-y divide-border"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Recent Account Activity -->
+        <div class="p-lg rounded-lg border border-border flex flex-col gap-sm">
+          <span class="font-caption text-caption-xs uppercase text-secondary-text">Recent Account Activity</span>
+          <ul id="drawer-activity-list" class="flex flex-col gap-xs text-body-sm font-body text-secondary-text"></ul>
+        </div>
+      </div>
+
+      <!-- Drawer Footer -->
+      <div class="px-xl py-md border-t border-border bg-surface-subtle flex flex-wrap items-center justify-between gap-md">
+        <button id="drawer-toggle-status-btn" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded border border-border bg-card-background text-on-warning-bg font-label text-label-md hover:bg-warning-bg transition-colors">
+          <i id="drawer-toggle-icon" data-lucide="user-x" class="w-4 h-4" aria-hidden="true"></i>
+          <span id="drawer-toggle-label">Deactivate Account</span>
+        </button>
+        <div class="flex items-center gap-sm">
+          <button id="drawer-edit-btn" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded border border-border bg-card-background text-main-text font-label text-label-md hover:bg-surface-subtle transition-colors">
+            <i data-lucide="pencil" class="w-4 h-4 text-secondary-text" aria-hidden="true"></i>
+            <span>Edit Details</span>
+          </button>
+          <button id="drawer-close-footer-btn" type="button" class="px-lg py-sm rounded bg-primary-action text-on-primary-action font-label text-label-md hover:opacity-90 transition-opacity">
+            <span>Close</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Customer Details Modal -->
+  <div id="edit-customer-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-lg bg-primary-navy/50" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+    <div class="modal-panel-enter bg-card-background border border-border rounded-lg shadow-xl w-full max-w-lg overflow-hidden">
+      <div class="px-xl py-lg border-b border-border flex items-center justify-between gap-md">
+        <h2 id="edit-modal-title" class="font-headline text-headline-md text-main-text">Edit Customer Details</h2>
+        <button id="close-edit-btn" type="button" aria-label="Close edit modal" class="inline-flex items-center justify-center w-8 h-8 rounded text-secondary-text hover:bg-surface-subtle hover:text-main-text transition-colors">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+      <form id="edit-customer-form" class="p-xl flex flex-col gap-md">
+        <div>
+          <label for="edit-name" class="block font-label text-label-md text-main-text mb-xs">Customer Name</label>
+          <input id="edit-name" type="text" required maxlength="120" class="w-full px-md py-sm rounded bg-card-background border border-border font-body text-body-sm text-main-text focus:outline-none focus:border-primary-blue focus:ring-1 focus:ring-primary-blue">
+        </div>
+        <div>
+          <label for="edit-email" class="block font-label text-label-md text-main-text mb-xs">Email Address</label>
+          <input id="edit-email" type="email" required maxlength="150" class="w-full px-md py-sm rounded bg-card-background border border-border font-body text-body-sm text-main-text focus:outline-none focus:border-primary-blue focus:ring-1 focus:ring-primary-blue">
+        </div>
+        <div>
+          <label for="edit-phone" class="block font-label text-label-md text-main-text mb-xs">Phone Number</label>
+          <input id="edit-phone" type="text" maxlength="30" class="w-full px-md py-sm rounded bg-card-background border border-border font-body text-body-sm text-main-text tabular-nums focus:outline-none focus:border-primary-blue focus:ring-1 focus:ring-primary-blue">
+        </div>
+        <p id="edit-form-error" hidden class="px-md py-sm rounded bg-error-bg text-on-error-bg font-body text-body-sm"></p>
+      </form>
+      <div class="px-xl py-md border-t border-border bg-surface-subtle flex items-center justify-end gap-sm">
+        <button id="cancel-edit-btn" type="button" class="px-lg py-sm rounded bg-card-background border border-border text-main-text font-label text-label-md hover:bg-surface-subtle transition-colors">
+          <span>Cancel</span>
+        </button>
+        <button id="save-edit-btn" type="submit" form="edit-customer-form" class="px-lg py-sm rounded bg-primary-action text-on-primary-action font-label text-label-md hover:opacity-90 transition-opacity">
+          <span>Save Changes</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Account Status Confirmation Modal -->
+  <div id="status-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-lg bg-primary-navy/50" role="dialog" aria-modal="true" aria-labelledby="status-modal-title">
+    <div class="modal-panel-enter bg-card-background border border-border rounded-lg shadow-xl w-full max-w-md overflow-hidden">
+      <div class="p-xl flex items-start gap-md">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-warning-bg text-on-warning-bg shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5" aria-hidden="true"></i>
+        </span>
+        <div class="flex flex-col gap-xs">
+          <h2 id="status-modal-title" class="font-title text-title-md text-main-text">Update Account Status?</h2>
+          <p id="status-modal-desc" class="font-body text-body-sm text-secondary-text">Confirm changing this customer's account access.</p>
+        </div>
+      </div>
+      <div class="px-xl py-md border-t border-border bg-surface-subtle flex items-center justify-end gap-sm">
+        <button id="cancel-status-btn" type="button" class="px-lg py-sm rounded bg-card-background border border-border text-main-text font-label text-label-md hover:bg-surface-subtle transition-colors">
+          <span>Cancel</span>
+        </button>
+        <button id="confirm-status-btn" type="button" class="px-lg py-sm rounded bg-primary-action text-on-primary-action font-label text-label-md hover:opacity-90 transition-opacity">
+          <span>Confirm</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Action Toast -->
+  <div id="toast" hidden class="fixed bottom-6 right-6 z-50 px-lg py-md rounded-lg bg-primary-navy text-on-primary-navy shadow-lg border border-navy-border flex items-center gap-sm">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-accent-teal shrink-0" aria-hidden="true"></i>
+    <span id="toast-message" class="font-label text-label-md">Customer record updated</span>
+  </div>
+
+  <script src="assets/js/admin-api.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (window.lucide) lucide.createIcons();
+
+      // ── Auth Guard ──────────────────────────────────────────────────────────
+      try {
+        const me = await MeherAdminAPI.auth.me();
+        if (!me || !me.data || !me.data.admin) {
+          window.location.href = 'login.html';
+          return;
+        }
+        const admin = me.data.admin;
+        const nameEl = document.getElementById('admin-name-display');
+        const roleEl = document.getElementById('admin-role-display');
+        const initEl = document.getElementById('admin-avatar-initials');
+        if (nameEl) nameEl.textContent = admin.name || 'Admin';
+        if (roleEl) roleEl.textContent = (admin.role || 'admin').replace(/_/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase());
+        if (initEl && admin.name) {
+          const parts = admin.name.trim().split(/\s+/);
+          initEl.textContent = ((parts[0]?.[0] || '') + (parts[1]?.[0] || '')).toUpperCase() || 'MH';
+        }
+      } catch {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      document.querySelectorAll('[data-logout-btn]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          try { await MeherAdminAPI.auth.logout(); } catch {}
+          window.location.href = 'login.html';
+        });
+      });
+
+      // ── Sidebar Mobile Drawer ───────────────────────────────────────────────
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openSidebarBtn = document.getElementById('open-sidebar-btn');
+      const closeSidebarBtn = document.getElementById('close-sidebar-btn');
+      const toggleSidebar = (open) => {
+        if (!sidebar || !backdrop) return;
+        sidebar.classList.toggle('-translate-x-full', !open);
+        backdrop.classList.toggle('hidden', !open);
+      };
+      if (openSidebarBtn) openSidebarBtn.addEventListener('click', () => toggleSidebar(true));
+      if (closeSidebarBtn) closeSidebarBtn.addEventListener('click', () => toggleSidebar(false));
+      if (backdrop) backdrop.addEventListener('click', () => toggleSidebar(false));
+
+      // ── Header Dropdowns ────────────────────────────────────────────────────
+      const notifBtn = document.getElementById('notif-btn');
+      const notifMenu = document.getElementById('notif-menu');
+      const profileBtn = document.getElementById('profile-btn');
+      const profileMenu = document.getElementById('profile-menu');
+      const closeHeaderMenus = () => {
+        if (notifMenu) notifMenu.hidden = true;
+        if (notifBtn) notifBtn.setAttribute('aria-expanded', 'false');
+        if (profileMenu) profileMenu.hidden = true;
+        if (profileBtn) profileBtn.setAttribute('aria-expanded', 'false');
+      };
+      if (notifBtn && notifMenu) {
+        notifBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const willOpen = notifMenu.hidden;
+          closeHeaderMenus();
+          notifMenu.hidden = !willOpen;
+          notifBtn.setAttribute('aria-expanded', String(willOpen));
+        });
+      }
+      if (profileBtn && profileMenu) {
+        profileBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const willOpen = profileMenu.hidden;
+          closeHeaderMenus();
+          profileMenu.hidden = !willOpen;
+          profileBtn.setAttribute('aria-expanded', String(willOpen));
+        });
+      }
+
+      // ── Helpers ─────────────────────────────────────────────────────────────
+      const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+      const fmtCurrency = (n) => '₹' + Math.round(Number(n) || 0).toLocaleString('en-IN');
+      const fmtDate = (iso) => {
+        if (!iso) return '—';
+        const d = new Date(String(iso).replace(' ', 'T'));
+        if (Number.isNaN(d.getTime())) return String(iso);
+        return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+      };
+      const getInitials = (name) => {
+        const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+        if (!parts.length) return 'CU';
+        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+      };
+      const avatarTone = (id) => {
+        const tones = [
+          'bg-info-bg text-on-info-bg',
+          'bg-success-bg text-on-success-bg',
+          'bg-warning-bg text-on-warning-bg',
+          'bg-neutral-bg text-on-neutral-bg',
+        ];
+        return tones[Math.abs(Number(id) || 0) % tones.length];
+      };
+      const animateCount = (el, target, suffix = '') => {
+        if (!el) return;
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced || target <= 0) {
+          el.textContent = Number(target).toLocaleString('en-IN') + suffix;
+          return;
+        }
+        const duration = 450;
+        const start = performance.now();
+        const step = (now) => {
+          const p = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(target * eased).toLocaleString('en-IN') + suffix;
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      };
+
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      let toastTimer;
+      const showToast = (msg) => {
+        if (!toast || !toastMsg) return;
+        toastMsg.textContent = msg;
+        toast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toast.hidden = true; }, 2800);
+      };
+
+      // ── State ───────────────────────────────────────────────────────────────
+      let allCustomers = [];
+      let filteredCustomers = [];
+      let currentPage = 1;
+      let rowsPerPage = 8;
+      const selectedIds = new Set();
+      let activeDrawerCustomer = null;
+      let editingCustomerId = null;
+      let pendingStatusAction = null; // { ids: [], isActive: 0|1, label: '' }
+
+      // ── DOM References ──────────────────────────────────────────────────────
+      const searchInput = document.getElementById('customer-search');
+      const headerSearch = document.getElementById('header-search');
+      const regDateFilter = document.getElementById('filter-reg-date');
+      const statusFilter = document.getElementById('filter-status');
+      const locationFilter = document.getElementById('filter-location');
+      const sortSelect = document.getElementById('sort-customers');
+      const itemsPerPageSelect = document.getElementById('items-per-page');
+      const clearFiltersBtn = document.getElementById('clear-filters-btn');
+      const emptyResetBtn = document.getElementById('empty-reset-btn');
+      const retryBtn = document.getElementById('retry-btn');
+      const refreshBtn = document.getElementById('refresh-btn');
+      const refreshIcon = document.getElementById('refresh-icon');
+      const exportBtn = document.getElementById('export-btn');
+
+      const loadingSkeleton = document.getElementById('loading-skeleton');
+      const emptyState = document.getElementById('empty-state');
+      const errorState = document.getElementById('error-state');
+      const errorStateMsg = document.getElementById('error-state-msg');
+      const tableContainer = document.getElementById('table-container');
+      const tbody = document.getElementById('customers-tbody');
+      const paginationBar = document.getElementById('pagination-bar');
+      const paginationSummary = document.getElementById('pagination-summary');
+      const paginationControls = document.getElementById('pagination-controls');
+
+      const selectAllCheckbox = document.getElementById('select-all-checkbox');
+      const bulkBar = document.getElementById('bulk-bar');
+      const bulkCount = document.getElementById('bulk-count');
+      const clearSelectionBtn = document.getElementById('clear-selection-btn');
+      const bulkActivateBtn = document.getElementById('bulk-activate-btn');
+      const bulkDeactivateBtn = document.getElementById('bulk-deactivate-btn');
+      const bulkExportBtn = document.getElementById('bulk-export-btn');
+
+      // ── Notifications & Sidebar Badge ───────────────────────────────────────
+      const loadHeaderAlerts = async () => {
+        try {
+          const res = await MeherAdminAPI.dashboard.stats();
+          const data = res?.data || {};
+          const kpis = data.kpis || {};
+          const pendingOrders = Number(kpis.pending_orders || 0);
+          const badge = document.getElementById('sidebar-pending-orders');
+          if (badge) {
+            badge.textContent = pendingOrders;
+            badge.classList.toggle('hidden', pendingOrders <= 0);
+          }
+
+          const alerts = [];
+          (data.recent_orders || []).slice(0, 2).forEach((o) => {
+            alerts.push({
+              href: 'orders.html',
+              title: `Order #${esc(o.order_number)} (${esc(o.order_status)})`,
+              sub: `${esc(o.customer_name)} • ${fmtCurrency(o.total)}`,
+            });
+          });
+          (data.low_stock || []).slice(0, 2).forEach((p) => {
+            alerts.push({
+              href: 'products.html',
+              title: `Low stock: ${esc(p.name)}`,
+              sub: `${Number(p.stock)} units remaining`,
+            });
+          });
+
+          const notifList = document.getElementById('notif-list');
+          const notifCount = document.getElementById('notif-count');
+          const notifDot = document.getElementById('notif-dot');
+          if (notifCount) notifCount.textContent = `${alerts.length} alert${alerts.length === 1 ? '' : 's'}`;
+          if (notifDot) notifDot.hidden = alerts.length === 0;
+          if (notifList) {
+            notifList.innerHTML = alerts.length
+              ? alerts.map((a) => `
+                  <a href="${a.href}" class="block px-lg py-md hover:bg-surface-subtle transition-colors">
+                    <p class="font-label text-label-md text-main-text">${a.title}</p>
+                    <p class="font-body text-body-sm text-secondary-text">${a.sub}</p>
+                  </a>`).join('')
+              : '<div class="px-lg py-md text-body-sm text-secondary-text">No active alerts.</div>';
+          }
+        } catch {
+          // Non-blocking
+        }
+      };
+
+      // ── KPI Calculation ─────────────────────────────────────────────────────
+      const updateKpis = () => {
+        const total = allCustomers.length;
+        const active = allCustomers.filter((c) => Number(c.is_active) === 1).length;
+        const now = Date.now();
+        const thirtyDaysMs = 30 * 24 * 60 * 60 * 1000;
+        const new30 = allCustomers.filter((c) => {
+          const t = Date.parse(String(c.created_at || '').replace(' ', 'T'));
+          return !Number.isNaN(t) && (now - t) <= thirtyDaysMs;
+        }).length;
+        const withOrders = allCustomers.filter((c) => Number(c.order_count) > 0).length;
+
+        animateCount(document.getElementById('kpi-total-customers'), total);
+        animateCount(document.getElementById('kpi-active-customers'), active);
+        animateCount(document.getElementById('kpi-new-customers'), new30);
+        animateCount(document.getElementById('kpi-with-orders'), withOrders);
+
+        const activePct = total > 0 ? ((active / total) * 100).toFixed(1) + '%' : '0%';
+        const convPct = total > 0 ? ((withOrders / total) * 100).toFixed(1) + '%' : '0%';
+        const activePctEl = document.getElementById('kpi-active-pct');
+        const convPctEl = document.getElementById('kpi-conversion-pct');
+        if (activePctEl) activePctEl.textContent = activePct;
+        if (convPctEl) convPctEl.textContent = convPct;
+
+        const dirSummary = document.getElementById('directory-summary');
+        if (dirSummary) dirSummary.textContent = `Customer Directory • ${total} Account${total === 1 ? '' : 's'}`;
+      };
+
+      const populateLocationFilter = () => {
+        if (!locationFilter) return;
+        const prev = locationFilter.value;
+        const cities = Array.from(new Set(
+          allCustomers
+            .map((c) => String(c.city || '').trim())
+            .filter(Boolean)
+        )).sort((a, b) => a.localeCompare(b));
+
+        locationFilter.innerHTML = '<option value="all">Location: All</option>' +
+          cities.map((city) => `<option value="${esc(city)}">${esc(city)}</option>`).join('');
+        if (cities.includes(prev)) locationFilter.value = prev;
+      };
+
+      // ── Filtering, Sorting & Pagination ─────────────────────────────────────
+      const applyFiltersAndRender = (resetPage = false) => {
+        if (resetPage) currentPage = 1;
+        const q = (searchInput?.value || '').trim().toLowerCase();
+        const rd = regDateFilter?.value || 'all';
+        const st = statusFilter?.value || 'all';
+        const loc = locationFilter?.value || 'all';
+        const sort = sortSelect?.value || 'newest';
+        const now = Date.now();
+        const currentYear = new Date().getFullYear();
+
+        filteredCustomers = allCustomers.filter((c) => {
+          const matchQ = !q ||
+            String(c.name || '').toLowerCase().includes(q) ||
+            String(c.email || '').toLowerCase().includes(q) ||
+            String(c.phone || '').toLowerCase().includes(q);
+
+          let matchRd = true;
+          if (rd !== 'all') {
+            const dt = new Date(String(c.created_at || '').replace(' ', 'T'));
+            const t = dt.getTime();
+            if (Number.isNaN(t)) matchRd = false;
+            else if (rd === '7days') matchRd = (now - t) <= 7 * 86400000;
+            else if (rd === '30days') matchRd = (now - t) <= 30 * 86400000;
+            else if (rd === 'this_year') matchRd = dt.getFullYear() === currentYear;
+          }
+
+          const isActive = Number(c.is_active) === 1;
+          const matchSt = st === 'all' || (st === 'active' && isActive) || (st === 'inactive' && !isActive);
+          const matchLoc = loc === 'all' || String(c.city || '').trim().toLowerCase() === loc.toLowerCase();
+
+          return matchQ && matchRd && matchSt && matchLoc;
+        });
+
+        filteredCustomers.sort((a, b) => {
+          if (sort === 'oldest') return String(a.created_at || '').localeCompare(String(b.created_at || ''));
+          if (sort === 'most-orders') return Number(b.order_count || 0) - Number(a.order_count || 0);
+          return String(b.created_at || '').localeCompare(String(a.created_at || ''));
+        });
+
+        renderTablePage();
+      };
+
+      const renderTablePage = () => {
+        const total = filteredCustomers.length;
+        const totalPages = Math.max(1, Math.ceil(total / rowsPerPage));
+        if (currentPage > totalPages) currentPage = totalPages;
+
+        const hasResults = total > 0;
+        if (emptyState) emptyState.hidden = hasResults;
+        if (tableContainer) tableContainer.hidden = !hasResults;
+        if (paginationBar) paginationBar.hidden = !hasResults;
+
+        if (!hasResults) {
+          if (tbody) tbody.innerHTML = '';
+          updateBulkBar();
+          return;
+        }
+
+        const startIdx = (currentPage - 1) * rowsPerPage;
+        const pageItems = filteredCustomers.slice(startIdx, startIdx + rowsPerPage);
+
+        tbody.innerHTML = pageItems.map((c) => {
+          const id = Number(c.id);
+          const isActive = Number(c.is_active) === 1;
+          const initials = getInitials(c.name);
+          const checked = selectedIds.has(id) ? 'checked' : '';
+          const statusBadge = isActive
+            ? '<span class="inline-flex items-center px-sm py-0.5 rounded-full bg-success-bg text-on-success-bg font-label text-label-sm whitespace-nowrap">Active</span>'
+            : '<span class="inline-flex items-center px-sm py-0.5 rounded-full bg-warning-bg text-on-warning-bg font-label text-label-sm whitespace-nowrap">Inactive</span>';
+          const toggleText = isActive ? 'Deactivate Account' : 'Activate Account';
+          const toggleIcon = isActive ? 'user-x' : 'user-check';
+          const toggleColor = isActive ? 'text-on-warning-bg hover:bg-warning-bg' : 'text-on-success-bg hover:bg-success-bg';
+
+          return `
+            <tr class="customer-row hover:bg-surface-subtle transition-colors duration-state-change" data-id="${id}">
+              <td class="pl-lg pr-sm py-md">
+                <input type="checkbox" ${checked} data-row-check="${id}" aria-label="Select ${esc(c.name)}" class="row-checkbox w-4 h-4 rounded border-border-strong text-primary-action focus:ring-primary-blue">
+              </td>
+              <td class="px-sm py-md whitespace-nowrap">
+                <button type="button" data-view-id="${id}" class="open-customer-btn flex items-center gap-md text-left group">
+                  <span class="inline-flex items-center justify-center w-9 h-9 rounded-full ${avatarTone(id)} font-label text-label-sm shrink-0">${esc(initials)}</span>
+                  <span class="font-label text-label-md text-main-text group-hover:text-primary-action transition-colors">${esc(c.name)}</span>
+                </button>
+              </td>
+              <td class="px-sm py-md font-body text-body-sm text-secondary-text whitespace-nowrap">${esc(c.email)}</td>
+              <td class="px-sm py-md font-body text-body-sm text-main-text tabular-nums whitespace-nowrap">${esc(c.phone || '—')}</td>
+              <td class="px-sm py-md font-body text-body-sm text-secondary-text whitespace-nowrap">${esc(c.location || '—')}</td>
+              <td class="px-sm py-md font-body text-body-sm text-secondary-text tabular-nums whitespace-nowrap">${esc(fmtDate(c.created_at))}</td>
+              <td class="px-sm py-md text-right font-label text-label-md text-main-text tabular-nums whitespace-nowrap">${Number(c.order_count || 0)}</td>
+              <td class="px-sm py-md text-right font-label text-label-md text-main-text tabular-nums whitespace-nowrap">${fmtCurrency(c.total_spent)}</td>
+              <td class="px-sm py-md whitespace-nowrap">${statusBadge}</td>
+              <td class="pl-md pr-lg py-md text-right relative">
+                <button type="button" data-menu-btn="${id}" aria-label="Actions for ${esc(c.name)}" class="row-menu-btn inline-flex items-center justify-center w-8 h-8 rounded border border-transparent text-secondary-text hover:bg-card-background hover:border-border hover:text-main-text transition-colors">
+                  <i data-lucide="more-vertical" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+                <div hidden data-row-menu="${id}" class="row-menu absolute right-6 top-12 w-48 bg-card-background border border-border rounded-lg shadow-lg z-30 py-xs text-left">
+                  <button type="button" data-view-id="${id}" class="w-full flex items-center gap-sm px-md py-xs text-body-sm font-body text-main-text hover:bg-surface-subtle transition-colors">
+                    <i data-lucide="eye" class="w-3.5 h-3.5 text-secondary-text" aria-hidden="true"></i>
+                    <span>View Customer</span>
+                  </button>
+                  <button type="button" data-edit-id="${id}" class="w-full flex items-center gap-sm px-md py-xs text-body-sm font-body text-main-text hover:bg-surface-subtle transition-colors">
+                    <i data-lucide="pencil" class="w-3.5 h-3.5 text-secondary-text" aria-hidden="true"></i>
+                    <span>Edit Customer Details</span>
+                  </button>
+                  <a href="orders.html?search=${encodeURIComponent(c.email || c.name || '')}" class="w-full flex items-center gap-sm px-md py-xs text-body-sm font-body text-main-text hover:bg-surface-subtle transition-colors">
+                    <i data-lucide="shopping-bag" class="w-3.5 h-3.5 text-primary-action" aria-hidden="true"></i>
+                    <span>View Customer Orders</span>
+                  </a>
+                  <button type="button" data-toggle-id="${id}" class="w-full flex items-center gap-sm px-md py-xs text-body-sm font-body ${toggleColor} transition-colors">
+                    <i data-lucide="${toggleIcon}" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    <span>${toggleText}</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        if (window.lucide) lucide.createIcons();
+
+        // Update pagination summary & buttons
+        const endIdx = Math.min(startIdx + pageItems.length, total);
+        if (paginationSummary) {
+          paginationSummary.textContent = `Showing ${startIdx + 1}–${endIdx} of ${total} customer${total === 1 ? '' : 's'}`;
+        }
+
+        if (paginationControls) {
+          let btns = `
+            <button type="button" data-page="${currentPage - 1}" ${currentPage <= 1 ? 'disabled' : ''} aria-label="Previous page" class="inline-flex items-center justify-center px-sm py-xs rounded border border-border bg-card-background text-secondary-text hover:bg-surface-subtle hover:text-main-text disabled:opacity-40 disabled:pointer-events-none font-label text-label-sm transition-colors">
+              <i data-lucide="chevron-left" class="w-4 h-4" aria-hidden="true"></i>
+              <span class="hidden sm:inline">Previous</span>
+            </button>`;
+          for (let p = 1; p <= totalPages; p++) {
+            const active = p === currentPage;
+            btns += `
+              <button type="button" data-page="${p}" ${active ? 'aria-current="page"' : ''} class="inline-flex items-center justify-center w-8 h-8 rounded ${active ? 'bg-primary-action text-on-primary-action' : 'border border-border bg-card-background text-main-text hover:bg-surface-subtle'} font-label text-label-sm tabular-nums transition-colors">
+                <span>${p}</span>
+              </button>`;
+          }
+          btns += `
+            <button type="button" data-page="${currentPage + 1}" ${currentPage >= totalPages ? 'disabled' : ''} aria-label="Next page" class="inline-flex items-center justify-center px-sm py-xs rounded border border-border bg-card-background text-main-text hover:bg-surface-subtle disabled:opacity-40 disabled:pointer-events-none font-label text-label-sm transition-colors">
+              <span class="hidden sm:inline">Next</span>
+              <i data-lucide="chevron-right" class="w-4 h-4" aria-hidden="true"></i>
+            </button>`;
+          paginationControls.innerHTML = btns;
+          if (window.lucide) lucide.createIcons();
+        }
+
+        // Sync select-all checkbox for current page
+        if (selectAllCheckbox) {
+          const allChecked = pageItems.length > 0 && pageItems.every((c) => selectedIds.has(Number(c.id)));
+          selectAllCheckbox.checked = allChecked;
+        }
+        updateBulkBar();
+      };
+
+      const updateBulkBar = () => {
+        if (!bulkBar || !bulkCount) return;
+        const count = selectedIds.size;
+        bulkBar.hidden = count === 0;
+        bulkCount.textContent = `${count} customer${count === 1 ? '' : 's'} selected`;
+      };
+
+      // ── Load Customers from API ─────────────────────────────────────────────
+      const loadCustomers = async () => {
+        if (loadingSkeleton) loadingSkeleton.hidden = false;
+        if (tableContainer) tableContainer.hidden = true;
+        if (emptyState) emptyState.hidden = true;
+        if (errorState) errorState.hidden = true;
+        if (paginationBar) paginationBar.hidden = true;
+        if (refreshIcon) refreshIcon.classList.add('animate-spin');
+
+        try {
+          const res = await MeherAdminAPI.customers.list();
+          allCustomers = Array.isArray(res?.data?.customers) ? res.data.customers : [];
+          updateKpis();
+          populateLocationFilter();
+          applyFiltersAndRender(false);
+        } catch (err) {
+          if (errorState) errorState.hidden = false;
+          if (errorStateMsg) errorStateMsg.textContent = err?.message || 'Unable to load customer accounts. Please retry.';
+        } finally {
+          if (loadingSkeleton) loadingSkeleton.hidden = true;
+          if (refreshIcon) refreshIcon.classList.remove('animate-spin');
+        }
+      };
+
+      // ── Drawer: Customer Details ────────────────────────────────────────────
+      const drawer = document.getElementById('customer-drawer');
+      const closeDrawer = () => { if (drawer) drawer.hidden = true; };
+      document.getElementById('close-drawer-btn')?.addEventListener('click', closeDrawer);
+      document.getElementById('drawer-close-footer-btn')?.addEventListener('click', closeDrawer);
+      drawer?.addEventListener('click', (e) => { if (e.target === drawer) closeDrawer(); });
+
+      const badgeForOrderStatus = (status) => {
+        const s = String(status || '').toLowerCase();
+        if (s === 'delivered') return 'bg-success-bg text-on-success-bg';
+        if (s === 'cancelled' || s === 'returned') return 'bg-error-bg text-on-error-bg';
+        if (s === 'shipped' || s === 'confirmed' || s === 'processing') return 'bg-info-bg text-on-info-bg';
+        return 'bg-warning-bg text-on-warning-bg';
+      };
+
+      const badgeForPaymentStatus = (status) => {
+        const s = String(status || '').toLowerCase();
+        if (s === 'paid') return 'bg-success-bg text-on-success-bg';
+        if (s === 'failed' || s === 'refunded') return 'bg-error-bg text-on-error-bg';
+        return 'bg-warning-bg text-on-warning-bg';
+      };
+
+      const openCustomerDrawer = async (id) => {
+        const summaryRow = allCustomers.find((c) => Number(c.id) === Number(id));
+        if (!drawer) return;
+
+        drawer.hidden = false;
+        document.getElementById('drawer-customer-name').textContent = summaryRow?.name || 'Loading...';
+        document.getElementById('drawer-avatar').textContent = getInitials(summaryRow?.name || '');
+        document.getElementById('drawer-customer-id').textContent = `CUS-${id} • Loading profile...`;
+        document.getElementById('drawer-orders-tbody').innerHTML = '<tr><td colspan="6" class="px-md py-md text-center text-body-sm text-secondary-text">Loading customer orders...</td></tr>';
+        document.getElementById('drawer-activity-list').innerHTML = '<li class="text-secondary-text">Loading activity...</li>';
+
+        try {
+          const res = await MeherAdminAPI.customers.show(id);
+          const data = res?.data || {};
+          const cust = data.customer || summaryRow || {};
+          const addresses = Array.isArray(data.addresses) ? data.addresses : [];
+          const orders = Array.isArray(data.orders) ? data.orders : [];
+          const membership = data.membership || null;
+
+          activeDrawerCustomer = { ...cust, addresses, orders, membership };
+          const isActive = Number(cust.is_active) === 1;
+
+          document.getElementById('drawer-avatar').textContent = getInitials(cust.name);
+          document.getElementById('drawer-customer-name').textContent = cust.name || '—';
+          const statusBadge = document.getElementById('drawer-status-badge');
+          statusBadge.textContent = isActive ? 'Active' : 'Inactive';
+          statusBadge.className = `inline-flex items-center px-sm py-0.5 rounded-full font-label text-label-sm ${isActive ? 'bg-success-bg text-on-success-bg' : 'bg-warning-bg text-on-warning-bg'}`;
+          document.getElementById('drawer-customer-id').textContent = `CUS-${cust.id} • Registered ${fmtDate(cust.created_at)}`;
+
+          document.getElementById('drawer-email').textContent = cust.email || '—';
+          document.getElementById('drawer-phone').textContent = cust.phone || 'No phone number';
+          const primaryAddr = addresses[0] || null;
+          const locText = primaryAddr ? [primaryAddr.city, primaryAddr.state].filter(Boolean).join(', ') : '';
+          document.getElementById('drawer-location').textContent = locText || 'No saved location';
+          document.getElementById('drawer-verified').textContent = `Email verification: ${Number(cust.is_verified) === 1 ? 'Verified' : 'Unverified'}`;
+
+          const memEl = document.getElementById('drawer-membership');
+          if (membership && membership.membership_code) {
+            const memStatus = String(membership.status || 'active').replace(/^\w/, (m) => m.toUpperCase());
+            memEl.textContent = `${membership.membership_code} • ${memStatus}`;
+            memEl.className = 'font-label text-label-md text-primary-action tabular-nums';
+          } else {
+            memEl.textContent = 'No Meher Membership';
+            memEl.className = 'font-label text-label-md text-secondary-text';
+          }
+
+          const addrBox = document.getElementById('drawer-addresses');
+          if (addresses.length) {
+            addrBox.innerHTML = addresses.slice(0, 2).map((a) => {
+              const line = [a.address1, a.address2, a.city, a.state, a.pincode].filter(Boolean).join(', ');
+              return `<p class="text-body-sm text-main-text">${a.is_default ? '<span class="font-label text-primary-action">[Default]</span> ' : ''}${esc(line)}</p>`;
+            }).join('');
+          } else {
+            addrBox.innerHTML = '<p class="text-body-sm text-secondary-text">No saved delivery addresses.</p>';
+          }
+
+          const validOrders = orders.filter((o) => !['cancelled', 'returned'].includes(String(o.order_status || '').toLowerCase()));
+          const totalSpent = validOrders.reduce((sum, o) => sum + (Number(o.total) || 0), 0);
+          const avgOrder = validOrders.length > 0 ? totalSpent / validOrders.length : 0;
+          const lastOrderDate = orders.length > 0 ? fmtDate(orders[0].created_at) : '—';
+
+          document.getElementById('drawer-orders').textContent = String(orders.length);
+          document.getElementById('drawer-spent').textContent = fmtCurrency(totalSpent);
+          document.getElementById('drawer-aov').textContent = fmtCurrency(avgOrder);
+          document.getElementById('drawer-last-order').textContent = lastOrderDate;
+
+          const ordersLink = document.getElementById('drawer-orders-link');
+          if (ordersLink) ordersLink.href = `orders.html?search=${encodeURIComponent(cust.email || cust.name || '')}`;
+
+          const ordersTbody = document.getElementById('drawer-orders-tbody');
+          if (orders.length) {
+            ordersTbody.innerHTML = orders.slice(0, 5).map((o) => `
+              <tr>
+                <td class="px-md py-sm font-label text-label-sm text-primary-action tabular-nums">#${esc(o.order_number)}</td>
+                <td class="px-md py-sm font-body text-body-sm text-secondary-text tabular-nums">${esc(fmtDate(o.created_at))}</td>
+                <td class="px-md py-sm font-body text-body-sm text-main-text tabular-nums">${Number(o.item_count || 0)} item${Number(o.item_count) === 1 ? '' : 's'}</td>
+                <td class="px-md py-sm font-label text-label-sm text-main-text text-right tabular-nums">${fmtCurrency(o.total)}</td>
+                <td class="px-md py-sm"><span class="px-sm py-0.5 rounded-full ${badgeForPaymentStatus(o.payment_status)} font-label text-label-sm capitalize">${esc(o.payment_status)}</span></td>
+                <td class="px-md py-sm"><span class="px-sm py-0.5 rounded-full ${badgeForOrderStatus(o.order_status)} font-label text-label-sm capitalize">${esc(o.order_status)}</span></td>
+              </tr>
+            `).join('');
+          } else {
+            ordersTbody.innerHTML = '<tr><td colspan="6" class="px-md py-lg text-center text-body-sm text-secondary-text">No orders placed by this customer yet.</td></tr>';
+          }
+
+          // Real account activity from database timestamps
+          const activities = [];
+          if (orders[0]) {
+            activities.push({
+              text: `Placed order #${esc(orders[0].order_number)} (${String(orders[0].payment_method || '').toUpperCase()})`,
+              date: fmtDate(orders[0].created_at),
+            });
+          }
+          if (cust.last_login) {
+            activities.push({
+              text: 'Last signed in to storefront',
+              date: fmtDate(cust.last_login),
+            });
+          }
+          if (cust.created_at) {
+            activities.push({
+              text: 'Account registered',
+              date: fmtDate(cust.created_at),
+            });
+          }
+          document.getElementById('drawer-activity-list').innerHTML = activities.map((act) => `
+            <li class="flex items-center justify-between gap-md">
+              <span>${act.text}</span>
+              <span class="tabular-nums">${esc(act.date)}</span>
+            </li>
+          `).join('');
+
+          const toggleBtn = document.getElementById('drawer-toggle-status-btn');
+          const toggleLabel = document.getElementById('drawer-toggle-label');
+          const toggleIcon = document.getElementById('drawer-toggle-icon');
+          if (toggleBtn && toggleLabel) {
+            toggleLabel.textContent = isActive ? 'Deactivate Account' : 'Activate Account';
+            toggleBtn.className = isActive
+              ? 'inline-flex items-center gap-xs px-md py-sm rounded border border-border bg-card-background text-on-warning-bg font-label text-label-md hover:bg-warning-bg transition-colors'
+              : 'inline-flex items-center gap-xs px-md py-sm rounded border border-border bg-card-background text-on-success-bg font-label text-label-md hover:bg-success-bg transition-colors';
+            if (toggleIcon) toggleIcon.setAttribute('data-lucide', isActive ? 'user-x' : 'user-check');
+            if (window.lucide) lucide.createIcons();
+          }
+        } catch (err) {
+          showToast(err?.message || 'Failed to load customer details');
+          closeDrawer();
+        }
+      };
+
+      // ── Edit Customer Modal ─────────────────────────────────────────────────
+      const editModal = document.getElementById('edit-customer-modal');
+      const editForm = document.getElementById('edit-customer-form');
+      const editError = document.getElementById('edit-form-error');
+      const closeEditModal = () => {
+        if (editModal) editModal.hidden = true;
+        if (editError) editError.hidden = true;
+      };
+
+      const openEditModal = (id) => {
+        const cust = allCustomers.find((c) => Number(c.id) === Number(id)) || activeDrawerCustomer;
+        if (!cust || !editModal) return;
+        editingCustomerId = Number(cust.id);
+        document.getElementById('edit-name').value = cust.name || '';
+        document.getElementById('edit-email').value = cust.email || '';
+        document.getElementById('edit-phone').value = cust.phone || '';
+        if (editError) editError.hidden = true;
+        editModal.hidden = false;
+      };
+
+      document.getElementById('close-edit-btn')?.addEventListener('click', closeEditModal);
+      document.getElementById('cancel-edit-btn')?.addEventListener('click', closeEditModal);
+      editModal?.addEventListener('click', (e) => { if (e.target === editModal) closeEditModal(); });
+      document.getElementById('drawer-edit-btn')?.addEventListener('click', () => {
+        if (activeDrawerCustomer) openEditModal(activeDrawerCustomer.id);
+      });
+
+      editForm?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!editingCustomerId) return;
+        const saveBtn = document.getElementById('save-edit-btn');
+        if (saveBtn) saveBtn.disabled = true;
+        if (editError) editError.hidden = true;
+
+        try {
+          await MeherAdminAPI.customers.update(editingCustomerId, {
+            name: document.getElementById('edit-name').value.trim(),
+            email: document.getElementById('edit-email').value.trim(),
+            phone: document.getElementById('edit-phone').value.trim(),
+          });
+          closeEditModal();
+          showToast('Customer details updated');
+          await loadCustomers();
+          if (!drawer.hidden && activeDrawerCustomer && Number(activeDrawerCustomer.id) === editingCustomerId) {
+            await openCustomerDrawer(editingCustomerId);
+          }
+        } catch (err) {
+          if (editError) {
+            editError.textContent = err?.message || 'Unable to save customer changes.';
+            editError.hidden = false;
+          }
+        } finally {
+          if (saveBtn) saveBtn.disabled = false;
+        }
+      });
+
+      // ── Status Confirmation Modal ───────────────────────────────────────────
+      const statusModal = document.getElementById('status-modal');
+      const statusModalTitle = document.getElementById('status-modal-title');
+      const statusModalDesc = document.getElementById('status-modal-desc');
+      const closeStatusModal = () => {
+        if (statusModal) statusModal.hidden = true;
+        pendingStatusAction = null;
+      };
+
+      const promptStatusChange = (ids, isActive, label) => {
+        pendingStatusAction = { ids, isActive, label };
+        const actionVerb = isActive ? 'Activate' : 'Deactivate';
+        if (statusModalTitle) statusModalTitle.textContent = `${actionVerb} ${ids.length > 1 ? ids.length + ' Accounts' : 'Customer Account'}?`;
+        if (statusModalDesc) {
+          statusModalDesc.textContent = isActive
+            ? `Confirm activating ${label}. The customer will be able to sign in and place orders.`
+            : `Confirm deactivating ${label}. The customer will not be able to sign in until reactivated.`;
+        }
+        if (statusModal) statusModal.hidden = false;
+      };
+
+      document.getElementById('cancel-status-btn')?.addEventListener('click', closeStatusModal);
+      statusModal?.addEventListener('click', (e) => { if (e.target === statusModal) closeStatusModal(); });
+
+      document.getElementById('confirm-status-btn')?.addEventListener('click', async () => {
+        if (!pendingStatusAction) return;
+        const { ids, isActive } = pendingStatusAction;
+        const confirmBtn = document.getElementById('confirm-status-btn');
+        if (confirmBtn) confirmBtn.disabled = true;
+
+        try {
+          for (const id of ids) {
+            await MeherAdminAPI.customers.toggleStatus(id, isActive);
+          }
+          selectedIds.clear();
+          closeStatusModal();
+          showToast(`Account${ids.length > 1 ? 's' : ''} ${isActive ? 'activated' : 'deactivated'}`);
+          await loadCustomers();
+          if (!drawer.hidden && activeDrawerCustomer && ids.includes(Number(activeDrawerCustomer.id))) {
+            await openCustomerDrawer(activeDrawerCustomer.id);
+          }
+        } catch (err) {
+          showToast(err?.message || 'Failed to update account status');
+          closeStatusModal();
+        } finally {
+          if (confirmBtn) confirmBtn.disabled = false;
+        }
+      });
+
+      document.getElementById('drawer-toggle-status-btn')?.addEventListener('click', () => {
+        if (!activeDrawerCustomer) return;
+        const nextActive = Number(activeDrawerCustomer.is_active) === 1 ? 0 : 1;
+        promptStatusChange([Number(activeDrawerCustomer.id)], nextActive, activeDrawerCustomer.name || 'this customer');
+      });
+
+      // ── CSV Export ──────────────────────────────────────────────────────────
+      const exportCustomersCsv = (list) => {
+        if (!list.length) {
+          showToast('No customer records to export');
+          return;
+        }
+        const headers = ['ID', 'Name', 'Email', 'Phone', 'Location', 'Registered Date', 'Orders', 'Total Spent (INR)', 'Status', 'Membership'];
+        const csvCell = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+        const rows = list.map((c) => [
+          `CUS-${c.id}`,
+          c.name || '',
+          c.email || '',
+          c.phone || '',
+          c.location || '',
+          c.created_at || '',
+          Number(c.order_count || 0),
+          Number(c.total_spent || 0).toFixed(2),
+          Number(c.is_active) === 1 ? 'Active' : 'Inactive',
+          c.membership_code ? `${c.membership_code} (${c.membership_status || 'active'})` : 'None',
+        ].map(csvCell).join(','));
+
+        const csv = [headers.map(csvCell).join(','), ...rows].join('\r\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `meher-customers-${new Date().toISOString().slice(0, 10)}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast(`Exported ${list.length} customer${list.length === 1 ? '' : 's'}`);
+      };
+
+      exportBtn?.addEventListener('click', () => exportCustomersCsv(filteredCustomers));
+      bulkExportBtn?.addEventListener('click', () => {
+        const selectedList = allCustomers.filter((c) => selectedIds.has(Number(c.id)));
+        exportCustomersCsv(selectedList);
+      });
+
+      // ── Event Delegation & Controls ─────────────────────────────────────────
+      [searchInput, regDateFilter, statusFilter, locationFilter, sortSelect].forEach((el) => {
+        if (!el) return;
+        el.addEventListener('input', () => applyFiltersAndRender(true));
+        el.addEventListener('change', () => applyFiltersAndRender(true));
+      });
+
+      headerSearch?.addEventListener('input', () => {
+        if (searchInput) searchInput.value = headerSearch.value;
+        applyFiltersAndRender(true);
+      });
+
+      itemsPerPageSelect?.addEventListener('change', () => {
+        rowsPerPage = Number(itemsPerPageSelect.value) || 8;
+        applyFiltersAndRender(true);
+      });
+
+      const resetAllFilters = () => {
+        if (searchInput) searchInput.value = '';
+        if (headerSearch) headerSearch.value = '';
+        if (regDateFilter) regDateFilter.value = 'all';
+        if (statusFilter) statusFilter.value = 'all';
+        if (locationFilter) locationFilter.value = 'all';
+        if (sortSelect) sortSelect.value = 'newest';
+        applyFiltersAndRender(true);
+      };
+      clearFiltersBtn?.addEventListener('click', resetAllFilters);
+      emptyResetBtn?.addEventListener('click', resetAllFilters);
+      retryBtn?.addEventListener('click', loadCustomers);
+      refreshBtn?.addEventListener('click', loadCustomers);
+
+      paginationControls?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-page]');
+        if (!btn || btn.disabled) return;
+        currentPage = Number(btn.dataset.page);
+        renderTablePage();
+      });
+
+      selectAllCheckbox?.addEventListener('change', () => {
+        const startIdx = (currentPage - 1) * rowsPerPage;
+        const pageItems = filteredCustomers.slice(startIdx, startIdx + rowsPerPage);
+        pageItems.forEach((c) => {
+          if (selectAllCheckbox.checked) selectedIds.add(Number(c.id));
+          else selectedIds.delete(Number(c.id));
+        });
+        renderTablePage();
+      });
+
+      clearSelectionBtn?.addEventListener('click', () => {
+        selectedIds.clear();
+        renderTablePage();
+      });
+
+      bulkActivateBtn?.addEventListener('click', () => {
+        if (selectedIds.size) promptStatusChange(Array.from(selectedIds), 1, `${selectedIds.size} selected customers`);
+      });
+      bulkDeactivateBtn?.addEventListener('click', () => {
+        if (selectedIds.size) promptStatusChange(Array.from(selectedIds), 0, `${selectedIds.size} selected customers`);
+      });
+
+      tbody?.addEventListener('click', (e) => {
+        const check = e.target.closest('[data-row-check]');
+        if (check) {
+          const id = Number(check.dataset.rowCheck);
+          if (check.checked) selectedIds.add(id);
+          else selectedIds.delete(id);
+          renderTablePage();
+          return;
+        }
+
+        const menuBtn = e.target.closest('[data-menu-btn]');
+        if (menuBtn) {
+          e.stopPropagation();
+          const id = menuBtn.dataset.menuBtn;
+          const menu = tbody.querySelector(`[data-row-menu="${id}"]`);
+          const wasHidden = menu?.hidden;
+          tbody.querySelectorAll('.row-menu').forEach((m) => { m.hidden = true; });
+          if (menu) menu.hidden = !wasHidden;
+          return;
+        }
+
+        const viewBtn = e.target.closest('[data-view-id]');
+        if (viewBtn) {
+          tbody.querySelectorAll('.row-menu').forEach((m) => { m.hidden = true; });
+          openCustomerDrawer(Number(viewBtn.dataset.viewId));
+          return;
+        }
+
+        const editBtn = e.target.closest('[data-edit-id]');
+        if (editBtn) {
+          tbody.querySelectorAll('.row-menu').forEach((m) => { m.hidden = true; });
+          openEditModal(Number(editBtn.dataset.editId));
+          return;
+        }
+
+        const toggleBtn = e.target.closest('[data-toggle-id]');
+        if (toggleBtn) {
+          tbody.querySelectorAll('.row-menu').forEach((m) => { m.hidden = true; });
+          const id = Number(toggleBtn.dataset.toggleId);
+          const cust = allCustomers.find((c) => Number(c.id) === id);
+          if (cust) {
+            const nextActive = Number(cust.is_active) === 1 ? 0 : 1;
+            promptStatusChange([id], nextActive, cust.name || 'this customer');
+          }
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.relative')) closeHeaderMenus();
+        if (!e.target.closest('.row-menu') && !e.target.closest('[data-menu-btn]')) {
+          tbody?.querySelectorAll('.row-menu').forEach((m) => { m.hidden = true; });
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeHeaderMenus();
+          closeEditModal();
+          closeStatusModal();
+          closeDrawer();
+          tbody?.querySelectorAll('.row-menu').forEach((m) => { m.hidden = true; });
+        }
+      });
+
+      // ── Initial Load ────────────────────────────────────────────────────────
+      await Promise.all([loadCustomers(), loadHeaderAlerts()]);
+    });
+  </script>
+</body>
+</html>

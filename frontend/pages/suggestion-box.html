@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Share your suggestions with Meher Handloom. Tell us what you'd like to see in our handloom collection.">
+  <title>Customer Suggestion Box — Meher Handloom</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261211d">
+  <link rel="stylesheet" href="../assets/css/animations.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css?v=20261208k">
+  <style>
+    .suggestion-hero {
+      background: linear-gradient(135deg, var(--color-brand-red) 0%, var(--color-brand-red-dark) 100%);
+      padding: 4rem 0 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .suggestion-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4z'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    .suggestion-card {
+      background: white;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-xl);
+      padding: 2.5rem;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .image-upload-zone {
+      border: 2px dashed var(--color-beige-dark);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition-base);
+      position: relative;
+    }
+    .image-upload-zone:hover,
+    .image-upload-zone.dragover {
+      border-color: var(--color-brand-red);
+      background: rgba(176,28,46,0.03);
+    }
+    .image-upload-zone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+    .image-preview-wrap {
+      position: relative;
+      display: inline-block;
+    }
+    .image-preview-wrap img {
+      max-height: 200px;
+      max-width: 100%;
+      border-radius: var(--radius-md);
+      object-fit: contain;
+    }
+    .remove-preview-btn {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      width: 28px;
+      height: 28px;
+      background: var(--color-brand-red);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      cursor: pointer;
+      border: none;
+      box-shadow: var(--shadow-sm);
+    }
+    .success-panel {
+      text-align: center;
+      padding: 3rem 1.5rem;
+    }
+    .success-icon {
+      width: 80px;
+      height: 80px;
+      background: rgba(45,122,79,0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-size: 2.5rem;
+      color: var(--color-success);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div id="announcementBar" class="announcement-bar">
+    <div class="container-fluid">
+      <div class="container">
+        <div class="d-flex align-items-center w-100" style="overflow:hidden;">
+          <div class="announcement-ticker" style="display:flex;gap:4rem;white-space:nowrap;animation:marquee 32s linear infinite;">
+            <span>Free shipping on orders above ₹999</span>
+            <span>Authentic Handwoven Odisha Textiles</span>
+            <span>Direct from the Weavers — No Middlemen</span>
+            <span>New Festive Collection Now Available</span>
+            <span>Free shipping on orders above ₹999</span>
+            <span>Authentic Handwoven Odisha Textiles</span>
+            <span>Direct from the Weavers — No Middlemen</span>
+            <span>New Festive Collection Now Available</span>
+          </div>
+        </div>
+        <button id="announcementClose" class="announcement-close ms-3 flex-shrink-0" aria-label="Close announcement">
+          <i class="bi bi-x"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+
+      <!-- Logo -->
+      <a href="../index.html" class="site-logo" aria-label="Meher Handloom Home">
+        <img src="../assets/images/logo/meher-handloom-logo.svg" alt="Meher Handloom" width="180" height="52"
+          onerror="this.outerHTML='<span style=\'font-family:var(--font-heading);font-size:1.3rem;font-weight:800;color:var(--color-brand-red);\'>Meher Handloom</span>'">
+      </a>
+
+      <!-- Primary Navigation -->
+      <nav class="primary-nav" aria-label="Main Navigation">
+        <div class="nav-item">
+          <a href="../index.html" class="nav-link">Home</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="shop.html" class="nav-link">Shop <i class="bi bi-chevron-down nav-arrow"></i></a>
+          <div class="nav-dropdown">
+            <a href="shop.html">All Products</a>
+            <a href="sarees.html">All Sarees</a>
+            <a href="sambalpuri-sarees.html">Sambalpuri Sarees</a>
+            <a href="cotton-sarees.html">Cotton Sarees</a>
+            <a href="silk-sarees.html">Silk Sarees</a>
+            <a href="dress-sets.html">Dress Sets</a>
+            <a href="fabrics.html">Fabrics</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="store.html" class="nav-link">Store</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="sarees.html" class="nav-link">Sarees <i class="bi bi-chevron-down nav-arrow"></i></a>
+          <div class="nav-dropdown">
+            <a href="sambalpuri-sarees.html">Sambalpuri Sarees</a>
+            <a href="cotton-sarees.html">Cotton Sarees</a>
+            <a href="silk-sarees.html">Silk Sarees</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="dress-sets.html" class="nav-link">Dress Sets</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="about-us.html" class="nav-link">About</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="contact-us.html" class="nav-link">Contact</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="suggestion.html" class="nav-link">Suggestion Box</a>
+        </div>
+      </nav>
+
+      <!-- Search + Actions -->
+      <div class="header-actions">
+        <!-- Search Bar (desktop) -->
+        <div class="search-bar-wrapper d-none d-xl-block">
+          <i class="bi bi-search search-icon"></i>
+          <input type="text" placeholder="Search sarees, fabrics…" aria-label="Search" id="headerSearchInput"
+            data-search-open readonly>
+        </div>
+
+        <!-- Search icon (smaller screens) -->
+        <button class="header-action-btn d-xl-none" data-search-open aria-label="Search">
+          <i class="bi bi-search"></i>
+        </button>
+
+        <!-- Login / Register buttons (shown when logged out) -->
+        <div class="nav-auth-buttons" id="navAuthButtons">
+          <a href="login.html" class="btn-nav-login">
+            <i class="bi bi-box-arrow-in-right"></i> Login
+          </a>
+          <a href="register.html" class="btn-nav-register">
+            <i class="bi bi-person-plus"></i> Register
+          </a>
+        </div>
+
+        <!-- User menu pill (shown when logged in) -->
+        <div class="nav-user-menu" id="navUserMenu" hidden>
+          <button class="nav-user-trigger" aria-haspopup="true" aria-expanded="false">
+            <div class="nav-user-avatar" id="navUserInitial">U</div>
+            <span class="nav-user-name" id="navUserName">Account</span>
+            <i class="bi bi-chevron-down" style="font-size:0.65rem;color:var(--color-text-muted);"></i>
+          </button>
+          <div class="nav-user-dropdown">
+            <a href="my-account.html"><i class="bi bi-grid"></i> Dashboard</a>
+            <a href="my-orders.html"><i class="bi bi-bag"></i> My Orders</a>
+            <a href="wishlist.html"><i class="bi bi-heart"></i> Wishlist</a>
+            <a href="order-tracking.html"><i class="bi bi-geo-alt"></i> Track Order</a>
+            <div class="dropdown-divider"></div>
+            <button id="navLogoutBtn" class="logout-btn"><i class="bi bi-box-arrow-right"></i> Logout</button>
+          </div>
+        </div>
+
+        <!-- Account icon (hidden on desktop when auth buttons visible, shown on mobile) -->
+        <a href="login.html" class="header-action-btn d-lg-none" id="headerAccountLink" aria-label="My Account"
+          title="My Account">
+          <i class="bi bi-person"></i>
+        </a>
+
+        <!-- Wishlist -->
+        <a href="wishlist.html" class="header-action-btn" aria-label="Wishlist" title="Wishlist">
+          <i class="bi bi-heart"></i>
+          <span class="badge wishlist-badge" aria-live="polite">0</span>
+        </a>
+
+        <!-- Cart -->
+        <a href="cart.html" class="header-action-btn cart-action-btn" aria-label="Shopping Bag" title="Shopping Bag">
+          <i class="bi bi-bag"></i>
+          <span class="badge cart-badge" aria-live="polite">0</span>
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Open Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Overlay -->
+  <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile Navigation">
+    <div class="mobile-nav-header">
+      <img src="../assets/images/logo/meher-handloom-logo.svg" alt="Meher Handloom" height="42"
+        onerror="this.outerHTML='<span style=\'font-family:var(--font-heading);font-weight:800;color:var(--color-brand-red);font-size:1.1rem;\'>Meher Handloom</span>'">
+      <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close Menu">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <div class="mobile-nav-body">
+      <a href="../index.html" class="mobile-nav-link">Home</a>
+
+      <a class="mobile-nav-link" data-toggle="mobileShopMenu" href="#">
+        Shop <i class="bi bi-chevron-right nav-arrow ms-auto"></i>
+      </a>
+      <div class="mobile-nav-submenu" id="mobileShopMenu">
+        <a href="shop.html">All Products</a>
+        <a href="sambalpuri-sarees.html">Sambalpuri Sarees</a>
+        <a href="cotton-sarees.html">Cotton Sarees</a>
+        <a href="silk-sarees.html">Silk Sarees</a>
+        <a href="dress-sets.html">Dress Sets</a>
+        <a href="fabrics.html">Fabrics</a>
+            <a href="fabrics.html">Fabrics</a>
+      </div>
+
+      <a href="store.html" class="mobile-nav-link">Store</a>
+
+      <a href="sarees.html" class="mobile-nav-link">Sarees</a>
+      <a href="dress-sets.html" class="mobile-nav-link">Dress Sets</a>
+      <a href="about-us.html" class="mobile-nav-link">About Us</a>
+      <a href="contact-us.html" class="mobile-nav-link">Contact</a>
+      <a href="suggestion.html" class="mobile-nav-link">Suggestion Box</a>
+
+      <div style="padding: 1.5rem 1.5rem 0.5rem; border-top: 1px solid var(--color-cream); margin-top: 0.5rem;">
+        <a href="login.html" class="btn btn-primary w-full mb-2">
+          <i class="bi bi-person"></i> Sign In
+        </a>
+        <a href="register.html" class="btn btn-outline w-full">
+          <i class="bi bi-person-plus"></i> Create Account
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Search Overlay -->
+  <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-overlay-inner">
+      <form class="search-overlay-input-wrap" id="searchForm">
+        <i class="bi bi-search" style="font-size:1.3rem;color:var(--color-text-muted);"></i>
+        <input type="search" id="searchOverlayInput" placeholder="Search for sarees, fabrics, collections…"
+          autocomplete="off" aria-label="Search products">
+        <button type="button" id="searchOverlayClose" aria-label="Close search">
+          <i class="bi bi-x-lg" style="font-size:1.2rem;color:var(--color-text-muted);"></i>
+        </button>
+      </form>
+      <div id="searchResults" style="max-width:700px;margin:1rem auto 0;"></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-grid">
+
+          <!-- Brand Column -->
+          <div class="footer-col footer-col-brand">
+            <img src="../assets/images/logo/meher-handloom-logo.svg" alt="Meher Handloom" class="footer-brand-logo"
+              onerror="this.outerHTML='<div style=\'font-family:var(--font-heading);font-size:1.5rem;font-weight:800;color:var(--color-brand-red);margin-bottom:1.25rem;\'>Meher Handloom</div>'">
+            <p class="footer-brand-desc">
+              Authentic handwoven textiles from the master weavers of Odisha. Connecting you directly with India's
+              finest handloom heritage since 2004.
+            </p>
+            <div class="footer-social">
+              <a href="#" class="footer-social-link" aria-label="Facebook" target="_blank" rel="noopener">
+                <i class="bi bi-facebook"></i>
+              </a>
+              <a href="#" class="footer-social-link" aria-label="Instagram" target="_blank" rel="noopener">
+                <i class="bi bi-instagram"></i>
+              </a>
+              <a href="#" class="footer-social-link" aria-label="WhatsApp" target="_blank" rel="noopener">
+                <i class="bi bi-whatsapp"></i>
+              </a>
+              <a href="#" class="footer-social-link" aria-label="YouTube" target="_blank" rel="noopener">
+                <i class="bi bi-youtube"></i>
+              </a>
+              <a href="#" class="footer-social-link" aria-label="Pinterest" target="_blank" rel="noopener">
+                <i class="bi bi-pinterest"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="footer-col">
+            <h3 class="footer-heading">Shop</h3>
+            <ul class="footer-links">
+              <li><a href="sambalpuri-sarees.html" class="footer-link">Sambalpuri Sarees</a></li>
+              <li><a href="cotton-sarees.html" class="footer-link">Cotton Sarees</a></li>
+              <li><a href="silk-sarees.html" class="footer-link">Silk Sarees</a></li>
+              <li><a href="dress-sets.html" class="footer-link">Dress Sets</a></li>
+              <li><a href="fabrics.html" class="footer-link">Fabrics</a></li>
+              <li><a href="shop.html" class="footer-link">View All</a></li>
+            </ul>
+          </div>
+
+          <!-- Customer Service -->
+          <div class="footer-col">
+            <h3 class="footer-heading">Account</h3>
+            <ul class="footer-links">
+              <li><a href="login.html" class="footer-link">Sign In</a></li>
+              <li><a href="register.html" class="footer-link">Create Account</a></li>
+              <li><a href="my-orders.html" class="footer-link">My Orders</a></li>
+              <li><a href="wishlist.html" class="footer-link">Wishlist</a></li>
+              <li><a href="cart.html" class="footer-link">My Bag</a></li>
+            </ul>
+          </div>
+
+          <!-- Info + Contact -->
+          <div class="footer-col footer-col-info">
+            <h3 class="footer-heading">Information</h3>
+            <ul class="footer-links">
+              <li><a href="about-us.html" class="footer-link">About Meher Handloom</a></li>
+              <li><a href="contact-us.html" class="footer-link">Contact Us</a></li>
+              <li><a href="faq.html" class="footer-link">FAQs</a></li>
+              <li><a href="suggestion.html" class="footer-link">Suggestion Box</a></li>
+              <li><a href="shipping-policy.html" class="footer-link">Shipping Policy</a></li>
+              <li><a href="return-refund-policy.html" class="footer-link">Returns &amp; Refunds</a></li>
+              <li><a href="privacy-policy.html" class="footer-link">Privacy Policy</a></li>
+              <li><a href="terms-conditions.html" class="footer-link">Terms &amp; Conditions</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col footer-col-contact">
+            <h3 class="footer-heading">Contact</h3>
+            <div class="footer-contact-item">
+              <i class="bi bi-geo-alt"></i>
+              <span>Odisha, India<br><small style="opacity:0.7;">(Full address to be updated)</small></span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="bi bi-telephone"></i>
+              <a href="tel:+" style="color:inherit;">+91 XXXXX XXXXX</a>
+            </div>
+            <div class="footer-contact-item">
+              <i class="bi bi-envelope"></i>
+              <a href="mailto:info@meherhandloom.com" style="color:inherit;">info@meherhandloom.com</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <p class="footer-copyright">
+          © 2026 Meher Handloom. All rights reserved. Made with <i class="bi bi-heart-fill"
+            style="color:var(--color-brand-red);font-size:0.7em;"></i> in Odisha, India.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+<!-- Cart Drawer -->
+<div class="cart-drawer-overlay" id="cartDrawerOverlay"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-drawer-header"><h2 class="cart-drawer-title">My Bag</h2><button class="cart-drawer-close" id="cartDrawerClose"><i class="bi bi-x-lg"></i></button></div>
+  <div class="cart-drawer-body" id="cartDrawerBody"></div>
+  <div class="cart-drawer-footer" id="cartDrawerFooter">
+    <div class="cart-summary-row"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
+    <div class="cart-total-row"><span>Total</span><span id="cartTotal">₹0</span></div>
+    <a href="checkout.html" class="btn btn-primary w-full mb-2">Checkout</a>
+    <a href="cart.html" class="btn btn-outline w-full">View Cart</a>
+  </div>
+</div>
+
+<button class="back-to-top" id="backToTop"><i class="bi bi-arrow-up"></i></button>
+  <!-- WhatsApp Float -->
+  <div class="whatsapp-float" id="whatsappFloat">
+    <a href="https://wa.me/91XXXXXXXXXX?text=Hello%20Meher%20Handloom%2C%20I%20need%20help." class="whatsapp-btn"
+      target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+      <i class="bi bi-whatsapp"></i>
+    </a>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/main.js?v=20261208l"></script>
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/navigation.js"></script>
+<script src="../assets/js/wishlist.js"></script>
+<script src="../assets/js/cart.js?v=20261209"></script>
+<script src="../assets/js/authentication.js?v=20261208c"></script>
+<script src="../assets/js/authentication.js?v=20261208c"></script>
+
+<script>
+/* ============================================================
+   SUGGESTION BOX — Client-side logic
+   ============================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+
+  // ── Character counter ────────────────────────────────────────
+  const msgArea   = document.getElementById('sugMessage');
+  const charCount = document.getElementById('charCount');
+  msgArea?.addEventListener('input', () => {
+    charCount.textContent = msgArea.value.length;
+  });
+
+  // ── Image upload preview ─────────────────────────────────────
+  const fileInput   = document.getElementById('sugImage');
+  const preview     = document.getElementById('imagePreview');
+  const previewWrap = document.getElementById('imagePreviewContainer');
+  const uploadPrompt = document.getElementById('uploadPrompt');
+  const fileNameEl  = document.getElementById('imageFileName');
+  const removeBtn   = document.getElementById('removeImageBtn');
+  const imageError  = document.getElementById('imageError');
+  const uploadZone  = document.getElementById('uploadZone');
+
+  fileInput?.addEventListener('change', handleFileSelect);
+
+  // Drag & drop
+  uploadZone?.addEventListener('dragover', (e) => { e.preventDefault(); uploadZone.classList.add('dragover'); });
+  uploadZone?.addEventListener('dragleave', () => uploadZone.classList.remove('dragover'));
+  uploadZone?.addEventListener('drop', (e) => {
+    e.preventDefault();
+    uploadZone.classList.remove('dragover');
+    if (e.dataTransfer.files.length) {
+      fileInput.files = e.dataTransfer.files;
+      handleFileSelect();
+    }
+  });
+
+  function handleFileSelect() {
+    const file = fileInput?.files?.[0];
+    imageError.style.display = 'none';
+
+    if (!file) { clearPreview(); return; }
+
+    // Client-side validation
+    const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+    const maxSize = 5 * 1024 * 1024; // 5 MB
+
+    if (!allowedTypes.includes(file.type)) {
+      showImageError('Only JPG, PNG, and WEBP images are allowed.');
+      clearPreview(); return;
+    }
+
+    if (file.size > maxSize) {
+      showImageError('Image must not exceed 5 MB.');
+      clearPreview(); return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      preview.src = e.target.result;
+      previewWrap.style.display = '';
+      uploadPrompt.style.display = 'none';
+      fileNameEl.textContent = `${file.name} (${(file.size / 1024).toFixed(0)} KB)`;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  removeBtn?.addEventListener('click', () => {
+    clearPreview();
+    fileInput.value = '';
+  });
+
+  function clearPreview() {
+    preview.src = '';
+    previewWrap.style.display = 'none';
+    uploadPrompt.style.display = '';
+    fileNameEl.textContent = '';
+  }
+
+  function showImageError(msg) {
+    imageError.style.display = 'flex';
+    imageError.innerHTML = `<i class="bi bi-exclamation-circle"></i> <span>${msg}</span>`;
+  }
+
+  // ── Form submit ───────────────────────────────────────────────
+  const form    = document.getElementById('suggestionForm');
+  const submitBtn = document.getElementById('submitSuggestionBtn');
+  let submitting = false;
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (submitting) return; // prevent double submit
+
+    // Client-side validation
+    let valid = true;
+    const fields = [
+      { el: document.getElementById('sugName'),     label: 'Full Name',     min: 2 },
+      { el: document.getElementById('sugLocation'), label: 'Location',      dropdown: true },
+      { el: document.getElementById('sugPhone'),    label: 'Phone Number',  phone: true },
+      { el: document.getElementById('sugMessage'),  label: 'Message',       min: 10 },
+    ];
+
+    fields.forEach(({ el, label, min, dropdown, phone }) => {
+      const val = el?.value.trim();
+      const errEl = el?.closest('.form-group')?.querySelector('.form-error');
+      let err = null;
+
+      if (!val) {
+        err = `${label} is required.`;
+      } else if (dropdown && el.value === '') {
+        err = `Please select your ${label}.`;
+      } else if (phone && !/^[6-9]\d{9}$/.test(val.replace(/\s+/g, ''))) {
+        err = 'Please enter a valid 10-digit Indian mobile number.';
+      } else if (min && val.length < min) {
+        err = `${label} must be at least ${min} characters.`;
+      }
+
+      if (errEl) {
+        if (err) {
+          errEl.style.display = 'flex';
+          errEl.innerHTML = `<i class="bi bi-exclamation-circle"></i> <span>${err}</span>`;
+          el?.classList.add('error');
+          valid = false;
+        } else {
+          errEl.style.display = 'none';
+          el?.classList.remove('error');
+          el?.classList.add('success');
+        }
+      }
+    });
+
+    if (!valid) {
+      form.querySelector('.form-control.error')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    // Build FormData (supports file upload)
+    const formData = new FormData(form);
+
+    submitting = true;
+    submitBtn.innerHTML = `<span style="display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,0.3);border-top-color:white;border-radius:50%;animation:spin 0.8s linear infinite;"></span> Submitting…`;
+    submitBtn.disabled = true;
+
+    const res = await MeherAPI.suggestions.submit(formData);
+
+    submitting = false;
+    submitBtn.innerHTML = '<i class="bi bi-send"></i> Submit Suggestion';
+    submitBtn.disabled  = false;
+
+    if (res.ok && res.data.success) {
+      document.getElementById('suggestionFormPanel').style.display  = 'none';
+      document.getElementById('suggestionSuccessPanel').style.display = '';
+      document.getElementById('suggestionSuccessPanel').classList.add('page-enter');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      const errors = res.data.errors || {};
+
+      if (errors.image) {
+        showImageError(errors.image[0]);
+      }
+
+      MeherToast.error(
+        'Submission Failed',
+        res.data.message || 'Please correct the errors and try again.'
+      );
+    }
+  });
+
+  // ── Reset form ────────────────────────────────────────────────
+  window.resetForm = () => {
+    form?.reset();
+    clearPreview();
+    charCount.textContent = '0';
+    document.querySelectorAll('.form-error').forEach(el => el.style.display = 'none');
+    document.querySelectorAll('.form-control').forEach(el => el.classList.remove('error', 'success'));
+    document.getElementById('suggestionFormPanel').style.display  = '';
+    document.getElementById('suggestionSuccessPanel').style.display = 'none';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+});
+</script>
+</body>
+</html>

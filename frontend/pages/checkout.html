@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — Meher Handloom</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261211d">
+  <link rel="stylesheet" href="../assets/css/animations.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css?v=20261208k">
+  <link rel="stylesheet" href="../assets/css/membership.css">
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div id="announcementBar" class="announcement-bar">
+    <div class="container-fluid">
+      <div class="container">
+        <div class="d-flex align-items-center w-100" style="overflow:hidden;">
+          <div class="announcement-ticker" style="display:flex;gap:4rem;white-space:nowrap;animation:marquee 32s linear infinite;">
+            <span>Free shipping on orders above ₹999</span>
+            <span>Authentic Handwoven Odisha Textiles</span>
+            <span>Direct from the Weavers — No Middlemen</span>
+            <span>New Festive Collection Now Available</span>
+            <span>Free shipping on orders above ₹999</span>
+            <span>Authentic Handwoven Odisha Textiles</span>
+            <span>Direct from the Weavers — No Middlemen</span>
+            <span>New Festive Collection Now Available</span>
+          </div>
+        </div>
+        <button id="announcementClose" class="announcement-close ms-3 flex-shrink-0" aria-label="Close announcement">
+          <i class="bi bi-x"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+
+      <!-- Logo -->
+      <a href="../index.html" class="site-logo" aria-label="Meher Handloom Home">
+        <img src="../assets/images/logo/meher-handloom-logo.svg" alt="Meher Handloom" width="180" height="52"
+          onerror="this.outerHTML='<span style=\'font-family:var(--font-heading);font-size:1.3rem;font-weight:800;color:var(--color-brand-red);\'>Meher Handloom</span>'">
+      </a>
+
+      <!-- Primary Navigation -->
+      <nav class="primary-nav" aria-label="Main Navigation">
+        <div class="nav-item">
+          <a href="../index.html" class="nav-link">Home</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="shop.html" class="nav-link">Shop <i class="bi bi-chevron-down nav-arrow"></i></a>
+          <div class="nav-dropdown">
+            <a href="shop.html">All Products</a>
+            <a href="sarees.html">All Sarees</a>
+            <a href="sambalpuri-sarees.html">Sambalpuri Sarees</a>
+            <a href="cotton-sarees.html">Cotton Sarees</a>
+            <a href="silk-sarees.html">Silk Sarees</a>
+            <a href="dress-sets.html">Dress Sets</a>
+            <a href="fabrics.html">Fabrics</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="store.html" class="nav-link">Store</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="sarees.html" class="nav-link">Sarees <i class="bi bi-chevron-down nav-arrow"></i></a>
+          <div class="nav-dropdown">
+            <a href="sambalpuri-sarees.html">Sambalpuri Sarees</a>
+            <a href="cotton-sarees.html">Cotton Sarees</a>
+            <a href="silk-sarees.html">Silk Sarees</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="dress-sets.html" class="nav-link">Dress Sets</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="about-us.html" class="nav-link">About</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="contact-us.html" class="nav-link">Contact</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="suggestion.html" class="nav-link">Suggestion Box</a>
+        </div>
+      </nav>
+
+      <!-- Search + Actions -->
+      <div class="header-actions">
+        <!-- Search Bar (desktop) -->
+        <div class="search-bar-wrapper d-none d-xl-block">
+          <i class="bi bi-search search-icon"></i>
+          <input type="text" placeholder="Search sarees, fabrics…" aria-label="Search" id="headerSearchInput"
+            data-search-open readonly>
+        </div>
+
+        <!-- Search icon (smaller screens) -->
+        <button class="header-action-btn d-xl-none" data-search-open aria-label="Search">
+          <i class="bi bi-search"></i>
+        </button>
+
+        <!-- Login / Register buttons (shown when logged out) -->
+        <div class="nav-auth-buttons" id="navAuthButtons">
+          <a href="login.html" class="btn-nav-login">
+            <i class="bi bi-box-arrow-in-right"></i> Login
+          </a>
+          <a href="register.html" class="btn-nav-register">
+            <i class="bi bi-person-plus"></i> Register
+          </a>
+        </div>
+
+        <!-- User menu pill (shown when logged in) -->
+        <div class="nav-user-menu" id="navUserMenu" hidden>
+          <button class="nav-user-trigger" aria-haspopup="true" aria-expanded="false">
+            <div class="nav-user-avatar" id="navUserInitial">U</div>
+            <span class="nav-user-name" id="navUserName">Account</span>
+            <i class="bi bi-chevron-down" style="font-size:0.65rem;color:var(--color-text-muted);"></i>
+          </button>
+          <div class="nav-user-dropdown">
+            <a href="my-account.html"><i class="bi bi-grid"></i> Dashboard</a>
+            <a href="my-orders.html"><i class="bi bi-bag"></i> My Orders</a>
+            <a href="wishlist.html"><i class="bi bi-heart"></i> Wishlist</a>
+            <a href="order-tracking.html"><i class="bi bi-geo-alt"></i> Track Order</a>
+            <div class="dropdown-divider"></div>
+            <button id="navLogoutBtn" class="logout-btn"><i class="bi bi-box-arrow-right"></i> Logout</button>
+          </div>
+        </div>
+
+        <!-- Account icon (hidden on desktop when auth buttons visible, shown on mobile) -->
+        <a href="login.html" class="header-action-btn d-lg-none" id="headerAccountLink" aria-label="My Account"
+          title="My Account">
+          <i class="bi bi-person"></i>
+        </a>
+
+        <!-- Wishlist -->
+        <a href="wishlist.html" class="header-action-btn" aria-label="Wishlist" title="Wishlist">
+          <i class="bi bi-heart"></i>
+          <span class="badge wishlist-badge" aria-live="polite">0</span>
+        </a>
+
+        <!-- Cart -->
+        <a href="cart.html" class="header-action-btn cart-action-btn" aria-label="Shopping Bag" title="Shopping Bag">
+          <i class="bi bi-bag"></i>
+          <span class="badge cart-badge" aria-live="polite">0</span>
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Open Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Overlay -->
+  <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile Navigation">
+    <div class="mobile-nav-header">
+      <img src="../assets/images/logo/meher-handloom-logo.svg" alt="Meher Handloom" height="42"
+        onerror="this.outerHTML='<span style=\'font-family:var(--font-heading);font-weight:800;color:var(--color-brand-red);font-size:1.1rem;\'>Meher Handloom</span>'">
+      <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close Menu">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <div class="mobile-nav-body">
+      <a href="../index.html" class="mobile-nav-link">Home</a>
+
+      <a class="mobile-nav-link" data-toggle="mobileShopMenu" href="#">
+        Shop <i class="bi bi-chevron-right nav-arrow ms-auto"></i>
+      </a>
+      <div class="mobile-nav-submenu" id="mobileShopMenu">
+        <a href="shop.html">All Products</a>
+        <a href="sambalpuri-sarees.html">Sambalpuri Sarees</a>
+        <a href="cotton-sarees.html">Cotton Sarees</a>
+        <a href="silk-sarees.html">Silk Sarees</a>
+        <a href="dress-sets.html">Dress Sets</a>
+        <a href="fabrics.html">Fabrics</a>
+            <a href="fabrics.html">Fabrics</a>
+      </div>
+
+      <a href="store.html" class="mobile-nav-link">Store</a>
+
+      <a href="sarees.html" class="mobile-nav-link">Sarees</a>
+      <a href="dress-sets.html" class="mobile-nav-link">Dress Sets</a>
+      <a href="about-us.html" class="mobile-nav-link">About Us</a>
+      <a href="contact-us.html" class="mobile-nav-link">Contact</a>
+      <a href="suggestion.html" class="mobile-nav-link">Suggestion Box</a>
+
+      <div style="padding: 1.5rem 1.5rem 0.5rem; border-top: 1px solid var(--color-cream); margin-top: 0.5rem;">
+        <a href="login.html" class="btn btn-primary w-full mb-2">
+          <i class="bi bi-person"></i> Sign In
+        </a>
+        <a href="register.html" class="btn btn-outline w-full">
+          <i class="bi bi-person-plus"></i> Create Account
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Search Overlay -->
+  <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-overlay-inner">
+      <form class="search-overlay-input-wrap" id="searchForm">
+        <i class="bi bi-search" style="font-size:1.3rem;color:var(--color-text-muted);"></i>
+        <input type="search" id="searchOverlayInput" placeholder="Search for sarees, fabrics, collections…"
+          autocomplete="off" aria-label="Search products">
+        <button type="button" id="searchOverlayClose" aria-label="Close search">
+          <i class="bi bi-x-lg" style="font-size:1.2rem;color:var(--color-text-muted);"></i>
+        </button>
+      </form>
+      <div id="searchResults" style="max-width:700px;margin:1rem auto 0;"></div>
+    </div>
+  </div>
+
+
+<section style="padding:2.5rem 0 5rem;background:var(--color-cream);min-height:65vh;">
+  <div class="container">
+
+    <!-- Checkout Steps -->
+    <div class="checkout-steps mb-5">
+      <div class="checkout-step completed">
+        <div class="step-circle"><i class="bi bi-check2"></i></div>
+        <span class="step-label">Cart</span>
+        <div style="flex:1;height:2px;background:var(--color-success);margin:0 0.75rem;"></div>
+      </div>
+      <div class="checkout-step active">
+        <div class="step-circle">2</div>
+        <span class="step-label">Details</span>
+        <div style="flex:1;height:2px;background:var(--color-beige);margin:0 0.75rem;"></div>
+      </div>
+      <div class="checkout-step">
+        <div class="step-circle">3</div>
+        <span class="step-label">Payment</span>
+        <div style="flex:1;height:2px;background:var(--color-beige);margin:0 0.75rem;"></div>
+      </div>
+      <div class="checkout-step" style="flex:0;">
+        <div class="step-circle">4</div>
+        <span class="step-label">Confirm</span>
+      </div>
+    </div>
+
+    <!-- Order Confirmation (hidden initially) -->
+    <div id="orderConfirmPanel" style="display:none;background:white;border-radius:var(--radius-xl);padding:4rem 2rem;box-shadow:var(--shadow-sm);" class="text-center">
+      <div style="width:80px;height:80px;background:rgba(45,122,79,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-size:2.5rem;color:var(--color-success);">
+        <i class="bi bi-check2-circle"></i>
+      </div>
+      <h2 style="font-family:var(--font-heading);font-size:2rem;margin-bottom:0.75rem;">Order Placed Successfully!</h2>
+      <p style="color:var(--color-text-muted);max-width:450px;margin:0 auto 1.5rem;">
+        Thank you for shopping with Meher Handloom. Your order number is <strong id="orderConfirmNumber" style="color:var(--color-brand-red);">#MH000000</strong>.
+      </p>
+      <div class="d-flex gap-3 justify-content-center flex-wrap mt-4">
+        <a href="my-orders.html" class="btn btn-primary"><i class="bi bi-bag-check"></i> View My Orders</a>
+        <a href="shop.html" class="btn btn-outline"><i class="bi bi-arrow-left"></i> Continue Shopping</a>
+      </div>
+    </div>
+
+    <!-- Checkout Two-Column Panel -->
+    <div id="checkoutFormPanel">
+      <div class="row g-4 g-lg-5 align-items-start">
+
+        <!-- Left — Contact, Shipping Address & Payment Method -->
+        <div class="col-lg-7">
+          <form id="checkoutForm" novalidate>
+
+            <!-- Contact Info -->
+            <div style="background:white;border-radius:var(--radius-xl);padding:2rem;box-shadow:var(--shadow-sm);margin-bottom:1.5rem;">
+              <h3 style="font-family:var(--font-heading);font-size:1.3rem;font-weight:700;margin-bottom:1.5rem;">
+                <i class="bi bi-person" style="color:var(--color-brand-red);margin-right:0.5rem;"></i> Contact Information
+              </h3>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label class="form-label required">Full Name</label>
+                    <input type="text" class="form-control" name="name" placeholder="Your full name" data-validate="required,minLength:2" required>
+                    <div class="form-error" style="display:none;"></div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label class="form-label required">Email Address</label>
+                    <input type="email" class="form-control" name="email" placeholder="your@email.com" data-validate="required,email" required>
+                    <div class="form-error" style="display:none;"></div>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <div class="form-group">
+                    <label class="form-label required">Phone Number</label>
+                    <input type="tel" class="form-control" name="phone" placeholder="10-digit mobile number" maxlength="15" data-validate="required,phone" required>
+                    <div class="form-error" style="display:none;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Save New Address Options -->
+              <div id="saveAddressOptions" class="mt-3 pt-2" style="display:none;">
+                <div class="form-check mb-1">
+                  <input class="form-check-input" type="checkbox" id="saveNewAddressCheck" checked>
+                  <label class="form-check-label" for="saveNewAddressCheck" style="font-size:0.88rem;">
+                    Save this address to my account for future orders
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="setNewAddressDefaultCheck">
+                  <label class="form-check-label" for="setNewAddressDefaultCheck" style="font-size:0.88rem;">
+                    Set as my default delivery address
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Shipping Address -->
+            <div style="background:white;border-radius:var(--radius-xl);padding:2rem;box-shadow:var(--shadow-sm);margin-bottom:1.5rem;">
+              <h3 style="font-family:var(--font-heading);font-size:1.3rem;font-weight:700;margin-bottom:1.25rem;">
+                <i class="bi bi-geo-alt" style="color:var(--color-brand-red);margin-right:0.5rem;"></i> Shipping Address
+              </h3>
+
+              <!-- Saved Addresses Selector (for logged-in users) -->
+              <div id="savedAddressesSection" class="mb-4" style="display:none;">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <span style="font-size:0.85rem;font-weight:600;color:var(--color-text-secondary);">Saved Delivery Addresses</span>
+                  <a href="my-account.html#addressListContainer" style="font-size:0.8rem;color:var(--color-brand-red);font-weight:600;">Manage Addresses</a>
+                </div>
+                <div id="savedAddressesList" class="d-flex flex-column gap-2"></div>
+                <div class="divider my-3"></div>
+              </div>
+
+              <div class="row g-3" id="shippingAddressFields">
+                <div class="col-12">
+                  <div class="form-group">
+                    <label class="form-label required">Address Line 1</label>
+                    <input type="text" class="form-control" name="address1" placeholder="House / Flat no., Building, Street" data-validate="required" required>
+                    <div class="form-error" style="display:none;"></div>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <div class="form-group">
+                    <label class="form-label">Address Line 2</label>
+                    <input type="text" class="form-control" name="address2" placeholder="Area, Landmark (optional)">
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label class="form-label required">PIN Code</label>
+                    <input type="text" class="form-control" name="pincode" placeholder="6-digit PIN" maxlength="6" data-validate="required,pin" required>
+                    <div class="form-error" style="display:none;"></div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label class="form-label required">City</label>
+                    <input type="text" class="form-control" name="city" placeholder="City" data-validate="required" required>
+                    <div class="form-error" style="display:none;"></div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label class="form-label required">State</label>
+                    <select class="form-control" name="state" data-validate="required" required>
+                      <option value="">Select State</option>
+                      <option>Odisha</option>
+                      <option>West Bengal</option>
+                      <option>Jharkhand</option>
+                      <option>Chhattisgarh</option>
+                      <option>Andhra Pradesh</option>
+                      <option>Maharashtra</option>
+                      <option>Karnataka</option>
+                      <option>Tamil Nadu</option>
+                      <option>Delhi</option>
+                      <option>Gujarat</option>
+                      <option>Rajasthan</option>
+                      <option>Other</option>
+                    </select>
+                    <div class="form-error" style="display:none;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Save New Address Options -->
+              <div id="saveAddressOptions" class="mt-3 pt-2" style="display:none;">
+                <div class="form-check mb-1">
+                  <input class="form-check-input" type="checkbox" id="saveNewAddressCheck" checked>
+                  <label class="form-check-label" for="saveNewAddressCheck" style="font-size:0.88rem;">
+                    Save this address to my account for future orders
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="setNewAddressDefaultCheck">
+                  <label class="form-check-label" for="setNewAddressDefaultCheck" style="font-size:0.88rem;">
+                    Set as my default delivery address
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Payment Method -->
+            <div style="background:white;border-radius:var(--radius-xl);padding:2rem;box-shadow:var(--shadow-sm);">
+              <h3 style="font-family:var(--font-heading);font-size:1.3rem;font-weight:700;margin-bottom:1.25rem;">
+                <i class="bi bi-credit-card" style="color:var(--color-brand-red);margin-right:0.5rem;"></i> Payment Method
+              </h3>
+
+              <div class="payment-method-card selected" onclick="selectPayment(this,'upi')">
+                <input type="radio" class="payment-method-radio" name="payment" value="upi" checked>
+                <i class="bi bi-phone" style="font-size:1.3rem;color:var(--color-brand-red);"></i>
+                <div>
+                  <div class="payment-method-name">UPI</div>
+                  <div class="payment-method-desc">Pay via any UPI app — Google Pay, PhonePe, Paytm</div>
+                </div>
+              </div>
+              <div class="payment-method-card" onclick="selectPayment(this,'card')">
+                <input type="radio" class="payment-method-radio" name="payment" value="card">
+                <i class="bi bi-credit-card" style="font-size:1.3rem;color:var(--color-brand-red);"></i>
+                <div>
+                  <div class="payment-method-name">Debit / Credit Card</div>
+                  <div class="payment-method-desc">Visa, Mastercard, RuPay</div>
+                </div>
+              </div>
+              <div class="payment-method-card" onclick="selectPayment(this,'netbanking')">
+                <input type="radio" class="payment-method-radio" name="payment" value="netbanking">
+                <i class="bi bi-bank" style="font-size:1.3rem;color:var(--color-brand-red);"></i>
+                <div>
+                  <div class="payment-method-name">Net Banking</div>
+                  <div class="payment-method-desc">All major banks supported</div>
+                </div>
+              </div>
+              <div class="payment-method-card" onclick="selectPayment(this,'cod')">
+                <input type="radio" class="payment-method-radio" name="payment" value="cod">
+                <i class="bi bi-cash" style="font-size:1.3rem;color:var(--color-brand-red);"></i>
+                <div>
+                  <div class="payment-method-name">Cash on Delivery</div>
+                  <div class="payment-method-desc">Pay when your order arrives</div>
+                </div>
+              </div>
+            </div>
+
+          </form>
+        </div>
+
+        <!-- Right — Order Summary -->
+        <div class="col-lg-5">
+          <div class="order-summary-box" style="background:white;border-radius:var(--radius-xl);padding:2rem;box-shadow:var(--shadow-sm);position:sticky;top:96px;">
+            <h3 class="order-summary-title" style="font-family:var(--font-heading);font-size:1.35rem;font-weight:700;margin-bottom:1.25rem;padding-bottom:0.85rem;border-bottom:1px solid var(--color-beige);">
+              Order Summary
+            </h3>
+            <div id="orderSummaryItems">
+              <div style="color:var(--color-text-muted);font-size:0.9rem;text-align:center;padding:1rem 0;">Loading order items…</div>
+            </div>
+
+            <div class="divider my-4"></div>
+
+            <!-- Membership Recognition -->
+            <div id="checkoutMembershipBox" style="display:none;"></div>
+
+            <!-- Coupon -->
+            <div class="coupon-field mb-4">
+              <i class="bi bi-ticket-perforated" style="color:var(--color-gold-dark);"></i>
+              <input type="text" id="couponInput" name="coupon" placeholder="Coupon code" style="text-transform:uppercase;">
+              <button type="button" class="btn btn-sm btn-primary" id="couponApplyBtn">Apply</button>
+            </div>
+
+            <div class="cart-summary-row" style="font-size:0.95rem;margin-bottom:0.5rem;">
+              <span>Subtotal</span><span id="checkoutSubtotal">₹0</span>
+            </div>
+            <div class="cart-summary-row" style="font-size:0.95rem;margin-bottom:0.5rem;">
+              <span>Coupon Discount</span><span id="checkoutDiscount" style="color:var(--color-success);font-weight:600;">—</span>
+            </div>
+            <div class="cart-summary-row" style="font-size:0.95rem;margin-bottom:0.5rem;">
+              <span>Shipping</span><span id="checkoutShipping">₹99</span>
+            </div>
+
+            <div class="divider my-3"></div>
+            <div class="cart-total-row mb-4">
+              <span>Total</span><span id="checkoutTotal">₹0</span>
+            </div>
+
+            <button type="submit" form="checkoutForm" class="btn btn-primary w-full btn-lg mb-3">
+              <i class="bi bi-lock"></i> Place Order
+            </button>
+            <div class="secure-notice mb-3" style="text-align:center;font-size:0.75rem;color:var(--color-text-muted);">
+              <i class="bi bi-shield-check"></i> 256-bit SSL secured checkout
+            </div>
+
+            <div style="font-size:0.8rem;color:var(--color-text-muted);text-align:center;line-height:1.6;">
+              <i class="bi bi-patch-check text-brand"></i> 100% Authentic Sambalpuri Handloom<br>
+              <i class="bi bi-arrow-counterclockwise text-brand"></i> 7-Day Easy Returns &bull; <i class="bi bi-truck text-brand"></i> Pan India Delivery
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-grid">
+
+          <!-- Brand Column -->
+          <div class="footer-col footer-col-brand">
+            <img src="../assets/images/logo/meher-handloom-logo.svg" alt="Meher Handloom" class="footer-brand-logo"
+              onerror="this.outerHTML='<div style=\'font-family:var(--font-heading);font-size:1.5rem;font-weight:800;color:var(--color-brand-red);margin-bottom:1.25rem;\'>Meher Handloom</div>'">
+            <p class="footer-brand-desc">
+              Authentic handwoven textiles from the master weavers of Odisha. Connecting you directly with India's
+              finest handloom heritage since 2004.
+            </p>
+            <div class="footer-social">
+              <a href="#" class="footer-social-link" aria-label="Facebook" target="_blank" rel="noopener">
+                <i class="bi bi-facebook"></i>
+              </a>
+              <a href="#" class="footer-social-link" aria-label="Instagram" target="_blank" rel="noopener">
+                <i class="bi bi-instagram"></i>
+              </a>
+              <a href="#" class="footer-social-link" aria-label="WhatsApp" target="_blank" rel="noopener">
+                <i class="bi bi-whatsapp"></i>
+              </a>
+              <a href="#" class="footer-social-link" aria-label="YouTube" target="_blank" rel="noopener">
+                <i class="bi bi-youtube"></i>
+              </a>
+              <a href="#" class="footer-social-link" aria-label="Pinterest" target="_blank" rel="noopener">
+                <i class="bi bi-pinterest"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="footer-col">
+            <h3 class="footer-heading">Shop</h3>
+            <ul class="footer-links">
+              <li><a href="sambalpuri-sarees.html" class="footer-link">Sambalpuri Sarees</a></li>
+              <li><a href="cotton-sarees.html" class="footer-link">Cotton Sarees</a></li>
+              <li><a href="silk-sarees.html" class="footer-link">Silk Sarees</a></li>
+              <li><a href="dress-sets.html" class="footer-link">Dress Sets</a></li>
+              <li><a href="fabrics.html" class="footer-link">Fabrics</a></li>
+              <li><a href="shop.html" class="footer-link">View All</a></li>
+            </ul>
+          </div>
+
+          <!-- Customer Service -->
+          <div class="footer-col">
+            <h3 class="footer-heading">Account</h3>
+            <ul class="footer-links">
+              <li><a href="login.html" class="footer-link">Sign In</a></li>
+              <li><a href="register.html" class="footer-link">Create Account</a></li>
+              <li><a href="my-orders.html" class="footer-link">My Orders</a></li>
+              <li><a href="wishlist.html" class="footer-link">Wishlist</a></li>
+              <li><a href="cart.html" class="footer-link">My Bag</a></li>
+            </ul>
+          </div>
+
+          <!-- Info + Contact -->
+          <div class="footer-col footer-col-info">
+            <h3 class="footer-heading">Information</h3>
+            <ul class="footer-links">
+              <li><a href="about-us.html" class="footer-link">About Meher Handloom</a></li>
+              <li><a href="contact-us.html" class="footer-link">Contact Us</a></li>
+              <li><a href="faq.html" class="footer-link">FAQs</a></li>
+              <li><a href="suggestion.html" class="footer-link">Suggestion Box</a></li>
+              <li><a href="shipping-policy.html" class="footer-link">Shipping Policy</a></li>
+              <li><a href="return-refund-policy.html" class="footer-link">Returns &amp; Refunds</a></li>
+              <li><a href="privacy-policy.html" class="footer-link">Privacy Policy</a></li>
+              <li><a href="terms-conditions.html" class="footer-link">Terms &amp; Conditions</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col footer-col-contact">
+            <h3 class="footer-heading">Contact</h3>
+            <div class="footer-contact-item">
+              <i class="bi bi-geo-alt"></i>
+              <span>Odisha, India<br><small style="opacity:0.7;">(Full address to be updated)</small></span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="bi bi-telephone"></i>
+              <a href="tel:+" style="color:inherit;">+91 XXXXX XXXXX</a>
+            </div>
+            <div class="footer-contact-item">
+              <i class="bi bi-envelope"></i>
+              <a href="mailto:info@meherhandloom.com" style="color:inherit;">info@meherhandloom.com</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <p class="footer-copyright">
+          © 2026 Meher Handloom. All rights reserved. Made with <i class="bi bi-heart-fill"
+            style="color:var(--color-brand-red);font-size:0.7em;"></i> in Odisha, India.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+<button class="back-to-top" id="backToTop"><i class="bi bi-arrow-up"></i></button>
+  <!-- WhatsApp Float -->
+  <div class="whatsapp-float" id="whatsappFloat">
+    <a href="https://wa.me/91XXXXXXXXXX?text=Hello%20Meher%20Handloom%2C%20I%20need%20help." class="whatsapp-btn"
+      target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+      <i class="bi bi-whatsapp"></i>
+    </a>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/main.js?v=20261208l"></script>
+<script src="../assets/js/api.js?v=20261215"></script>
+<script src="../assets/js/navigation.js"></script>
+<script src="../assets/js/wishlist.js"></script>
+<script src="../assets/js/cart.js?v=20261209"></script>
+<script src="../assets/js/products.js?v=20261209"></script>
+<script src="../assets/js/authentication.js?v=20261212b"></script>
+<script src="../assets/js/membership.js?v=20261215b"></script>
+<script>
+  function selectPayment(card, method) {
+    document.querySelectorAll('.payment-method-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    card.querySelector('input[type="radio"]').checked = true;
+  }
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    MeherCart.renderOrderSummary();
+
+    if (MeherCart.items.length === 0) {
+      MeherToast.warning('Your bag is empty', 'Please add items before checkout.');
+      setTimeout(() => window.location.href = 'shop.html', 2000);
+      return;
+    }
+
+    const form = document.getElementById('checkoutForm');
+    if (!form) return;
+
+    const setField = (name, val) => {
+      const el = form.querySelector(`[name="${name}"]`);
+      if (el) el.value = val ?? '';
+    };
+
+    // Pre-fill contact info for logged-in user
+    let user = JSON.parse(localStorage.getItem('meher_user') || 'null');
+    if (typeof MeherAPI !== 'undefined') {
+      try {
+        const meRes = await MeherAPI.auth.me();
+        if (meRes.ok && meRes.data?.success && meRes.data.data?.customer) {
+          const c = meRes.data.data.customer;
+          user = { ...(user || {}), loggedIn: true, name: c.name, email: c.email, phone: c.phone || '' };
+        }
+      } catch {}
+    }
+
+    if (user?.loggedIn) {
+      if (!form.querySelector('[name="name"]')?.value)  setField('name', user.name || '');
+      if (!form.querySelector('[name="email"]')?.value) setField('email', user.email || '');
+      if (!form.querySelector('[name="phone"]')?.value && user.phone) setField('phone', user.phone);
+    }
+
+    // Load saved addresses for logged-in customer
+    const section = document.getElementById('savedAddressesSection');
+    const listEl  = document.getElementById('savedAddressesList');
+    const saveOpts = document.getElementById('saveAddressOptions');
+
+    if (!user?.loggedIn || typeof MeherAPI === 'undefined' || !section || !listEl) return;
+
+    let savedAddresses = [];
+    let selectedMode = 'new';
+
+    function applySelectedAddress(addr) {
+      if (addr) {
+        selectedMode = String(addr.id);
+        setField('name', addr.name || user.name || '');
+        setField('phone', addr.phone || user.phone || '');
+        setField('address1', addr.address1 || '');
+        setField('address2', addr.address2 || '');
+        setField('pincode', addr.pincode || '');
+        setField('city', addr.city || '');
+        setField('state', addr.state || '');
+        if (saveOpts) saveOpts.style.display = 'none';
+        window.__checkoutSelectedAddressId = addr.id;
+      } else {
+        selectedMode = 'new';
+        setField('address1', '');
+        setField('address2', '');
+        setField('pincode', '');
+        setField('city', '');
+        setField('state', '');
+        if (saveOpts) saveOpts.style.display = '';
+        window.__checkoutSelectedAddressId = null;
+      }
+      renderAddressCards();
+    }
+
+    async function setAsDefault(addrId) {
+      const addr = savedAddresses.find(a => String(a.id) === String(addrId));
+      if (!addr) return;
+      const res = await MeherAPI.addresses.update(addr.id, {
+        label:      addr.label || 'Home',
+        name:       addr.name,
+        phone:      addr.phone,
+        address1:   addr.address1,
+        address2:   addr.address2 || '',
+        city:       addr.city,
+        state:      addr.state,
+        pincode:    addr.pincode,
+        is_default: 1,
+      });
+      if (res.ok && res.data?.success) {
+        MeherToast.success('Default Address Updated', 'This address will be pre-selected for future orders.');
+        await loadSavedAddresses(addr.id);
+      } else {
+        MeherToast.error('Update Failed', res.data?.message || 'Could not update default address.');
+      }
+    }
+
+    function renderAddressCards() {
+      const cardsHTML = savedAddresses.map(addr => {
+        const isSelected = selectedMode === String(addr.id);
+        const isDef = Boolean(Number(addr.is_default));
+        return `
+          <div class="p-3 rounded-3 border ${isSelected ? 'border-danger bg-light' : ''}"
+            style="cursor:pointer;transition:border-color 0.2s ease;"
+            data-select-addr="${addr.id}">
+            <div class="d-flex align-items-start justify-content-between gap-2">
+              <div class="d-flex align-items-start gap-2">
+                <input type="radio" name="saved_address_choice" value="${addr.id}" ${isSelected ? 'checked' : ''} class="mt-1">
+                <div>
+                  <div class="d-flex align-items-center gap-2 flex-wrap" style="font-size:0.9rem;font-weight:600;">
+                    <span>${addr.name}</span>
+                    <span class="pill pill-gold" style="font-size:0.7rem;">${addr.label || 'Home'}</span>
+                    ${isDef ? '<span class="badge bg-success-subtle text-success border border-success-subtle" style="font-size:0.68rem;">Default</span>' : ''}
+                  </div>
+                  <div style="font-size:0.82rem;color:var(--color-text-muted);margin-top:0.2rem;">
+                    ${addr.address1}${addr.address2 ? ', ' + addr.address2 : ''}, ${addr.city}, ${addr.state} — ${addr.pincode} &bull; ${addr.phone}
+                  </div>
+                </div>
+              </div>
+              ${!isDef ? `<button type="button" class="btn btn-sm btn-outline py-0 px-2" style="font-size:0.72rem;white-space:nowrap;" data-set-default-addr="${addr.id}">Set Default</button>` : ''}
+            </div>
+          </div>`;
+      }).join('');
+
+      const newCardHTML = `
+        <div class="p-3 rounded-3 border ${selectedMode === 'new' ? 'border-danger bg-light' : ''}"
+          style="cursor:pointer;" data-select-addr="new">
+          <div class="d-flex align-items-center gap-2" style="font-size:0.9rem;font-weight:600;">
+            <input type="radio" name="saved_address_choice" value="new" ${selectedMode === 'new' ? 'checked' : ''}>
+            <i class="bi bi-plus-circle" style="color:var(--color-brand-red);"></i>
+            <span>Use a New Delivery Address</span>
+          </div>
+        </div>`;
+
+      listEl.innerHTML = cardsHTML + newCardHTML;
+
+      listEl.querySelectorAll('[data-select-addr]').forEach(card => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('[data-set-default-addr]')) return;
+          const id = card.dataset.selectAddr;
+          if (id === 'new') applySelectedAddress(null);
+          else {
+            const found = savedAddresses.find(a => String(a.id) === String(id));
+            if (found) applySelectedAddress(found);
+          }
+        });
+      });
+
+      listEl.querySelectorAll('[data-set-default-addr]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setAsDefault(btn.dataset.setDefaultAddr);
+        });
+      });
+    }
+
+    async function loadSavedAddresses(preferId = null) {
+      const res = await MeherAPI.addresses.list();
+      if (!res.ok || !res.data?.success) return;
+      savedAddresses = res.data.data?.addresses || [];
+
+      if (!savedAddresses.length) {
+        section.style.display = 'none';
+        if (saveOpts) saveOpts.style.display = '';
+        window.__checkoutSelectedAddressId = null;
+        return;
+      }
+
+      section.style.display = '';
+      const target = (preferId && savedAddresses.find(a => String(a.id) === String(preferId)))
+        || savedAddresses.find(a => Boolean(Number(a.is_default)))
+        || savedAddresses[0];
+      applySelectedAddress(target);
+    }
+
+    if (typeof MeherMembership !== 'undefined') {
+      MeherMembership.renderCheckoutSection('checkoutMembershipBox');
+    }
+
+    await loadSavedAddresses();
+  });
+</script>
+</body>
+</html>

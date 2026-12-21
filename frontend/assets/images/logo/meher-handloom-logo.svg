@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" width="400" height="220" role="img" aria-label="Meher Handloom">
+  <title>Meher Handloom</title>
+  <defs>
+    <filter id="logoShadow" x="-8%" y="-8%" width="116%" height="116%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="rgba(0,0,0,0.20)" flood-opacity="1"/>
+    </filter>
+  </defs>
+
+  <!-- Transparent background — no fill on root -->
+
+  <!-- Main red oval body -->
+  <ellipse cx="200" cy="110" rx="190" ry="100"
+    fill="#B81C2D"
+    filter="url(#logoShadow)"
+  />
+
+  <!-- Subtle inner oval gradient for depth (darker bottom) -->
+  <defs>
+    <radialGradient id="ovalGrad" cx="40%" cy="35%" r="65%" fx="40%" fy="35%">
+      <stop offset="0%" stop-color="#C8243A"/>
+      <stop offset="100%" stop-color="#8B1420"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="200" cy="110" rx="190" ry="100" fill="url(#ovalGrad)"/>
+
+  <!-- Outer white border -->
+  <ellipse cx="200" cy="110" rx="190" ry="100"
+    fill="none" stroke="white" stroke-width="5.5" opacity="0.95"/>
+
+  <!-- Inner white border (smaller inset) -->
+  <ellipse cx="200" cy="110" rx="176" ry="88"
+    fill="none" stroke="white" stroke-width="2" opacity="0.85"/>
+
+  <!-- "Meher" script text — large, italic, cursive -->
+  <text
+    x="200" y="104"
+    font-family="'Brush Script MT', 'Zapf Chancery', 'Comic Sans MS', cursive"
+    font-size="84"
+    font-style="italic"
+    font-weight="400"
+    fill="white"
+    text-anchor="middle"
+    dominant-baseline="auto"
+    letter-spacing="-1"
+    paint-order="stroke"
+    stroke="rgba(0,0,0,0.12)"
+    stroke-width="1.5"
+  >Meher</text>
+
+  <!-- "Handloom" bold sans-serif text -->
+  <text
+    x="200" y="161"
+    font-family="'Arial Black', 'Impact', 'Franklin Gothic Heavy', 'Helvetica Neue', Arial, sans-serif"
+    font-size="40"
+    font-weight="900"
+    fill="white"
+    text-anchor="middle"
+    dominant-baseline="auto"
+    letter-spacing="2"
+    paint-order="stroke"
+    stroke="rgba(0,0,0,0.12)"
+    stroke-width="1"
+  >Handloom</text>
+</svg>

@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products Management — Meher Handloom Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    /** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary-navy': '#17243A',
+            'on-primary-navy': '#FFFFFF',
+            'navy-hover': '#243147',
+            'navy-border': '#2A3952',
+            'navy-muted': '#9FABC7',
+            'main-background': '#F4F6FA',
+            'card-background': '#FFFFFF',
+            'surface-subtle': '#F9FAFB',
+            'primary-blue': '#3B82F6',
+            'primary-action': '#2563EB',
+            'on-primary-action': '#FFFFFF',
+            'accent-teal': '#16A085',
+            'main-text': '#1F2937',
+            'secondary-text': '#6B7280',
+            'muted-text': '#9CA3AF',
+            'border': '#E5E7EB',
+            'border-strong': '#D1D5DB',
+            'info-bg': '#EFF6FF',
+            'on-info-bg': '#1E40AF',
+            'success-bg': '#ECFDF5',
+            'on-success-bg': '#065F46',
+            'warning-bg': '#FFFBEB',
+            'on-warning-bg': '#92400E',
+            'error-bg': '#FEF2F2',
+            'on-error-bg': '#991B1B',
+            'neutral-bg': '#F3F4F6',
+            'on-neutral-bg': '#374151',
+            'chart-indigo': '#6366F1',
+            'chart-amber': '#F59E0B',
+            'chart-rose': '#EF4444',
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '8px',
+            'md': '10px',
+            'lg': '12px',
+            'full': '9999px',
+          },
+          spacing: {
+            'xs': '4px',
+            'sm': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '20px',
+            '2xl': '24px',
+            '3xl': '32px',
+          },
+          fontFamily: {
+            'headline': ['"Inter"', 'sans-serif'],
+            'title': ['"Inter"', 'sans-serif'],
+            'metric': ['"Inter"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+            'caption': ['"Inter"', 'sans-serif'],
+          },
+          fontSize: {
+            'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.02em', fontWeight: '700' }],
+            'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.015em', fontWeight: '600' }],
+            'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.01em', fontWeight: '600' }],
+            'metric-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.025em', fontWeight: '700' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+            'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+            'caption-xs': ['11px', { lineHeight: '16px', letterSpacing: '0.04em', fontWeight: '600' }],
+          },
+          transitionDuration: {
+            'state-change': '150ms',
+            'surface-enter': '320ms',
+            'chart-draw': '500ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+            'chart-draw': 'cubic-bezier(0.22, 1, 0.36, 1)',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    @keyframes fadeSlideUp {
+      from { transform: translateY(6px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes modalPop {
+      from { transform: scale(0.98) translateY(6px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    @keyframes shimmer {
+      0% { background-position: -400px 0; }
+      100% { background-position: 400px 0; }
+    }
+    .animate-section {
+      animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .delay-1 { animation-delay: 0.03s; }
+    .delay-2 { animation-delay: 0.07s; }
+    .delay-3 { animation-delay: 0.11s; }
+    .delay-4 { animation-delay: 0.15s; }
+    .modal-panel-enter {
+      animation: modalPop 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .skeleton-shimmer {
+      background: linear-gradient(90deg, #F3F4F6 25%, #E5E7EB 50%, #F3F4F6 75%);
+      background-size: 800px 100%;
+      animation: shimmer 1.4s infinite linear;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-section,
+      .modal-panel-enter,
+      .skeleton-shimmer {
+        animation: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-main-background text-main-text font-body">
+
+  <div class="min-h-screen flex bg-main-background">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-primary-navy/50 z-40 lg:hidden hidden transition-opacity" aria-hidden="true"></div>
+
+    <!-- Fixed Left Sidebar -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 min-h-screen bg-primary-navy text-on-primary-navy flex flex-col justify-between border-r border-navy-border transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
+      <!-- Top Brand + Nav -->
+      <div>
+        <div class="px-xl py-lg border-b border-navy-border flex items-center justify-between gap-md">
+          <a href="index.html" class="flex flex-col items-start gap-xs focus:outline-none">
+            <div class="rounded-lg bg-white/95 px-md py-xs inline-flex items-center justify-center shadow-sm">
+              <img src="../frontend/assets/images/logo/meher-handloom-logo.svg" alt="Meher Handloom" class="h-9 w-auto object-contain">
+            </div>
+            <span class="font-caption text-caption-xs uppercase tracking-wider text-navy-muted pl-xs">Admin Panel</span>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden p-xs rounded text-navy-muted hover:text-on-primary-navy hover:bg-navy-hover transition-colors">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Admin Navigation" class="px-md py-lg flex flex-col gap-xs">
+          <a href="index.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="products.html" aria-current="page" class="relative flex items-center gap-md px-md py-sm rounded bg-navy-hover text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <span class="absolute left-0 top-1.5 bottom-1.5 w-1 rounded-r bg-primary-blue" aria-hidden="true"></span>
+            <i data-lucide="package" class="w-4 h-4 text-primary-blue shrink-0" aria-hidden="true"></i>
+            <span>Products</span>
+          </a>
+
+          <a href="orders.html" class="flex items-center justify-between px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <span class="flex items-center gap-md">
+              <i data-lucide="shopping-bag" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span>Orders</span>
+            </span>
+            <span id="sidebar-pending-orders" hidden class="px-sm py-0.5 rounded-full bg-primary-action text-on-primary-action font-caption text-caption-xs tabular-nums">0</span>
+          </a>
+
+          <a href="customers.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="users" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Customers</span>
+          </a>
+
+          <a href="memberships.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="award" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Membership</span>
+          </a>
+
+          <a href="suggestions.html" class="flex items-center justify-between px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <span class="flex items-center gap-md">
+              <i data-lucide="message-square" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span>Suggestions</span>
+            </span>
+            <span id="sidebar-new-suggestions" hidden class="px-sm py-0.5 rounded-full bg-navy-hover text-navy-muted font-caption text-caption-xs tabular-nums">0</span>
+          </a>
+
+          <a href="banners.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="image" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Banners</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Account Actions -->
+      <div class="px-md py-lg border-t border-navy-border flex flex-col gap-xs">
+        <a href="profile.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+          <i data-lucide="user-cog" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span>Admin Profile</span>
+        </a>
+        <button type="button" data-logout-btn class="w-full text-left flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+          <i data-lucide="log-out" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 lg:pl-64 flex flex-col min-w-0">
+      <!-- Sticky Top Navigation Bar -->
+      <header class="sticky top-0 z-30 bg-card-background border-b border-border px-lg sm:px-2xl py-md">
+        <div class="flex flex-wrap items-center justify-between gap-lg">
+          <!-- Left: Mobile Toggle + Page Title & Welcome -->
+          <div class="flex items-center gap-md">
+            <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border text-main-text hover:bg-surface-subtle transition-colors">
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+            <div>
+              <h1 class="font-headline text-headline-lg text-main-text">Products Management</h1>
+              <div class="flex flex-wrap items-center gap-sm text-secondary-text">
+                <span id="welcome-msg" class="font-body text-body-sm">Manage Sambalpuri sarees, dress sets, pricing &amp; stock.</span>
+                <span class="text-border-strong hidden sm:inline" aria-hidden="true">&bull;</span>
+                <time id="current-date" class="font-body text-body-sm tabular-nums hidden sm:inline"></time>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Global Search, Notifications, Profile Dropdown -->
+          <div class="flex items-center gap-sm sm:gap-md">
+            <div class="relative hidden md:block w-60 xl:w-72">
+              <i data-lucide="search" class="w-4 h-4 text-muted-text absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+              <input id="header-search" type="search" aria-label="Search products" placeholder="Search sarees, dress sets, SKU..." class="w-full pl-9 pr-md py-sm rounded bg-surface-subtle border border-border text-body-sm font-body text-main-text placeholder:text-muted-text focus:outline-none focus:bg-card-background focus:border-primary-blue focus:ring-1 focus:ring-primary-blue transition-colors">
+            </div>
+
+            <!-- Notification Bell -->
+            <div class="relative">
+              <button id="notif-btn" type="button" aria-label="Inventory notifications" aria-expanded="false" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-card-background text-secondary-text border border-border hover:bg-surface-subtle hover:text-main-text transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+                <i data-lucide="bell" class="w-4 h-4"></i>
+                <span id="notif-dot" hidden class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary-blue ring-2 ring-card-background"></span>
+              </button>
+
+              <div id="notif-menu" hidden class="absolute right-0 mt-sm w-80 bg-card-background border border-border rounded-lg shadow-lg z-40 py-sm">
+                <div class="px-lg py-sm border-b border-border flex items-center justify-between">
+                  <span class="font-title text-title-md text-main-text">Inventory Alerts</span>
+                  <span id="notif-count-badge" class="font-label text-label-sm text-primary-action">0 alerts</span>
+                </div>
+                <div id="notif-list" class="divide-y divide-border max-h-72 overflow-y-auto">
+                  <div class="px-lg py-md text-body-sm text-secondary-text">Loading alerts...</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Admin Profile Dropdown -->
+            <div class="relative">
+              <button id="profile-btn" type="button" aria-expanded="false" class="flex items-center gap-sm pl-xs pr-sm py-xs rounded border border-transparent hover:bg-surface-subtle hover:border-border transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+                <span id="admin-avatar-initials" class="w-8 h-8 rounded-full bg-primary-navy text-on-primary-navy font-label text-label-sm inline-flex items-center justify-center shrink-0">MH</span>
+                <div class="hidden sm:flex flex-col items-start text-left">
+                  <span id="admin-name-display" class="font-label text-label-md text-main-text leading-tight">Admin</span>
+                  <span id="admin-role-display" class="font-label text-label-sm text-secondary-text leading-tight">Super Admin</span>
+                </div>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-secondary-text hidden sm:block" aria-hidden="true"></i>
+              </button>
+
+              <div id="profile-menu" hidden class="absolute right-0 mt-sm w-48 bg-card-background border border-border rounded-lg shadow-lg z-40 py-xs">
+                <a href="profile.html" class="flex items-center gap-sm px-lg py-sm text-body-sm font-body text-main-text hover:bg-surface-subtle transition-colors">
+                  <i data-lucide="user-cog" class="w-4 h-4 text-secondary-text" aria-hidden="true"></i>
+                  <span>Admin Profile</span>
+                </a>
+                <div class="my-xs border-t border-border"></div>
+                <button type="button" data-logout-btn class="w-full text-left flex items-center gap-sm px-lg py-sm text-body-sm font-body text-on-error-bg hover:bg-error-bg transition-colors">
+                  <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+                  <span>Logout</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Workspace Content -->
+      <main class="flex-1 p-lg sm:p-2xl flex flex-col gap-xl max-w-[1440px] w-full mx-auto">
+
+        <!-- Error Banner -->
+        <div id="error-banner" hidden class="p-md rounded-lg bg-error-bg border border-chart-rose/30 flex items-center justify-between gap-md">
+          <div class="flex items-center gap-sm text-on-error-bg">
+            <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+            <span id="error-banner-text" class="font-body text-body-sm">Failed to load products from the database.</span>
+          </div>
+          <button id="retry-load-btn" type="button" class="px-md py-xs rounded bg-card-background border border-border text-main-text font-label text-label-sm hover:bg-surface-subtle transition-colors">Retry</button>
+        </div>
+
+        <!-- Page Action Bar -->
+        <section aria-label="Catalog Actions" class="animate-section delay-1 flex flex-wrap items-center justify-between gap-md">
+          <div class="flex flex-wrap items-center gap-sm">
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded bg-card-background border border-border font-label text-label-sm text-secondary-text tabular-nums">
+              <i data-lucide="layers" class="w-3.5 h-3.5 text-primary-blue" aria-hidden="true"></i>
+              <span id="catalog-summary-pill">Handloom Catalog &bull; Loading...</span>
+            </span>
+          </div>
+          <div class="flex flex-wrap items-center gap-sm">
+            <button id="refresh-btn" type="button" class="inline-flex items-center justify-center gap-sm px-md py-sm rounded bg-card-background text-main-text border border-border font-label text-label-md hover:bg-surface-subtle hover:border-border-strong active:scale-[0.99] transition-all duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue whitespace-nowrap">
+              <i id="refresh-icon" data-lucide="refresh-cw" class="w-4 h-4 text-secondary-text" aria-hidden="true"></i>
+              <span>Refresh</span>
+            </button>
+
+            <button id="export-btn" type="button" class="inline-flex items-center justify-center gap-sm px-md py-sm rounded bg-card-background text-main-text border border-border font-label text-label-md hover:bg-surface-subtle hover:border-border-strong active:scale-[0.99] transition-all duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue whitespace-nowrap">
+              <i data-lucide="download" class="w-4 h-4 text-secondary-text" aria-hidden="true"></i>
+              <span>Export Products</span>
+            </button>
+
+            <button id="add-product-btn" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-primary-action text-on-primary-action font-label text-label-md hover:opacity-90 active:scale-[0.99] transition-all duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue focus-visible:ring-offset-2 whitespace-nowrap">
+              <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Add New Product</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Product Analytics KPI Cards -->
+        <section aria-label="Product Analytics" class="animate-section delay-2 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-lg items-stretch">
+          <!-- KPI 1: Total Products -->
+          <article class="h-full bg-card-background border border-border rounded-lg p-lg shadow-sm hover:border-border-strong hover:shadow-md transition-all duration-state-change ease-state-change flex flex-col justify-between gap-md">
+            <div class="flex items-center justify-between gap-md">
+              <span class="font-label text-label-md text-secondary-text">Total Products</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-info-bg text-primary-action shrink-0">
+                <i data-lucide="package" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </div>
+            <div class="flex items-end justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <p id="kpi-total" class="font-metric text-metric-lg text-main-text tabular-nums">0</p>
+                <div class="flex items-center gap-xs flex-wrap">
+                  <span id="kpi-categories-badge" class="inline-flex items-center gap-xs px-xs py-0.5 rounded bg-info-bg text-on-info-bg font-label text-label-sm tabular-nums whitespace-nowrap">
+                    0 categories
+                  </span>
+                  <span class="font-label text-label-sm text-secondary-text">in catalog</span>
+                </div>
+              </div>
+              <svg viewBox="0 0 64 28" class="w-14 h-7 shrink-0" aria-hidden="true">
+                <path d="M2 22 L14 20 L26 16 L38 14 L50 9 L62 5" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </article>
+
+          <!-- KPI 2: Active Products -->
+          <article class="h-full bg-card-background border border-border rounded-lg p-lg shadow-sm hover:border-border-strong hover:shadow-md transition-all duration-state-change ease-state-change flex flex-col justify-between gap-md">
+            <div class="flex items-center justify-between gap-md">
+              <span class="font-label text-label-md text-secondary-text">Active Products</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-success-bg text-on-success-bg shrink-0">
+                <i data-lucide="check-circle-2" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </div>
+            <div class="flex items-end justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <p id="kpi-active" class="font-metric text-metric-lg text-main-text tabular-nums">0</p>
+                <div class="flex items-center gap-xs flex-wrap">
+                  <span class="inline-flex items-center gap-xs px-xs py-0.5 rounded bg-success-bg text-on-success-bg font-label text-label-sm tabular-nums whitespace-nowrap">
+                    <i data-lucide="trending-up" class="w-3 h-3" aria-hidden="true"></i>
+                    <span id="kpi-active-pct">0%</span>
+                  </span>
+                  <span class="font-label text-label-sm text-secondary-text">live in storefront</span>
+                </div>
+              </div>
+              <svg viewBox="0 0 64 28" class="w-14 h-7 shrink-0" aria-hidden="true">
+                <path d="M2 20 L14 18 L26 15 L38 11 L50 8 L62 6" fill="none" stroke="#16A085" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </article>
+
+          <!-- KPI 3: Out of Stock -->
+          <article class="h-full bg-card-background border border-border rounded-lg p-lg shadow-sm hover:border-border-strong hover:shadow-md transition-all duration-state-change ease-state-change flex flex-col justify-between gap-md">
+            <div class="flex items-center justify-between gap-md">
+              <span class="font-label text-label-md text-secondary-text">Out of Stock</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-error-bg text-on-error-bg shrink-0">
+                <i data-lucide="alert-circle" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </div>
+            <div class="flex items-end justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <p id="kpi-out" class="font-metric text-metric-lg text-main-text tabular-nums">0</p>
+                <div class="flex items-center gap-xs flex-wrap">
+                  <span class="inline-flex items-center gap-xs px-xs py-0.5 rounded bg-error-bg text-on-error-bg font-label text-label-sm tabular-nums whitespace-nowrap">
+                    <span>0 units</span>
+                  </span>
+                  <span class="font-label text-label-sm text-secondary-text">needs restock</span>
+                </div>
+              </div>
+              <svg viewBox="0 0 64 28" class="w-14 h-7 shrink-0" aria-hidden="true">
+                <path d="M2 8 L14 12 L26 10 L38 17 L50 19 L62 22" fill="none" stroke="#EF4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </article>
+
+          <!-- KPI 4: Low Stock Products -->
+          <article class="h-full bg-card-background border border-border rounded-lg p-lg shadow-sm hover:border-border-strong hover:shadow-md transition-all duration-state-change ease-state-change flex flex-col justify-between gap-md">
+            <div class="flex items-center justify-between gap-md">
+              <span class="font-label text-label-md text-secondary-text">Low Stock Products</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-warning-bg text-on-warning-bg shrink-0">
+                <i data-lucide="alert-triangle" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </div>
+            <div class="flex items-end justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <p id="kpi-low" class="font-metric text-metric-lg text-main-text tabular-nums">0</p>
+                <div class="flex items-center gap-xs flex-wrap">
+                  <span class="inline-flex items-center gap-xs px-xs py-0.5 rounded bg-warning-bg text-on-warning-bg font-label text-label-sm tabular-nums whitespace-nowrap">
+                    <span>1&ndash;10 units</span>
+                  </span>
+                  <span class="font-label text-label-sm text-secondary-text">below threshold</span>
+                </div>
+              </div>
+              <svg viewBox="0 0 64 28" class="w-14 h-7 shrink-0" aria-hidden="true">
+                <path d="M2 18 L14 15 L26 19 L38 14 L50 16 L62 12" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </article>
+        </section>
+
+        <!-- Product Management Toolbar & Catalog Container -->
+        <section aria-label="Products Inventory" class="animate-section delay-3 bg-card-background border border-border rounded-lg shadow-sm flex flex-col">
+
+          <!-- Toolbar -->
+          <div class="p-lg border-b border-border flex flex-col gap-md">
+            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-md">
+              <!-- Search by Name or SKU -->
+              <div class="relative flex-1 max-w-md">
+                <i data-lucide="search" class="w-4 h-4 text-secondary-text absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+                <input id="product-search" type="search" aria-label="Search products by name, SKU, fabric or color" placeholder="Search products by name, SKU, fabric..." class="w-full pl-9 pr-md py-sm rounded bg-surface-subtle border border-border text-body-sm font-body text-main-text placeholder:text-secondary-text focus:outline-none focus:bg-card-background focus:border-primary-blue focus:ring-1 focus:ring-primary-blue transition-colors">
+              </div>
+
+              <!-- Filters & View Toggle -->
+              <div class="flex flex-wrap items-center gap-sm">
+                <select id="filter-category" aria-label="Filter by category" class="pl-md pr-2xl py-sm rounded bg-card-background border border-border font-label text-label-sm text-main-text focus:outline-none focus:border-primary-blue focus:ring-1 focus:ring-primary-blue transition-colors">
+                  <option value="all">Category: All</option>
+                </select>
+
+                <select id="filter-stock" aria-label="Filter by stock status" class="pl-md pr-2xl py-sm rounded bg-card-background border border-border font-label text-label-sm text-main-text focus:outline-none focus:border-primary-blue focus:ring-1 focus:ring-primary-blue transition-colors">
+                  <option value="all">Stock: All</option>
+                  <option value="In Stock">In Stock (&gt; 10)</option>
+                  <option value="Low Stock">Low Stock (1&ndash;10)</option>
+                  <option value="Out of Stock">Out of Stock (0)</option>
+                </select>
+
+                <select id="filter-status" aria-label="Filter by product status" class="pl-md pr-2xl py-sm rounded bg-card-background border border-border font-label text-label-sm text-main-text focus:outline-none focus:border-primary-blue focus:ring-1 focus:ring-primary-blue transition-colors">
+                  <option value="all">Status: All</option>
+                  <option value="Active">Active</option>
+                  <option value="Inactive">Inactive</option>
+                </select>
+
+                <select id="sort-by" aria-label="Sort products" class="pl-md pr-2xl py-sm rounded bg-card-background border border-border font-label text-label-sm text-main-text focus:outline-none focus:border-primary-blue focus:ring-1 focus:ring-primary-blue transition-colors">
+                  <option value="newest">Sort: Newest</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="name-asc">Name: A&ndash;Z</option>
+                  <option value="stock-asc">Stock: Low to High</option>
+                </select>
+
+                <!-- Grid / List View Toggle -->
+                <div class="inline-flex items-center rounded border border-border bg-surface-subtle p-0.5" role="group" aria-label="View mode">
+                  <button id="view-list-btn" type="button" aria-pressed="true" aria-label="List view" class="inline-flex items-center justify-center w-8 h-8 rounded bg-card-background text-primary-action shadow-sm transition-colors">
+                    <i data-lucide="list" class="w-4 h-4" aria-hidden="true"></i>
+                  </button>
+                  <button id="view-grid-btn" type="button" aria-pressed="false" aria-label="Grid view" class="inline-flex items-center justify-center w-8 h-8 rounded text-secondary-text hover:text-main-text transition-colors">
+                    <i data-lucide="layout-grid" class="w-4 h-4" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bulk Selection Bar -->
+            <div id="bulk-bar" hidden class="px-md py-sm rounded bg-info-bg border border-primary-blue/30 flex flex-wrap items-center justify-between gap-md">
+              <div class="flex items-center gap-sm">
+                <span id="bulk-count" class="font-label text-label-md text-on-info-bg tabular-nums">0 products selected</span>
+                <button id="clear-selection-btn" type="button" class="font-label text-label-sm text-primary-action hover:underline">Clear</button>
+              </div>
+              <div class="flex flex-wrap items-center gap-sm">
+                <button id="bulk-activate-btn" type="button" class="inline-flex items-center gap-xs px-md py-xs rounded bg-card-background border border-border text-on-success-bg font-label text-label-sm hover:bg-success-bg transition-colors whitespace-nowrap">
+                  <i data-lucide="check" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  <span>Activate</span>
+                </button>
+                <button id="bulk-deactivate-btn" type="button" class="inline-flex items-center gap-xs px-md py-xs rounded bg-card-background border border-border text-main-text font-label text-label-sm hover:bg-surface-subtle transition-colors whitespace-nowrap">
+                  <i data-lucide="pause-circle" class="w-3.5 h-3.5 text-secondary-text" aria-hidden="true"></i>
+                  <span>Deactivate</span>
+                </button>
+                <button id="bulk-delete-btn" type="button" class="inline-flex items-center gap-xs px-md py-xs rounded bg-card-background border border-border text-on-error-bg font-label text-label-sm hover:bg-error-bg transition-colors whitespace-nowrap">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  <span>Delete Selected</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Loading Skeletons -->
+          <div id="loading-skeleton" class="p-lg flex flex-col gap-md" aria-busy="true" aria-label="Loading products">
+            <div class="flex items-center gap-lg py-sm border-b border-border">
+              <div class="w-4 h-4 rounded skeleton-shimmer"></div>
+              <div class="w-12 h-12 rounded skeleton-shimmer shrink-0"></div>
+              <div class="flex-1 flex flex-col gap-xs">
+                <div class="h-4 w-56 rounded skeleton-shimmer"></div>
+                <div class="h-3 w-32 rounded skeleton-shimmer"></div>
+              </div>
+              <div class="h-4 w-24 rounded skeleton-shimmer hidden sm:block"></div>
+              <div class="h-4 w-20 rounded skeleton-shimmer hidden md:block"></div>
+            </div>
+            <div class="flex items-center gap-lg py-sm border-b border-border">
+              <div class="w-4 h-4 rounded skeleton-shimmer"></div>
+              <div class="w-12 h-12 rounded skeleton-shimmer shrink-0"></div>
+              <div class="flex-1 flex flex-col gap-xs">
+                <div class="h-4 w-64 rounded skeleton-shimmer"></div>
+                <div class="h-3 w-40 rounded skeleton-shimmer"></div>
+              </div>
+              <div class="h-4 w-24 rounded skeleton-shimmer hidden sm:block"></div>
+              <div class="h-4 w-20 rounded skeleton-shimmer hidden md:block"></div>
+            </div>
+            <div class="flex items-center gap-lg py-sm">
+              <div class="w-4 h-4 rounded skeleton-shimmer"></div>
+              <div class="w-12 h-12 rounded skeleton-shimmer shrink-0"></div>
+              <div class="flex-1 flex flex-col gap-xs">
+                <div class="h-4 w-48 rounded skeleton-shimmer"></div>
+                <div class="h-3 w-28 rounded skeleton-shimmer"></div>
+              </div>
+              <div class="h-4 w-24 rounded skeleton-shimmer hidden sm:block"></div>
+              <div class="h-4 w-20 rounded skeleton-shimmer hidden md:block"></div>
+            </div>
+          </div>
+
+          <!-- Empty State -->
+          <div id="empty-state" hidden class="py-3xl px-lg text-center flex flex-col items-center gap-md">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-subtle border border-border text-secondary-text">
+              <i data-lucide="package-search" class="w-6 h-6"></i>
+            </span>
+            <div>
+              <h2 class="font-title text-title-md text-main-text">No products match your filters</h2>
+              <p class="font-body text-body-sm text-secondary-text mt-xs">Try adjusting your search query, category, stock, or status filters.</p>
+            </div>
+            <button id="clear-filters-btn" type="button" class="px-lg py-sm rounded bg-card-background border border-border font-label text-label-md text-main-text hover:bg-surface-subtle transition-colors">
+              Clear All Filters
+            </button>
+          </div>
+
+          <!-- List View (Table) -->
+          <div id="list-view" hidden>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-border bg-surface-subtle">
+                    <th class="pl-lg pr-sm py-md w-10">
+                      <input id="select-all-checkbox" type="checkbox" aria-label="Select all visible products" class="w-4 h-4 rounded border-border-strong text-primary-action focus:ring-primary-blue">
+                    </th>
+                    <th class="px-md py-md font-caption text-caption-xs uppercase tracking-wider text-secondary-text whitespace-nowrap">Image</th>
+                    <th class="px-md py-md font-caption text-caption-xs uppercase tracking-wider text-secondary-text whitespace-nowrap">Product Name</th>
+                    <th class="px-md py-md font-caption text-caption-xs uppercase tracking-wider text-secondary-text whitespace-nowrap">Product ID / SKU</th>
+                    <th class="px-md py-md font-caption text-caption-xs uppercase tracking-wider text-secondary-text whitespace-nowrap">Category</th>
+                    <th class="px-md py-md font-caption text-caption-xs uppercase tracking-wider text-secondary-text text-right whitespace-nowrap">Price</th>
+                    <th class="px-md py-md font-caption text-caption-xs uppercase tracking-wider text-secondary-text whitespace-nowrap">Stock</th>
+                    <th class="px-md py-md font-caption text-caption-xs uppercase tracking-wider text-secondary-text whitespace-nowrap">Status</th>
+                    <th class="px-md py-md font-caption text-caption-xs uppercase tracking-wider text-secondary-text whitespace-nowrap">Updated</th>
+                    <th class="pl-md pr-lg py-md font-caption text-caption-xs uppercase tracking-wider text-secondary-text text-right whitespace-nowrap">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="products-tbody" class="divide-y divide-border"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Grid View -->
+          <div id="grid-view" hidden class="p-lg grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-lg"></div>
+
+          <!-- Pagination Footer -->
+          <div id="pagination-bar" hidden class="px-lg py-md border-t border-border flex flex-wrap items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <span id="pagination-summary" class="font-body text-body-sm text-secondary-text tabular-nums">Showing 0 of 0 products</span>
+              <div class="flex items-center gap-xs">
+                <label for="items-per-page" class="font-body text-body-sm text-secondary-text">Rows:</label>
+                <select id="items-per-page" class="pl-sm pr-xl py-xs rounded bg-card-background border border-border font-label text-label-sm text-main-text tabular-nums focus:outline-none focus:border-primary-blue">
+                  <option value="8" selected>8</option>
+                  <option value="12">12</option>
+                  <option value="24">24</option>
+                </select>
+              </div>
+            </div>
+
+            <nav id="pagination-controls" aria-label="Pagination" class="flex items-center gap-xs"></nav>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Product Modal -->
+  <div id="product-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-lg bg-primary-navy/50" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel-enter bg-card-background border border-border rounded-lg shadow-xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-xl py-lg border-b border-border flex items-center justify-between gap-md">
+        <div>
+          <h2 id="modal-title" class="font-headline text-headline-md text-main-text">Add New Product</h2>
+          <p class="font-body text-body-sm text-secondary-text">Enter Sambalpuri handloom product details for the storefront catalog.</p>
+        </div>
+        <button id="close-modal-btn" type="button" aria-label="Close modal" class="inline-flex items-center justify-center w-8 h-8 rounded text-secondary-text hover:bg-surface-subtle hover:text-main-text transition-colors">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Modal Form Body -->
+      <form id="product-form" class="p-xl overflow-y-auto flex flex-col gap-lg">
+        <input type="hidden" id="field-id" value="">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-lg">
+          <div>
+            <label for="field-name" class="block font-label text-label-md text-main-text mb-xs">Product Name <span class="text-chart-rose">*</span></label>
+            <input id="field-name" type="text" required placeholder="e.g. Pasapali Sambalpuri Silk Saree" class="w-full px-md py-sm rounded bg-card-background border border-border font-body text-body-sm text-main-text focus:outline-none focus:border-primary-blue focus:ring-1 focus:ring-primary-blue">
+          </div>
+          <div>
+            <label for="field-sku" class="block font-label text-label-md text-main-text mb-xs">Product SKU</label>
+            <input id="field-sku" type="text" placeholder="e.g. MH-SAR-107" class="w-full px-md py-sm rounded bg-card-background border border-border font-body text-body-sm text-main-text tabular-nums focus:outline-none focus:border-primary-blue focus:ring-1 focus:ring-primary-blue">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-lg">
+          <div>
+            <label for="field-category" class="block font-label text-label-md text-main-text mb-xs">Category <span class="text-chart-rose">*</span></label>
+            <select id="field-category" required class="w-full px-md py-sm rounded bg-card-background border border-border font-body text-body-sm text-main-text focus:outline-none focus:border-primary-blue focus:ring-1 focus:ring-primary-blue"></select>
+          </div>
+          <div>
+            <label for="field-status" class="block font-label text-label-md text-main-text mb-xs">Product Status</label>
+            <select id="field-status" class="w-full px-md py-sm rounded bg-card-background border border-border font-body text-body-sm text-main-text focus:outline-none focus:border-primary-blue focus:ring-1 focus:ring-primary-blue">
+              <option value="1">Active (Visible in Storefront)</option>
+              <option value="0">Inactive (Hidden)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-lg">
+          <div>
+            <label for="field-price" class="block font-label text-label-md text-main-text mb-xs">Selling Price (&#8377;) <span class="text-chart-rose">*</span></label>
+            <input id="field-price" type="number" step="0.01" min="1" required placeholder="4200" class="w-full px-md py-sm rounded bg-card-background border border-border font-body text-body-sm text-main-text tabular-nums focus:outline-none focus:border-primary-blue focus:ring-1 focus:ring-primary-blue">
+          </div>
+          <div>
+            <label for="field-original-price" class="block font-label text-label-md text-main-text mb-xs">Original Price / MRP (&#8377;)</label>
+            <input id="field-original-price" type="number" step="0.01" min="0" placeholder="4950" class="w-full px-md py-sm rounded bg-card-background border border-border font-body text-body-sm text-main-text tabular-nums focus:outline-none focus:border-primary-blue focus:ring-1 focus:ring-primary-blue">
+          </div>
+          <div>
+            <label for="field-stock" class="block font-label text-label-md text-main-text mb-xs">Stock Quantity <span class="text-chart-rose">*</span></label>
+            <input id="field-stock" type="number" min="0" required placeholder="15" class="w-full px-md py-sm rounded bg-card-background border border-border font-body text-body-sm text-main-text tabular-nums focus:outline-none focus:border-primary-blue focus:ring-1 focus:ring-primary-blue">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-lg">
+          <div>
+            <label for="field-fabric" class="block font-label text-label-md text-main-text mb-xs">Fabric</label>
+            <input id="field-fabric" type="text" placeholder="e.g. Pure Mulberry Silk" class="w-full px-md py-sm rounded bg-card-background border border-border font-body text-body-sm text-main-text focus:outline-none focus:border-primary-blue focus:ring-1 focus:ring-primary-blue">
+          </div>
+          <div>
+            <label for="field-color" class="block font-label text-label-md text-main-text mb-xs">Color</label>
+            <input id="field-color" type="text" placeholder="e.g. Crimson & Gold" class="w-full px-md py-sm rounded bg-card-background border border-border font-body text-body-sm text-main-text focus:outline-none focus:border-primary-blue focus:ring-1 focus:ring-primary-blue">
+          </div>
+          <div>
+            <label for="field-weave" class="block font-label text-label-md text-main-text mb-xs">Weave Type</label>
+            <input id="field-weave" type="text" placeholder="e.g. Pasapali Ikat" class="w-full px-md py-sm rounded bg-card-background border border-border font-body text-body-sm text-main-text focus:outline-none focus:border-primary-blue focus:ring-1 focus:ring-primary-blue">
+          </div>
+        </div>
+
+        <div>
+          <label for="field-short-desc" class="block font-label text-label-md text-main-text mb-xs">Short Description</label>
+          <input id="field-short-desc" type="text" placeholder="Brief summary shown on product cards" class="w-full px-md py-sm rounded bg-card-background border border-border font-body text-body-sm text-main-text focus:outline-none focus:border-primary-blue focus:ring-1 focus:ring-primary-blue">
+        </div>
+
+        <div>
+          <label for="field-desc" class="block font-label text-label-md text-main-text mb-xs">Full Description</label>
+          <textarea id="field-desc" rows="3" placeholder="Describe the handloom weave, yarn quality, pallu motifs, and care instructions..." class="w-full px-md py-sm rounded bg-card-background border border-border font-body text-body-sm text-main-text focus:outline-none focus:border-primary-blue focus:ring-1 focus:ring-primary-blue"></textarea>
+        </div>
+
+        <!-- Product Image Upload + Path -->
+        <div class="flex flex-col gap-sm">
+          <span class="block font-label text-label-md text-main-text">Product Image</span>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-md">
+            <img id="field-image-preview" src="../frontend/assets/images/logo/meher-handloom-logo.svg" alt="Preview" class="w-20 h-20 rounded-lg object-cover border border-border bg-surface-subtle shrink-0">
+            <label for="field-image-file" class="flex-1 flex flex-col items-center justify-center gap-xs p-md rounded-lg border border-dashed border-border-strong bg-surface-subtle hover:border-primary-blue hover:bg-info-bg/40 cursor-pointer transition-colors">
+              <div class="flex items-center gap-sm text-primary-action font-label text-label-md">
+                <i data-lucide="upload-cloud" class="w-4 h-4" aria-hidden="true"></i>
+                <span id="upload-label-text">Click to upload image</span>
+              </div>
+              <p class="font-body text-body-sm text-secondary-text">JPG, PNG, WEBP up to 5MB</p>
+              <input id="field-image-file" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only">
+            </label>
+          </div>
+          <input id="field-image-url" type="text" placeholder="Image path (e.g. assets/images/products/...)" class="w-full px-md py-sm rounded bg-surface-subtle border border-border font-body text-body-sm text-main-text focus:outline-none focus:bg-card-background focus:border-primary-blue focus:ring-1 focus:ring-primary-blue">
+        </div>
+
+        <!-- Storefront Flags -->
+        <div class="flex flex-wrap items-center gap-lg pt-xs">
+          <label class="inline-flex items-center gap-sm cursor-pointer">
+            <input id="field-featured" type="checkbox" class="w-4 h-4 rounded border-border-strong text-primary-action focus:ring-primary-blue">
+            <span class="font-label text-label-md text-main-text">Featured</span>
+          </label>
+          <label class="inline-flex items-center gap-sm cursor-pointer">
+            <input id="field-new" type="checkbox" class="w-4 h-4 rounded border-border-strong text-primary-action focus:ring-primary-blue">
+            <span class="font-label text-label-md text-main-text">New Arrival</span>
+          </label>
+          <label class="inline-flex items-center gap-sm cursor-pointer">
+            <input id="field-best" type="checkbox" class="w-4 h-4 rounded border-border-strong text-primary-action focus:ring-primary-blue">
+            <span class="font-label text-label-md text-main-text">Best Seller</span>
+          </label>
+        </div>
+      </form>
+
+      <!-- Modal Footer -->
+      <div class="px-xl py-lg border-t border-border bg-surface-subtle flex items-center justify-end gap-md">
+        <button id="cancel-modal-btn" type="button" class="inline-flex items-center justify-center px-lg py-sm rounded bg-card-background text-main-text border border-border font-label text-label-md hover:bg-surface-subtle transition-colors">
+          Cancel
+        </button>
+        <button id="save-product-btn" type="submit" form="product-form" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-primary-action text-on-primary-action font-label text-label-md hover:opacity-90 transition-opacity">
+          <i data-lucide="check" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Save Product</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick View Product Modal -->
+  <div id="view-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-lg bg-primary-navy/50" role="dialog" aria-modal="true" aria-labelledby="view-modal-title">
+    <div class="modal-panel-enter bg-card-background border border-border rounded-lg shadow-xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-xl py-lg border-b border-border flex items-center justify-between gap-md">
+        <h2 id="view-modal-title" class="font-headline text-headline-md text-main-text">Product Details</h2>
+        <button id="close-view-btn" type="button" aria-label="Close product details" class="inline-flex items-center justify-center w-8 h-8 rounded text-secondary-text hover:bg-surface-subtle hover:text-main-text transition-colors">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="p-xl overflow-y-auto flex flex-col gap-lg">
+        <div class="flex items-start gap-lg">
+          <img id="view-img" src="../frontend/assets/images/logo/meher-handloom-logo.svg" alt="" class="w-24 h-24 rounded-lg object-cover border border-border bg-surface-subtle shrink-0">
+          <div class="flex flex-col gap-xs min-w-0">
+            <span id="view-sku" class="font-label text-label-sm text-primary-action tabular-nums">—</span>
+            <h3 id="view-name" class="font-title text-title-md text-main-text">—</h3>
+            <p id="view-category" class="font-body text-body-sm text-secondary-text">—</p>
+            <div class="flex items-baseline gap-sm mt-xs">
+              <p id="view-price" class="font-metric text-headline-lg text-main-text tabular-nums">&#8377;0</p>
+              <p id="view-orig-price" class="font-body text-body-sm text-muted-text line-through tabular-nums"></p>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-md p-md rounded bg-surface-subtle border border-border">
+          <div>
+            <span class="font-caption text-caption-xs uppercase text-secondary-text">Stock Level</span>
+            <p id="view-stock" class="font-label text-label-md text-main-text tabular-nums mt-0.5">—</p>
+          </div>
+          <div>
+            <span class="font-caption text-caption-xs uppercase text-secondary-text">Storefront Status</span>
+            <p id="view-status" class="font-label text-label-md text-main-text mt-0.5">—</p>
+          </div>
+          <div>
+            <span class="font-caption text-caption-xs uppercase text-secondary-text">Fabric &amp; Weave</span>
+            <p id="view-fabric" class="font-label text-label-md text-main-text mt-0.5">—</p>
+          </div>
+          <div>
+            <span class="font-caption text-caption-xs uppercase text-secondary-text">Color</span>
+            <p id="view-color" class="font-label text-label-md text-main-text mt-0.5">—</p>
+          </div>
+        </div>
+        <div>
+          <span class="font-caption text-caption-xs uppercase text-secondary-text">Description</span>
+          <p id="view-desc" class="font-body text-body-sm text-main-text mt-xs leading-relaxed">—</p>
+        </div>
+      </div>
+      <div class="px-xl py-md border-t border-border bg-surface-subtle flex justify-end gap-sm">
+        <button id="view-edit-btn" type="button" class="px-lg py-sm rounded bg-card-background text-main-text border border-border font-label text-label-md hover:bg-surface-subtle transition-colors">
+          Edit Product
+        </button>
+        <button id="close-view-footer-btn" type="button" class="px-lg py-sm rounded bg-primary-action text-on-primary-action font-label text-label-md hover:opacity-90 transition-opacity">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="delete-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-lg bg-primary-navy/50" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+    <div class="modal-panel-enter bg-card-background border border-border rounded-lg shadow-xl w-full max-w-md overflow-hidden">
+      <div class="p-xl flex flex-col gap-md">
+        <div class="flex items-start gap-md">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-error-bg text-on-error-bg shrink-0">
+            <i data-lucide="trash-2" class="w-5 h-5"></i>
+          </span>
+          <div>
+            <h2 id="delete-modal-title" class="font-headline text-headline-md text-main-text">Delete Product</h2>
+            <p id="delete-modal-msg" class="font-body text-body-sm text-secondary-text mt-xs">Are you sure you want to delete this product? This action cannot be undone.</p>
+          </div>
+        </div>
+      </div>
+      <div class="px-xl py-md border-t border-border bg-surface-subtle flex justify-end gap-sm">
+        <button id="cancel-delete-btn" type="button" class="px-lg py-sm rounded bg-card-background text-main-text border border-border font-label text-label-md hover:bg-surface-subtle transition-colors">
+          Cancel
+        </button>
+        <button id="confirm-delete-btn" type="button" class="px-lg py-sm rounded bg-chart-rose text-white font-label text-label-md hover:opacity-90 transition-opacity">
+          Delete
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Action Toast -->
+  <div id="toast" hidden class="fixed bottom-6 right-6 z-50 px-lg py-md rounded-lg bg-primary-navy text-on-primary-navy shadow-lg border border-navy-border flex items-center gap-sm">
+    <i id="toast-icon" data-lucide="check-circle-2" class="w-4 h-4 text-accent-teal shrink-0" aria-hidden="true"></i>
+    <span id="toast-message" class="font-label text-label-md">Catalog updated</span>
+  </div>
+
+  <script src="assets/js/admin-api.js"></script>
+  <script>
+    (() => {
+      const LOW_STOCK_THRESHOLD = 10;
+      const FALLBACK_IMG = '../frontend/assets/images/logo/meher-handloom-logo.svg';
+
+      const state = {
+        products: [],
+        categories: [],
+        filtered: [],
+        selectedIds: new Set(),
+        viewMode: 'list',
+        page: 1,
+        perPage: 8,
+        pendingDeleteIds: [],
+        activeViewId: null,
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      function formatINR(val) {
+        return new Intl.NumberFormat('en-IN', {
+          style: 'currency',
+          currency: 'INR',
+          maximumFractionDigits: 0,
+        }).format(Number(val) || 0);
+      }
+
+      function formatShortDate(dateStr) {
+        if (!dateStr) return '—';
+        const d = new Date(String(dateStr).replace(' ', 'T'));
+        if (Number.isNaN(d.getTime())) return String(dateStr);
+        return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+      }
+
+      function stockStateOf(qty) {
+        const n = Number(qty) || 0;
+        if (n <= 0) return 'Out of Stock';
+        if (n <= LOW_STOCK_THRESHOLD) return 'Low Stock';
+        return 'In Stock';
+      }
+
+      function imgSrc(path) {
+        if (!path) return FALLBACK_IMG;
+        if (/^https?:\/\//i.test(path) || path.startsWith('../')) return path;
+        return '../frontend/' + path.replace(/^\/+/, '');
+      }
+
+      function showToast(msg, type = 'success') {
+        const toast = $('toast');
+        const icon = $('toast-icon');
+        $('toast-message').textContent = msg;
+        icon.setAttribute('data-lucide', type === 'error' ? 'alert-circle' : 'check-circle-2');
+        icon.classList.toggle('text-chart-rose', type === 'error');
+        icon.classList.toggle('text-accent-teal', type !== 'error');
+        lucide.createIcons();
+        toast.hidden = false;
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => { toast.hidden = true; }, 3000);
+      }
+
+      function animateCounter(el, target) {
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const end = Number(target) || 0;
+        if (prefersReduced || end === 0) {
+          el.textContent = String(end);
+          return;
+        }
+        const duration = 350;
+        const startTime = performance.now();
+        function step(now) {
+          const p = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = String(Math.round(end * eased));
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+
+      function renderKPIs() {
+        const all = state.products;
+        const total = all.length;
+        const active = all.filter((p) => Number(p.is_active) === 1).length;
+        const outStock = all.filter((p) => (Number(p.stock_qty) || 0) <= 0).length;
+        const lowStock = all.filter((p) => {
+          const q = Number(p.stock_qty) || 0;
+          return q > 0 && q <= LOW_STOCK_THRESHOLD;
+        }).length;
+
+        animateCounter($('kpi-total'), total);
+        animateCounter($('kpi-active'), active);
+        animateCounter($('kpi-out'), outStock);
+        animateCounter($('kpi-low'), lowStock);
+
+        const pct = total > 0 ? ((active / total) * 100).toFixed(1) : '0.0';
+        $('kpi-active-pct').textContent = `${pct}%`;
+        $('kpi-categories-badge').textContent = `${state.categories.length} ${state.categories.length === 1 ? 'category' : 'categories'}`;
+        $('catalog-summary-pill').textContent = `Handloom Catalog \u2022 ${total} ${total === 1 ? 'Product' : 'Products'}`;
+
+        // Update inventory notifications
+        const alerts = all
+          .filter((p) => (Number(p.stock_qty) || 0) <= LOW_STOCK_THRESHOLD)
+          .sort((a, b) => (Number(a.stock_qty) || 0) - (Number(b.stock_qty) || 0))
+          .slice(0, 6);
+
+        $('notif-count-badge').textContent = `${alerts.length} alert${alerts.length === 1 ? '' : 's'}`;
+        $('notif-dot').hidden = alerts.length === 0;
+        $('notif-list').innerHTML = alerts.length
+          ? alerts.map((p) => {
+              const qty = Number(p.stock_qty) || 0;
+              const isOut = qty <= 0;
+              return `
+                <button type="button" data-view-id="${p.id}" class="w-full text-left block px-lg py-md hover:bg-surface-subtle transition-colors">
+                  <p class="font-label text-label-md text-main-text">${isOut ? 'Out of stock' : 'Low stock'}: ${AdminUI.esc(p.name)}</p>
+                  <p class="font-body text-body-sm text-secondary-text">${qty} unit${qty === 1 ? '' : 's'} remaining &bull; ${AdminUI.esc(p.sku || 'No SKU')}</p>
+                </button>`;
+            }).join('')
+          : '<div class="px-lg py-md text-body-sm text-secondary-text">All products are well stocked.</div>';
+      }
+
+      function populateCategoryControls() {
+        const filterSel = $('filter-category');
+        const formSel = $('field-category');
+        const currentFilter = filterSel.value || 'all';
+
+        filterSel.innerHTML = '<option value="all">Category: All</option>' +
+          state.categories.map((c) => `<option value="${c.id}">${AdminUI.esc(c.name)}</option>`).join('');
+        filterSel.value = state.categories.some((c) => String(c.id) === currentFilter) ? currentFilter : 'all';
+
+        formSel.innerHTML = state.categories.map((c) => `<option value="${c.id}">${AdminUI.esc(c.name)}</option>`).join('');
+      }
+
+      function applyFiltersAndSort() {
+        const q = $('product-search').value.trim().toLowerCase();
+        const catId = $('filter-category').value;
+        const stockFilter = $('filter-stock').value;
+        const statusFilter = $('filter-status').value;
+        const sortBy = $('sort-by').value;
+
+        const filtered = state.products.filter((p) => {
+          if (q) {
+            const hay = `${p.name || ''} ${p.sku || ''} ${p.fabric || ''} ${p.color || ''} ${p.weave_type || ''}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          if (catId !== 'all' && String(p.category_id) !== String(catId)) return false;
+          if (stockFilter !== 'all' && stockStateOf(p.stock_qty) !== stockFilter) return false;
+          if (statusFilter === 'Active' && Number(p.is_active) !== 1) return false;
+          if (statusFilter === 'Inactive' && Number(p.is_active) !== 0) return false;
+          return true;
+        });
+
+        filtered.sort((a, b) => {
+          if (sortBy === 'price-desc') return (Number(b.price) || 0) - (Number(a.price) || 0);
+          if (sortBy === 'price-asc') return (Number(a.price) || 0) - (Number(b.price) || 0);
+          if (sortBy === 'name-asc') return String(a.name || '').localeCompare(String(b.name || ''));
+          if (sortBy === 'stock-asc') return (Number(a.stock_qty) || 0) - (Number(b.stock_qty) || 0);
+          return Number(b.id) - Number(a.id);
+        });
+
+        state.filtered = filtered;
+        const totalPages = Math.max(1, Math.ceil(filtered.length / state.perPage));
+        if (state.page > totalPages) state.page = totalPages;
+
+        renderCatalog();
+      }
+
+      function stockBadgeHTML(qty) {
+        const st = stockStateOf(qty);
+        if (st === 'Out of Stock') {
+          return `<span class="inline-flex items-center gap-xs px-sm py-0.5 rounded-full bg-error-bg text-on-error-bg font-label text-label-sm whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-chart-rose" aria-hidden="true"></span>Out of Stock</span>`;
+        }
+        if (st === 'Low Stock') {
+          return `<span class="inline-flex items-center gap-xs px-sm py-0.5 rounded-full bg-warning-bg text-on-warning-bg font-label text-label-sm whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-chart-amber" aria-hidden="true"></span>Low Stock</span>`;
+        }
+        return `<span class="inline-flex items-center gap-xs px-sm py-0.5 rounded-full bg-success-bg text-on-success-bg font-label text-label-sm whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-accent-teal" aria-hidden="true"></span>In Stock</span>`;
+      }
+
+      function statusBadgeHTML(isActive) {
+        return Number(isActive) === 1
+          ? '<span class="inline-flex items-center px-sm py-0.5 rounded-full bg-info-bg text-on-info-bg font-label text-label-sm whitespace-nowrap">Active</span>'
+          : '<span class="inline-flex items-center px-sm py-0.5 rounded-full bg-neutral-bg text-on-neutral-bg font-label text-label-sm whitespace-nowrap">Inactive</span>';
+      }
+
+      function syncBulkBar() {
+        const count = state.selectedIds.size;
+        $('bulk-bar').hidden = count === 0;
+        $('bulk-count').textContent = `${count} product${count === 1 ? '' : 's'} selected`;
+      }
+
+      function renderCatalog() {
+        $('loading-skeleton').hidden = true;
+        const total = state.filtered.length;
+        const totalPages = Math.max(1, Math.ceil(total / state.perPage));
+        const startIdx = (state.page - 1) * state.perPage;
+        const pageItems = state.filtered.slice(startIdx, startIdx + state.perPage);
+
+        if (total === 0) {
+          $('empty-state').hidden = false;
+          $('list-view').hidden = true;
+          $('grid-view').hidden = true;
+          $('pagination-bar').hidden = true;
+          syncBulkBar();
+          lucide.createIcons();
+          return;
+        }
+
+        $('empty-state').hidden = true;
+        $('pagination-bar').hidden = false;
+
+        if (state.viewMode === 'list') {
+          $('list-view').hidden = false;
+          $('grid-view').hidden = true;
+          $('products-tbody').innerHTML = pageItems.map((p) => {
+            const checked = state.selectedIds.has(Number(p.id)) ? 'checked' : '';
+            const subtitle = [p.fabric, p.weave_type, p.color].filter(Boolean).join(' \u2022 ') || (p.short_desc || '');
+            const hasOrig = Number(p.original_price) > Number(p.price);
+            return `
+              <tr class="hover:bg-surface-subtle transition-colors duration-state-change">
+                <td class="pl-lg pr-sm py-md">
+                  <input type="checkbox" data-row-id="${p.id}" ${checked} aria-label="Select ${AdminUI.esc(p.name)}" class="row-checkbox w-4 h-4 rounded border-border-strong text-primary-action focus:ring-primary-blue">
+                </td>
+                <td class="px-md py-md">
+                  <img src="${AdminUI.esc(imgSrc(p.primary_image))}" onerror="this.src='${FALLBACK_IMG}'" alt="${AdminUI.esc(p.name)}" class="w-12 h-12 rounded object-cover border border-border bg-surface-subtle">
+                </td>
+                <td class="px-md py-md max-w-[260px]">
+                  <p class="font-label text-label-md text-main-text truncate">${AdminUI.esc(p.name)}</p>
+                  <p class="font-body text-body-sm text-secondary-text truncate">${AdminUI.esc(subtitle || 'Handloom product')}</p>
+                </td>
+                <td class="px-md py-md font-label text-label-sm text-primary-action tabular-nums whitespace-nowrap">
+                  ${AdminUI.esc(p.sku || ('#' + p.id))}
+                </td>
+                <td class="px-md py-md font-body text-body-sm text-secondary-text whitespace-nowrap">
+                  ${AdminUI.esc(p.category_name || '—')}
+                </td>
+                <td class="px-md py-md text-right tabular-nums whitespace-nowrap">
+                  <div class="font-label text-label-md text-main-text">${formatINR(p.price)}</div>
+                  ${hasOrig ? `<div class="font-body text-label-sm text-muted-text line-through">${formatINR(p.original_price)}</div>` : ''}
+                </td>
+                <td class="px-md py-md whitespace-nowrap">
+                  <div class="flex items-center gap-sm">
+                    <span class="font-label text-label-md text-main-text tabular-nums">${Number(p.stock_qty) || 0}</span>
+                    ${stockBadgeHTML(p.stock_qty)}
+                  </div>
+                </td>
+                <td class="px-md py-md whitespace-nowrap">${statusBadgeHTML(p.is_active)}</td>
+                <td class="px-md py-md font-body text-body-sm text-secondary-text tabular-nums whitespace-nowrap">
+                  ${formatShortDate(p.updated_at || p.created_at)}
+                </td>
+                <td class="pl-md pr-lg py-md text-right relative">
+                  <button type="button" data-menu-btn="${p.id}" aria-label="Actions for ${AdminUI.esc(p.name)}" class="row-menu-btn inline-flex items-center justify-center w-8 h-8 rounded border border-transparent text-secondary-text hover:bg-card-background hover:border-border hover:text-main-text transition-colors">
+                    <i data-lucide="more-vertical" class="w-4 h-4" aria-hidden="true"></i>
+                  </button>
+                  <div hidden data-row-menu="${p.id}" class="row-menu absolute right-6 top-12 w-36 bg-card-background border border-border rounded-lg shadow-lg z-30 py-xs text-left">
+                    <button type="button" data-view-id="${p.id}" class="w-full flex items-center gap-sm px-md py-xs text-body-sm font-body text-main-text hover:bg-surface-subtle transition-colors">
+                      <i data-lucide="eye" class="w-3.5 h-3.5 text-secondary-text" aria-hidden="true"></i>
+                      <span>View</span>
+                    </button>
+                    <button type="button" data-edit-id="${p.id}" class="w-full flex items-center gap-sm px-md py-xs text-body-sm font-body text-main-text hover:bg-surface-subtle transition-colors">
+                      <i data-lucide="pencil" class="w-3.5 h-3.5 text-secondary-text" aria-hidden="true"></i>
+                      <span>Edit</span>
+                    </button>
+                    <button type="button" data-delete-id="${p.id}" class="w-full flex items-center gap-sm px-md py-xs text-body-sm font-body text-on-error-bg hover:bg-error-bg transition-colors">
+                      <i data-lucide="trash-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                      <span>Delete</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>`;
+          }).join('');
+
+          const allVisibleSelected = pageItems.length > 0 && pageItems.every((p) => state.selectedIds.has(Number(p.id)));
+          $('select-all-checkbox').checked = allVisibleSelected;
+        } else {
+          $('list-view').hidden = true;
+          $('grid-view').hidden = false;
+          $('grid-view').innerHTML = pageItems.map((p) => {
+            const hasOrig = Number(p.original_price) > Number(p.price);
+            return `
+              <article class="bg-card-background border border-border rounded-lg overflow-hidden shadow-sm hover:border-border-strong hover:shadow-md transition-all flex flex-col justify-between">
+                <div>
+                  <div class="relative aspect-[4/3] bg-surface-subtle border-b border-border overflow-hidden">
+                    <img src="${AdminUI.esc(imgSrc(p.primary_image))}" onerror="this.src='${FALLBACK_IMG}'" alt="${AdminUI.esc(p.name)}" class="w-full h-full object-cover">
+                    <div class="absolute top-2 right-2">${statusBadgeHTML(p.is_active)}</div>
+                  </div>
+                  <div class="p-md flex flex-col gap-xs">
+                    <div class="flex items-center justify-between gap-xs">
+                      <span class="font-label text-label-sm text-primary-action tabular-nums">${AdminUI.esc(p.sku || ('#' + p.id))}</span>
+                      <span class="font-body text-label-sm text-secondary-text truncate">${AdminUI.esc(p.category_name || '')}</span>
+                    </div>
+                    <h3 class="font-title text-title-md text-main-text line-clamp-1">${AdminUI.esc(p.name)}</h3>
+                    <div class="flex items-center justify-between gap-sm mt-xs">
+                      <div class="flex items-baseline gap-xs tabular-nums">
+                        <span class="font-label text-label-md text-main-text">${formatINR(p.price)}</span>
+                        ${hasOrig ? `<span class="font-body text-label-sm text-muted-text line-through">${formatINR(p.original_price)}</span>` : ''}
+                      </div>
+                      ${stockBadgeHTML(p.stock_qty)}
+                    </div>
+                  </div>
+                </div>
+                <div class="px-md py-sm border-t border-border bg-surface-subtle flex items-center justify-between gap-xs">
+                  <span class="font-body text-label-sm text-secondary-text tabular-nums">${Number(p.stock_qty) || 0} in stock</span>
+                  <div class="flex items-center gap-xs">
+                    <button type="button" data-view-id="${p.id}" aria-label="View ${AdminUI.esc(p.name)}" class="p-1.5 rounded border border-border bg-card-background text-secondary-text hover:text-main-text">
+                      <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <button type="button" data-edit-id="${p.id}" aria-label="Edit ${AdminUI.esc(p.name)}" class="p-1.5 rounded border border-border bg-card-background text-secondary-text hover:text-primary-action">
+                      <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <button type="button" data-delete-id="${p.id}" aria-label="Delete ${AdminUI.esc(p.name)}" class="p-1.5 rounded border border-border bg-card-background text-on-error-bg hover:bg-error-bg">
+                      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                  </div>
+                </div>
+              </article>`;
+          }).join('');
+        }
+
+        // Pagination summary & controls
+        const from = startIdx + 1;
+        const to = Math.min(startIdx + pageItems.length, total);
+        $('pagination-summary').textContent = `Showing ${from}\u2013${to} of ${total} product${total === 1 ? '' : 's'}`;
+
+        let pagesHTML = `
+          <button type="button" data-page="${state.page - 1}" ${state.page <= 1 ? 'disabled' : ''} class="inline-flex items-center justify-center px-sm py-xs rounded border border-border bg-card-background text-secondary-text hover:bg-surface-subtle hover:text-main-text disabled:opacity-40 disabled:pointer-events-none font-label text-label-sm transition-colors">
+            <i data-lucide="chevron-left" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="hidden sm:inline">Previous</span>
+          </button>`;
+
+        for (let i = 1; i <= totalPages; i++) {
+          if (totalPages > 7 && Math.abs(i - state.page) > 2 && i !== 1 && i !== totalPages) {
+            if (i === 2 || i === totalPages - 1) {
+              pagesHTML += `<span class="px-xs text-secondary-text font-label text-label-sm">&hellip;</span>`;
+            }
+            continue;
+          }
+          const isCurrent = i === state.page;
+          pagesHTML += `
+            <button type="button" data-page="${i}" ${isCurrent ? 'aria-current="page"' : ''} class="inline-flex items-center justify-center w-8 h-8 rounded font-label text-label-sm tabular-nums transition-colors ${isCurrent ? 'bg-primary-action text-on-primary-action' : 'border border-border bg-card-background text-main-text hover:bg-surface-subtle'}">
+              ${i}
+            </button>`;
+        }
+
+        pagesHTML += `
+          <button type="button" data-page="${state.page + 1}" ${state.page >= totalPages ? 'disabled' : ''} class="inline-flex items-center justify-center px-sm py-xs rounded border border-border bg-card-background text-main-text hover:bg-surface-subtle disabled:opacity-40 disabled:pointer-events-none font-label text-label-sm transition-colors">
+            <span class="hidden sm:inline">Next</span>
+            <i data-lucide="chevron-right" class="w-4 h-4" aria-hidden="true"></i>
+          </button>`;
+
+        $('pagination-controls').innerHTML = pagesHTML;
+        syncBulkBar();
+        lucide.createIcons();
+      }
+
+      async function loadProducts(showSkeleton = false) {
+        if (showSkeleton) {
+          $('loading-skeleton').hidden = false;
+          $('list-view').hidden = true;
+          $('grid-view').hidden = true;
+          $('empty-state').hidden = true;
+        }
+        $('error-banner').hidden = true;
+
+        try {
+          const [catRes, prodRes] = await Promise.all([
+            MeherAdminAPI.products.categories(),
+            MeherAdminAPI.products.list(''),
+          ]);
+
+          if (catRes.ok && catRes.data?.success) {
+            state.categories = catRes.data.data?.categories || [];
+            populateCategoryControls();
+          }
+
+          if (!prodRes.ok || !prodRes.data?.success) {
+            throw new Error(prodRes.data?.message || 'Unable to load products.');
+          }
+
+          state.products = prodRes.data.data?.products || [];
+          // Prune stale selections
+          const validIds = new Set(state.products.map((p) => Number(p.id)));
+          state.selectedIds.forEach((id) => {
+            if (!validIds.has(id)) state.selectedIds.delete(id);
+          });
+
+          renderKPIs();
+          applyFiltersAndSort();
+        } catch (err) {
+          $('loading-skeleton').hidden = true;
+          $('error-banner-text').textContent = err.message || 'Failed to load products.';
+          $('error-banner').hidden = false;
+        }
+      }
+
+      function openAddModal() {
+        $('product-form').reset();
+        $('field-id').value = '';
+        $('field-status').value = '1';
+        $('field-image-url').value = '';
+        $('field-image-preview').src = FALLBACK_IMG;
+        $('upload-label-text').textContent = 'Click to upload image';
+        $('modal-title').textContent = 'Add New Product';
+        $('product-modal').hidden = false;
+        $('field-name').focus();
+      }
+
+      function openEditModal(id) {
+        const p = state.products.find((x) => Number(x.id) === Number(id));
+        if (!p) return;
+        $('modal-title').textContent = 'Edit Product';
+        $('field-id').value = p.id;
+        $('field-name').value = p.name || '';
+        $('field-sku').value = p.sku || '';
+        $('field-category').value = p.category_id;
+        $('field-status').value = Number(p.is_active) === 1 ? '1' : '0';
+        $('field-price').value = p.price ?? '';
+        $('field-original-price').value = p.original_price || '';
+        $('field-stock').value = p.stock_qty ?? 0;
+        $('field-fabric').value = p.fabric || '';
+        $('field-color').value = p.color || '';
+        $('field-weave').value = p.weave_type || '';
+        $('field-short-desc').value = p.short_desc || '';
+        $('field-desc').value = p.description || '';
+        $('field-image-url').value = p.primary_image || '';
+        $('field-image-preview').src = imgSrc(p.primary_image);
+        $('upload-label-text').textContent = 'Click to replace image';
+        $('field-featured').checked = Boolean(Number(p.is_featured));
+        $('field-new').checked = Boolean(Number(p.is_new_arrival));
+        $('field-best').checked = Boolean(Number(p.is_bestseller));
+        $('product-modal').hidden = false;
+      }
+
+      function openViewModal(id) {
+        const p = state.products.find((x) => Number(x.id) === Number(id));
+        if (!p) return;
+        state.activeViewId = p.id;
+        $('view-img').src = imgSrc(p.primary_image);
+        $('view-sku').textContent = p.sku || `#${p.id}`;
+        $('view-name').textContent = p.name || '—';
+        $('view-category').textContent = p.category_name || '—';
+        $('view-price').textContent = formatINR(p.price);
+        $('view-orig-price').textContent = Number(p.original_price) > Number(p.price) ? formatINR(p.original_price) : '';
+        $('view-stock').textContent = `${Number(p.stock_qty) || 0} units (${stockStateOf(p.stock_qty)})`;
+        $('view-status').textContent = Number(p.is_active) === 1 ? 'Active' : 'Inactive';
+        $('view-fabric').textContent = [p.fabric, p.weave_type].filter(Boolean).join(' \u2022 ') || '—';
+        $('view-color').textContent = p.color || '—';
+        $('view-desc').textContent = p.description || p.short_desc || 'No description provided.';
+        $('view-modal').hidden = false;
+      }
+
+      function openDeleteModal(ids) {
+        state.pendingDeleteIds = ids.map(Number);
+        if (state.pendingDeleteIds.length === 1) {
+          const p = state.products.find((x) => Number(x.id) === state.pendingDeleteIds[0]);
+          $('delete-modal-title').textContent = 'Delete Product';
+          $('delete-modal-msg').textContent = `Delete "${p ? p.name : 'this product'}" permanently? This action cannot be undone.`;
+        } else {
+          $('delete-modal-title').textContent = 'Delete Selected Products';
+          $('delete-modal-msg').textContent = `Delete ${state.pendingDeleteIds.length} selected products permanently? This action cannot be undone.`;
+        }
+        $('delete-modal').hidden = false;
+      }
+
+      async function handleBulkStatus(activeVal) {
+        const ids = Array.from(state.selectedIds);
+        if (!ids.length) return;
+        let updated = 0;
+        for (const id of ids) {
+          const p = state.products.find((x) => Number(x.id) === id);
+          if (!p) continue;
+          const payload = {
+            name: p.name,
+            category_id: Number(p.category_id),
+            price: Number(p.price),
+            original_price: p.original_price || '',
+            stock_qty: Number(p.stock_qty) || 0,
+            sku: p.sku || '',
+            fabric: p.fabric || '',
+            color: p.color || '',
+            weave_type: p.weave_type || '',
+            short_desc: p.short_desc || '',
+            description: p.description || '',
+            primary_image: p.primary_image || '',
+            is_active: activeVal,
+            is_featured: Number(p.is_featured) ? 1 : 0,
+            is_new_arrival: Number(p.is_new_arrival) ? 1 : 0,
+            is_bestseller: Number(p.is_bestseller) ? 1 : 0,
+          };
+          const res = await MeherAdminAPI.products.update(id, payload);
+          if (res.ok && res.data?.success) updated++;
+        }
+        state.selectedIds.clear();
+        showToast(`${updated} product${updated === 1 ? '' : 's'} ${activeVal ? 'activated' : 'deactivated'}.`);
+        await loadProducts(false);
+      }
+
+      function exportCSV() {
+        if (!state.filtered.length) {
+          showToast('No products to export.', 'error');
+          return;
+        }
+        const headers = ['ID', 'SKU', 'Name', 'Category', 'Price', 'Original Price', 'Stock', 'Stock Status', 'Status', 'Fabric', 'Color', 'Weave'];
+        const rows = state.filtered.map((p) => [
+          p.id,
+          p.sku || '',
+          p.name || '',
+          p.category_name || '',
+          p.price || 0,
+          p.original_price || '',
+          p.stock_qty || 0,
+          stockStateOf(p.stock_qty),
+          Number(p.is_active) === 1 ? 'Active' : 'Inactive',
+          p.fabric || '',
+          p.color || '',
+          p.weave_type || '',
+        ].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','));
+
+        const csv = [headers.join(','), ...rows].join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `meher-handloom-products-${new Date().toISOString().slice(0, 10)}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast(`Exported ${state.filtered.length} products.`);
+      }
+
+      function bindUIEvents() {
+        // Sidebar mobile toggle
+        const sidebar = $('sidebar');
+        const backdrop = $('sidebar-backdrop');
+        const toggleSidebar = (open) => {
+          sidebar.classList.toggle('-translate-x-full', !open);
+          backdrop.classList.toggle('hidden', !open);
+        };
+        $('open-sidebar-btn').addEventListener('click', () => toggleSidebar(true));
+        $('close-sidebar-btn').addEventListener('click', () => toggleSidebar(false));
+        backdrop.addEventListener('click', () => toggleSidebar(false));
+
+        // Dropdowns
+        $('notif-btn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          const open = $('notif-menu').hidden;
+          $('profile-menu').hidden = true;
+          $('notif-menu').hidden = !open;
+          $('notif-btn').setAttribute('aria-expanded', String(open));
+        });
+        $('profile-btn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          const open = $('profile-menu').hidden;
+          $('notif-menu').hidden = true;
+          $('profile-menu').hidden = !open;
+          $('profile-btn').setAttribute('aria-expanded', String(open));
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!e.target.closest('#notif-menu') && !e.target.closest('#notif-btn')) $('notif-menu').hidden = true;
+          if (!e.target.closest('#profile-menu') && !e.target.closest('#profile-btn')) $('profile-menu').hidden = true;
+          if (!e.target.closest('.row-menu') && !e.target.closest('.row-menu-btn')) {
+            document.querySelectorAll('.row-menu').forEach((m) => { m.hidden = true; });
+          }
+        });
+
+        // Logout buttons
+        document.querySelectorAll('[data-logout-btn]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            await MeherAdminAPI.auth.logout();
+            window.location.replace('login.html');
+          });
+        });
+
+        // Search sync
+        $('header-search').addEventListener('input', (e) => {
+          $('product-search').value = e.target.value;
+          state.page = 1;
+          applyFiltersAndSort();
+        });
+        $('product-search').addEventListener('input', (e) => {
+          $('header-search').value = e.target.value;
+          state.page = 1;
+          applyFiltersAndSort();
+        });
+
+        ['filter-category', 'filter-stock', 'filter-status', 'sort-by'].forEach((id) => {
+          $(id).addEventListener('change', () => {
+            state.page = 1;
+            applyFiltersAndSort();
+          });
+        });
+
+        $('items-per-page').addEventListener('change', (e) => {
+          state.perPage = parseInt(e.target.value, 10) || 8;
+          state.page = 1;
+          renderCatalog();
+        });
+
+        $('clear-filters-btn').addEventListener('click', () => {
+          $('product-search').value = '';
+          $('header-search').value = '';
+          $('filter-category').value = 'all';
+          $('filter-stock').value = 'all';
+          $('filter-status').value = 'all';
+          $('sort-by').value = 'newest';
+          state.page = 1;
+          applyFiltersAndSort();
+        });
+
+        // View toggle
+        $('view-list-btn').addEventListener('click', () => {
+          state.viewMode = 'list';
+          $('view-list-btn').classList.add('bg-card-background', 'text-primary-action', 'shadow-sm');
+          $('view-list-btn').setAttribute('aria-pressed', 'true');
+          $('view-grid-btn').classList.remove('bg-card-background', 'text-primary-action', 'shadow-sm');
+          $('view-grid-btn').setAttribute('aria-pressed', 'false');
+          renderCatalog();
+        });
+        $('view-grid-btn').addEventListener('click', () => {
+          state.viewMode = 'grid';
+          $('view-grid-btn').classList.add('bg-card-background', 'text-primary-action', 'shadow-sm');
+          $('view-grid-btn').setAttribute('aria-pressed', 'true');
+          $('view-list-btn').classList.remove('bg-card-background', 'text-primary-action', 'shadow-sm');
+          $('view-list-btn').setAttribute('aria-pressed', 'false');
+          renderCatalog();
+        });
+
+        // Refresh & Export & Retry
+        $('refresh-btn').addEventListener('click', async () => {
+          const icon = $('refresh-icon');
+          icon.classList.add('animate-spin');
+          await loadProducts(true);
+          icon.classList.remove('animate-spin');
+          showToast('Catalog refreshed from database.');
+        });
+        $('retry-load-btn').addEventListener('click', () => loadProducts(true));
+        $('export-btn').addEventListener('click', exportCSV);
+        $('add-product-btn').addEventListener('click', openAddModal);
+
+        // Select all & bulk actions
+        $('select-all-checkbox').addEventListener('change', (e) => {
+          const startIdx = (state.page - 1) * state.perPage;
+          const pageItems = state.filtered.slice(startIdx, startIdx + state.perPage);
+          pageItems.forEach((p) => {
+            if (e.target.checked) state.selectedIds.add(Number(p.id));
+            else state.selectedIds.delete(Number(p.id));
+          });
+          renderCatalog();
+        });
+        $('clear-selection-btn').addEventListener('click', () => {
+          state.selectedIds.clear();
+          renderCatalog();
+        });
+        $('bulk-activate-btn').addEventListener('click', () => handleBulkStatus(1));
+        $('bulk-deactivate-btn').addEventListener('click', () => handleBulkStatus(0));
+        $('bulk-delete-btn').addEventListener('click', () => openDeleteModal(Array.from(state.selectedIds)));
+
+        // Delegated clicks for table, grid, notifications, pagination
+        document.addEventListener('click', (e) => {
+          const pageBtn = e.target.closest('[data-page]');
+          if (pageBtn && !pageBtn.disabled) {
+            state.page = parseInt(pageBtn.dataset.page, 10) || 1;
+            renderCatalog();
+            return;
+          }
+
+          const menuBtn = e.target.closest('[data-menu-btn]');
+          if (menuBtn) {
+            e.stopPropagation();
+            const id = menuBtn.dataset.menuBtn;
+            const menu = document.querySelector(`[data-row-menu="${id}"]`);
+            const wasHidden = menu.hidden;
+            document.querySelectorAll('.row-menu').forEach((m) => { m.hidden = true; });
+            menu.hidden = !wasHidden;
+            return;
+          }
+
+          const viewBtn = e.target.closest('[data-view-id]');
+          if (viewBtn) {
+            document.querySelectorAll('.row-menu').forEach((m) => { m.hidden = true; });
+            $('notif-menu').hidden = true;
+            openViewModal(viewBtn.dataset.viewId);
+            return;
+          }
+
+          const editBtn = e.target.closest('[data-edit-id]');
+          if (editBtn) {
+            document.querySelectorAll('.row-menu').forEach((m) => { m.hidden = true; });
+            openEditModal(editBtn.dataset.editId);
+            return;
+          }
+
+          const delBtn = e.target.closest('[data-delete-id]');
+          if (delBtn) {
+            document.querySelectorAll('.row-menu').forEach((m) => { m.hidden = true; });
+            openDeleteModal([delBtn.dataset.deleteId]);
+          }
+        });
+
+        document.addEventListener('change', (e) => {
+          const cb = e.target.closest('[data-row-id]');
+          if (!cb) return;
+          const id = Number(cb.dataset.rowId);
+          if (cb.checked) state.selectedIds.add(id);
+          else state.selectedIds.delete(id);
+          syncBulkBar();
+        });
+
+        // Modals close
+        ['close-modal-btn', 'cancel-modal-btn'].forEach((id) => {
+          $(id).addEventListener('click', () => { $('product-modal').hidden = true; });
+        });
+        ['close-view-btn', 'close-view-footer-btn'].forEach((id) => {
+          $(id).addEventListener('click', () => { $('view-modal').hidden = true; });
+        });
+        $('view-edit-btn').addEventListener('click', () => {
+          $('view-modal').hidden = true;
+          if (state.activeViewId) openEditModal(state.activeViewId);
+        });
+        $('cancel-delete-btn').addEventListener('click', () => { $('delete-modal').hidden = true; });
+
+        $('confirm-delete-btn').addEventListener('click', async () => {
+          const btn = $('confirm-delete-btn');
+          btn.disabled = true;
+          let deleted = 0;
+          for (const id of state.pendingDeleteIds) {
+            const res = await MeherAdminAPI.products.remove(id);
+            if (res.ok && res.data?.success) {
+              deleted++;
+              state.selectedIds.delete(id);
+            }
+          }
+          btn.disabled = false;
+          $('delete-modal').hidden = true;
+          if (deleted > 0) {
+            showToast(`${deleted} product${deleted === 1 ? '' : 's'} deleted.`);
+            await loadProducts(false);
+          } else {
+            showToast('Failed to delete product.', 'error');
+          }
+        });
+
+        // Image path preview & file upload
+        $('field-image-url').addEventListener('input', (e) => {
+          $('field-image-preview').src = imgSrc(e.target.value.trim());
+        });
+
+        $('field-image-file').addEventListener('change', async (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          $('upload-label-text').textContent = 'Uploading...';
+          const fd = new FormData();
+          fd.append('image', file);
+          const res = await MeherAdminAPI.products.uploadImg(fd);
+          if (res.ok && res.data?.success && res.data.data?.image_url) {
+            const url = res.data.data.image_url;
+            $('field-image-url').value = url;
+            $('field-image-preview').src = imgSrc(url);
+            $('upload-label-text').textContent = 'Image uploaded! Click to change';
+            showToast('Image uploaded successfully.');
+          } else {
+            $('upload-label-text').textContent = 'Click to upload image';
+            showToast(res.data?.message || 'Image upload failed.', 'error');
+          }
+          e.target.value = '';
+        });
+
+        // Product form submit
+        $('product-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const btn = $('save-product-btn');
+          btn.disabled = true;
+
+          const id = $('field-id').value.trim();
+          const payload = {
+            name: $('field-name').value.trim(),
+            sku: $('field-sku').value.trim(),
+            category_id: parseInt($('field-category').value, 10),
+            is_active: parseInt($('field-status').value, 10),
+            price: parseFloat($('field-price').value),
+            original_price: $('field-original-price').value.trim(),
+            stock_qty: parseInt($('field-stock').value, 10) || 0,
+            fabric: $('field-fabric').value.trim(),
+            color: $('field-color').value.trim(),
+            weave_type: $('field-weave').value.trim(),
+            short_desc: $('field-short-desc').value.trim(),
+            description: $('field-desc').value.trim(),
+            primary_image: $('field-image-url').value.trim(),
+            is_featured: $('field-featured').checked ? 1 : 0,
+            is_new_arrival: $('field-new').checked ? 1 : 0,
+            is_bestseller: $('field-best').checked ? 1 : 0,
+          };
+
+          const res = id
+            ? await MeherAdminAPI.products.update(id, payload)
+            : await MeherAdminAPI.products.create(payload);
+
+          btn.disabled = false;
+
+          if (res.ok && res.data?.success) {
+            $('product-modal').hidden = true;
+            showToast(res.data.message || (id ? 'Product updated successfully.' : 'Product created successfully.'));
+            await loadProducts(false);
+          } else {
+            showToast(res.data?.message || 'Failed to save product.', 'error');
+          }
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', async () => {
+        $('current-date').textContent = new Date().toLocaleDateString('en-IN', {
+          weekday: 'short', day: '2-digit', month: 'short', year: 'numeric',
+        });
+
+        // Auth guard matching index.html
+        const meRes = await MeherAdminAPI.auth.me();
+        const admin = meRes.ok && meRes.data?.success ? meRes.data.data?.admin : null;
+        if (!admin) {
+          window.location.replace('login.html');
+          return;
+        }
+
+        const name = admin.full_name || admin.name || 'Admin';
+        const role = admin.role === 'super_admin' ? 'Super Admin' : (admin.role || 'Manager');
+        const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('') || 'MH';
+        $('admin-name-display').textContent = name;
+        $('admin-role-display').textContent = role;
+        $('admin-avatar-initials').textContent = initials;
+
+        bindUIEvents();
+        lucide.createIcons();
+        await loadProducts(true);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Explore the Meher Handloom Store — curated Sambalpuri, Cotton & Silk saree collections, handloom dress sets, trending weaves, Odisha heritage and lookbook inspiration.">
+  <title>Store — Meher Handloom</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261211d">
+  <link rel="stylesheet" href="../assets/css/animations.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css?v=20261209d">
+  <style>
+    /* Store Page Scoped Editorial Enhancements */
+    .store-hero {
+      position: relative;
+      min-height: 560px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: #1a0c0a;
+      color: #fff;
+      padding: 5.5rem 0 4.5rem;
+    }
+
+    .store-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('../assets/images/banners/sambalpuri-banner-2.jpg');
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.04);
+      animation: storeHeroZoom 18s ease-in-out infinite alternate;
+      opacity: 0.42;
+    }
+
+    .store-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, rgba(24, 11, 9, 0.92) 0%, rgba(74, 15, 22, 0.78) 55%, rgba(24, 11, 9, 0.65) 100%);
+    }
+
+    .store-hero-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.08;
+      background-image: radial-gradient(#C9A96E 1.2px, transparent 1.2px);
+      background-size: 26px 26px;
+      pointer-events: none;
+    }
+
+    @keyframes storeHeroZoom {
+      from {
+        transform: scale(1.02);
+      }
+
+      to {
+        transform: scale(1.1);
+      }
+    }
+
+    .store-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(201, 169, 110, 0.45);
+      background: rgba(201, 169, 110, 0.12);
+      color: var(--color-gold-light, #E8D5AE);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .store-hero-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+      font-weight: 700;
+      line-height: 1.12;
+      color: #fff;
+      margin-bottom: 1.25rem;
+    }
+
+    .store-hero-title span {
+      color: var(--color-gold-light, #E8D5AE);
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .store-hero-lead {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.82);
+      max-width: 560px;
+      margin-bottom: 2rem;
+    }
+
+    .store-hero-card {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(201, 169, 110, 0.35);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+      aspect-ratio: 4 / 5;
+      max-height: 430px;
+      margin-left: auto;
+    }
+
+    .store-hero-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .store-hero-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .store-hero-card-caption {
+      position: absolute;
+      left: 1rem;
+      right: 1rem;
+      bottom: 1rem;
+      padding: 0.9rem 1.1rem;
+      border-radius: 12px;
+      background: rgba(24, 11, 9, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(201, 169, 110, 0.28);
+    }
+
+    /* Collection Cards */
+    .store-collection-card {
+      position: relative;
+      display: block;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid var(--color-beige, #E8DFD3);
+      box-shadow: 0 10px 28px rgba(28, 18, 14, 0.05);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.3s ease;
+      height: 100%;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .store-collection-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 44px rgba(28, 18, 14, 0.12);
+      border-color: var(--color-gold, #C9A96E);
+    }
+
+    .store-collection-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--color-cream, #F6EFE6);
+    }
+
+    .store-collection-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .store-collection-card:hover .store-collection-media img {
+      transform: scale(1.08);
+    }
+
+    .store-collection-pill {
+      position: absolute;
+      top: 0.9rem;
+      left: 0.9rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(28, 18, 14, 0.78);
+      color: var(--color-gold-light, #E8D5AE);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      backdrop-filter: blur(4px);
+    }
+
+    .store-collection-body {
+      padding: 1.35rem 1.4rem 1.5rem;
+    }
+
+    .store-collection-title {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--color-text-primary);
+      margin-bottom: 0.45rem;
+    }
+
+    .store-collection-desc {
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .store-collection-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-brand-red, #B01C2E);
+      transition: gap 0.25s ease;
+    }
+
+    .store-collection-card:hover .store-collection-cta {
+      gap: 0.75rem;
+    }
+
+    /* Featured Bento Cards */
+    .store-feature-tile {
+      position: relative;
+      display: block;
+      border-radius: 16px;
+      overflow: hidden;
+      min-height: 280px;
+      height: 100%;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .store-feature-tile--tall {
+      min-height: 390px;
+    }
+
+    .store-feature-tile img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .store-feature-tile:hover img {
+      transform: scale(1.07);
+    }
+
+    .store-feature-tile-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(20, 10, 8, 0.12) 0%, rgba(20, 10, 8, 0.86) 100%);
+      transition: background 0.3s ease;
+    }
+
+    .store-feature-tile:hover .store-feature-tile-overlay {
+      background: linear-gradient(180deg, rgba(176, 28, 46, 0.22) 0%, rgba(20, 10, 8, 0.9) 100%);
+    }
+
+    .store-feature-tile-content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.6rem;
+    }
+
+    /* Heritage Section */
+    .store-heritage {
+      background: var(--bg-dark, #1C120E);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .store-heritage-img-wrap {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(201, 169, 110, 0.3);
+      aspect-ratio: 4 / 3;
+    }
+
+    .store-heritage-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease;
+    }
+
+    .store-heritage-img-wrap:hover img {
+      transform: scale(1.05);
+    }
+
+    .store-pillar {
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+      padding: 1rem 1.1rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(201, 169, 110, 0.16);
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .store-pillar:hover {
+      border-color: rgba(201, 169, 110, 0.45);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .store-pillar-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(201, 169, 110, 0.16);
+      color: var(--color-gold-light, #E8D5AE);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.1rem;
+    }
+
+    /* Lookbook Cards */
+    .store-lookbook-card {
+      position: relative;
+      display: block;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 3 / 4;
+      text-decoration: none;
+      color: #fff;
+      box-shadow: 0 12px 30px rgba(28, 18, 14, 0.08);
+    }
+
+    .store-lookbook-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .store-lookbook-card:hover img {
+      transform: scale(1.08);
+    }
+
+    .store-lookbook-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 42%, rgba(20, 10, 8, 0.88) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.35rem;
+    }
+
+    .store-lookbook-tag {
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-gold-light, #E8D5AE);
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .store-lookbook-title {
+      font-family: var(--font-heading);
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.35rem;
+    }
+
+    .store-lookbook-link {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.85);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: gap 0.25s ease, color 0.25s ease;
+    }
+
+    .store-lookbook-card:hover .store-lookbook-link {
+      color: var(--color-gold-light, #E8D5AE);
+      gap: 0.6rem;
+    }
+
+    @media (max-width: 991.98px) {
+      .store-hero {
+        min-height: auto;
+        padding: 4rem 0 3.5rem;
+      }
+
+      .store-hero-card {
+        max-height: 360px;
+        margin: 2rem auto 0;
+      }
+
+      .store-feature-tile--tall {
+        min-height: 300px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Announcement Bar -->
+  <div id="announcementBar" class="announcement-bar">
+    <div class="container-fluid">
+      <div class="container">
+        <div class="d-flex align-items-center w-100" style="overflow:hidden;">
+          <div class="announcement-ticker"
+            style="display:flex;gap:4rem;white-space:nowrap;animation:marquee 32s linear infinite;">
+            <span>Free shipping on orders above ₹999</span>
+            <span>Authentic Handwoven Odisha Textiles</span>
+            <span>Direct from the Weavers — No Middlemen</span>
+            <span>New Festive Collection Now Available</span>
+            <span>Free shipping on orders above ₹999</span>
+            <span>Authentic Handwoven Odisha Textiles</span>
+            <span>Direct from the Weavers — No Middlemen</span>
+            <span>New Festive Collection Now Available</span>
+          </div>
+        </div>
+        <button id="announcementClose" class="announcement-close ms-3 flex-shrink-0" aria-label="Close announcement">
+          <i class="bi bi-x"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+
+      <!-- Logo -->
+      <a href="../index.html" class="site-logo" aria-label="Meher Handloom Home">
+        <img src="../assets/images/logo/meher-handloom-logo.svg" alt="Meher Handloom" width="180" height="52"
+          onerror="this.outerHTML='<span style=\'font-family:var(--font-heading);font-size:1.3rem;font-weight:800;color:var(--color-brand-red);\'>Meher Handloom</span>'">
+      </a>
+
+      <!-- Primary Navigation -->
+      <nav class="primary-nav" aria-label="Main Navigation">
+        <div class="nav-item">
+          <a href="../index.html" class="nav-link">Home</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="shop.html" class="nav-link">Shop <i class="bi bi-chevron-down nav-arrow"></i></a>
+          <div class="nav-dropdown">
+            <a href="shop.html">All Products</a>
+            <a href="sarees.html">All Sarees</a>
+            <a href="sambalpuri-sarees.html">Sambalpuri Sarees</a>
+            <a href="cotton-sarees.html">Cotton Sarees</a>
+            <a href="silk-sarees.html">Silk Sarees</a>
+            <a href="dress-sets.html">Dress Sets</a>
+            <a href="fabrics.html">Fabrics</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="store.html" class="nav-link active">Store</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="sarees.html" class="nav-link">Sarees <i class="bi bi-chevron-down nav-arrow"></i></a>
+          <div class="nav-dropdown">
+            <a href="sambalpuri-sarees.html">Sambalpuri Sarees</a>
+            <a href="cotton-sarees.html">Cotton Sarees</a>
+            <a href="silk-sarees.html">Silk Sarees</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="dress-sets.html" class="nav-link">Dress Sets</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="about-us.html" class="nav-link">About</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="contact-us.html" class="nav-link">Contact</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="suggestion.html" class="nav-link">Suggestion Box</a>
+        </div>
+      </nav>
+
+      <!-- Search + Actions -->
+      <div class="header-actions">
+        <div class="search-bar-wrapper d-none d-xl-block">
+          <i class="bi bi-search search-icon"></i>
+          <input type="text" placeholder="Search sarees, fabrics…" aria-label="Search" id="headerSearchInput"
+            data-search-open readonly>
+        </div>
+
+        <button class="header-action-btn d-xl-none" data-search-open aria-label="Search">
+          <i class="bi bi-search"></i>
+        </button>
+
+        <div class="nav-auth-buttons" id="navAuthButtons">
+          <a href="login.html" class="btn-nav-login">
+            <i class="bi bi-box-arrow-in-right"></i> Login
+          </a>
+          <a href="register.html" class="btn-nav-register">
+            <i class="bi bi-person-plus"></i> Register
+          </a>
+        </div>
+
+        <div class="nav-user-menu" id="navUserMenu" hidden>
+          <button class="nav-user-trigger" aria-haspopup="true" aria-expanded="false">
+            <div class="nav-user-avatar" id="navUserInitial">U</div>
+            <span class="nav-user-name" id="navUserName">Account</span>
+            <i class="bi bi-chevron-down" style="font-size:0.65rem;color:var(--color-text-muted);"></i>
+          </button>
+          <div class="nav-user-dropdown">
+            <a href="my-account.html"><i class="bi bi-grid"></i> Dashboard</a>
+            <a href="my-orders.html"><i class="bi bi-bag"></i> My Orders</a>
+            <a href="wishlist.html"><i class="bi bi-heart"></i> Wishlist</a>
+            <a href="order-tracking.html"><i class="bi bi-geo-alt"></i> Track Order</a>
+            <div class="dropdown-divider"></div>
+            <button id="navLogoutBtn" class="logout-btn"><i class="bi bi-box-arrow-right"></i> Logout</button>
+          </div>
+        </div>
+
+        <a href="login.html" class="header-action-btn d-lg-none" id="headerAccountLink" aria-label="My Account"
+          title="My Account">
+          <i class="bi bi-person"></i>
+        </a>
+
+        <a href="wishlist.html" class="header-action-btn" aria-label="Wishlist" title="Wishlist">
+          <i class="bi bi-heart"></i>
+          <span class="badge wishlist-badge" aria-live="polite">0</span>
+        </a>
+
+        <a href="cart.html" class="header-action-btn cart-action-btn" aria-label="Shopping Bag" title="Shopping Bag">
+          <i class="bi bi-bag"></i>
+          <span class="badge cart-badge" aria-live="polite">0</span>
+        </a>
+
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Open Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Overlay -->
+  <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile Navigation">
+    <div class="mobile-nav-header">
+      <img src="../assets/images/logo/meher-handloom-logo.svg" alt="Meher Handloom" height="42"
+        onerror="this.outerHTML='<span style=\'font-family:var(--font-heading);font-weight:800;color:var(--color-brand-red);font-size:1.1rem;\'>Meher Handloom</span>'">
+      <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close Menu">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <div class="mobile-nav-body">
+      <a href="../index.html" class="mobile-nav-link">Home</a>
+
+      <a class="mobile-nav-link" data-toggle="mobileShopMenu" href="#">
+        Shop <i class="bi bi-chevron-right nav-arrow ms-auto"></i>
+      </a>
+      <div class="mobile-nav-submenu" id="mobileShopMenu">
+        <a href="shop.html">All Products</a>
+        <a href="sambalpuri-sarees.html">Sambalpuri Sarees</a>
+        <a href="cotton-sarees.html">Cotton Sarees</a>
+        <a href="silk-sarees.html">Silk Sarees</a>
+        <a href="dress-sets.html">Dress Sets</a>
+        <a href="fabrics.html">Fabrics</a>
+            <a href="fabrics.html">Fabrics</a>
+      </div>
+
+      <a href="store.html" class="mobile-nav-link active">Store</a>
+      <a href="sarees.html" class="mobile-nav-link">Sarees</a>
+      <a href="dress-sets.html" class="mobile-nav-link">Dress Sets</a>
+      <a href="about-us.html" class="mobile-nav-link">About Us</a>
+      <a href="contact-us.html" class="mobile-nav-link">Contact</a>
+      <a href="suggestion.html" class="mobile-nav-link">Suggestion Box</a>
+
+      <div style="padding: 1.5rem 1.5rem 0.5rem; border-top: 1px solid var(--color-cream); margin-top: 0.5rem;">
+        <a href="login.html" class="btn btn-primary w-full mb-2">
+          <i class="bi bi-person"></i> Sign In
+        </a>
+        <a href="register.html" class="btn btn-outline w-full">
+          <i class="bi bi-person-plus"></i> Create Account
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Search Overlay -->
+  <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-overlay-inner">
+      <form class="search-overlay-input-wrap" id="searchForm">
+        <i class="bi bi-search" style="font-size:1.3rem;color:var(--color-text-muted);"></i>
+        <input type="search" id="searchOverlayInput" placeholder="Search for sarees, fabrics, collections…"
+          autocomplete="off" aria-label="Search products">
+        <button type="button" id="searchOverlayClose" aria-label="Close search">
+          <i class="bi bi-x-lg" style="font-size:1.2rem;color:var(--color-text-muted);"></i>
+        </button>
+      </form>
+      <div id="searchResults" style="max-width:700px;margin:1rem auto 0;"></div>
+    </div>
+  </div>
+
+  <!-- 1. PREMIUM ANIMATED HERO BANNER -->
+  <section class="store-hero">
+    <div class="store-hero-bg" aria-hidden="true"></div>
+    <div class="store-hero-overlay" aria-hidden="true"></div>
+    <div class="store-hero-pattern" aria-hidden="true"></div>
+    <div class="container position-relative" style="z-index:2;">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <div class="store-hero-badge hero-animate-title">
+            <i class="bi bi-stars"></i> Curated Odisha Handloom Flagship
+          </div>
+          <h1 class="store-hero-title hero-animate-title">
+            The Meher Handloom <span>Store</span>
+          </h1>
+          <p class="store-hero-lead hero-animate-subtitle">
+            Discover heirloom Sambalpuri ikat sarees, breathable handspun cottons, luminous mulberry silks, and tailored
+            dress sets woven directly by master artisans of Odisha.
+          </p>
+          <div class="d-flex flex-wrap gap-3 hero-animate-actions">
+            <a href="#sareeCollections" class="btn btn-gold btn-lg">
+              Explore Collections <i class="bi bi-arrow-down-right"></i>
+            </a>
+            <a href="shop.html" class="btn btn-outline-white btn-lg">
+              <i class="bi bi-bag"></i> Shop All Products
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-5" data-reveal="fade-left">
+          <div class="store-hero-card">
+            <img src="../assets/images/products/pasapali-sambalpuri.jpg" alt="Pasapali Sambalpuri Handloom Saree">
+            <div class="store-hero-card-caption">
+              <div
+                style="font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-gold-light,#E8D5AE);font-weight:600;">
+                Signature Bandhakala
+              </div>
+              <div class="d-flex align-items-center justify-content-between mt-1">
+                <span style="font-family:var(--font-heading);font-size:1.15rem;color:#fff;font-weight:600;">Pasapali
+                  Silk &amp; Cotton</span>
+                <a href="sambalpuri-sarees.html"
+                  style="color:var(--color-gold-light,#E8D5AE);font-size:0.82rem;font-weight:600;text-decoration:none;">
+                  Explore <i class="bi bi-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. SAREE COLLECTIONS: SAMBALPURI, COTTON AND SILK -->
+  <section id="sareeCollections" class="section-padding" style="background:var(--color-ivory,#FDFAF5);">
+    <div class="container">
+      <div class="d-flex align-items-end justify-content-between flex-wrap gap-3 mb-5" data-reveal="fade-up">
+        <div>
+          <span class="section-label">Six Yards of Heritage</span>
+          <h2 class="section-title mt-2 mb-0">Saree Collections</h2>
+        </div>
+        <a href="sarees.html" class="btn btn-outline">
+          View All Sarees <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+
+      <div class="row g-4" data-stagger="fade-up">
+        <div class="col-12 col-md-4">
+          <a href="sambalpuri-sarees.html" class="store-collection-card">
+            <div class="store-collection-media">
+              <img src="../assets/images/products/bomkai-sambalpuri.jpg" alt="Sambalpuri Sarees Collection">
+              <span class="store-collection-pill" data-cat-count="sambalpuri-sarees">Double Ikat</span>
+            </div>
+            <div class="store-collection-body">
+              <h3 class="store-collection-title">Sambalpuri Sarees</h3>
+              <p class="store-collection-desc">Iconic Pasapali, Bomkai, and Saktapar motifs hand-dyed before weaving on
+                pit looms.</p>
+              <span class="store-collection-cta">Explore Sambalpuri <i class="bi bi-arrow-right"></i></span>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <a href="cotton-sarees.html" class="store-collection-card">
+            <div class="store-collection-media">
+              <img src="../assets/images/products/saktapar-sambalpuri.jpg" alt="Cotton Sarees Collection">
+              <span class="store-collection-pill" data-cat-count="cotton-sarees">Breathable Loom</span>
+            </div>
+            <div class="store-collection-body">
+              <h3 class="store-collection-title">Cotton Sarees</h3>
+              <p class="store-collection-desc">Feather-light handspun cottons and crisp tant weaves crafted for everyday
+                grace.</p>
+              <span class="store-collection-cta">Explore Cotton <i class="bi bi-arrow-right"></i></span>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <a href="silk-sarees.html" class="store-collection-card">
+            <div class="store-collection-media">
+              <img src="../assets/images/products/sambalpuri-heritage-silk.jpg" alt="Silk Sarees Collection">
+              <span class="store-collection-pill" data-cat-count="silk-sarees">Festive &amp; Bridal</span>
+            </div>
+            <div class="store-collection-body">
+              <h3 class="store-collection-title">Silk Sarees</h3>
+              <p class="store-collection-desc">Lustrous Bapta, Mulberry, and Tussar silks enriched with temple borders
+                and zari.</p>
+              <span class="store-collection-cta">Explore Silk <i class="bi bi-arrow-right"></i></span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Live Saree Collection Products -->
+      <div class="mt-5 pt-2">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
+          <div class="section-tabs mb-0" id="storeSareeTabs">
+            <button type="button" class="section-tab-btn active" data-saree-cat="sambalpuri-sarees">Sambalpuri</button>
+            <button type="button" class="section-tab-btn" data-saree-cat="cotton-sarees">Cotton</button>
+            <button type="button" class="section-tab-btn" data-saree-cat="silk-sarees">Silk</button>
+          </div>
+          <a href="sarees.html" id="storeSareeCatLink" class="btn btn-sm btn-outline">Browse Category <i
+              class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="row g-4" id="storeSareeGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. DRESS COLLECTIONS: SAMBALPURI, COTTON AND SILK -->
+  <section id="dressCollections" class="section-padding" style="background:#fff;">
+    <div class="container">
+      <div class="d-flex align-items-end justify-content-between flex-wrap gap-3 mb-5" data-reveal="fade-up">
+        <div>
+          <span class="section-label">Unstitched &amp; Contemporary Sets</span>
+          <h2 class="section-title mt-2 mb-0">Dress Collections</h2>
+        </div>
+        <a href="dress-sets.html" class="btn btn-outline">
+          View All Dress Sets <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+
+      <div class="row g-4" data-stagger="fade-up">
+        <div class="col-12 col-md-4">
+          <a href="dress-sets.html" class="store-collection-card">
+            <div class="store-collection-media">
+              <img src="../assets/images/products/sambalpuri-loom-weave.jpg" alt="Sambalpuri Dress Sets">
+              <span class="store-collection-pill" data-cat-count="dress-sets">Signature Ikat</span>
+            </div>
+            <div class="store-collection-body">
+              <h3 class="store-collection-title">Sambalpuri Dress Sets</h3>
+              <p class="store-collection-desc">Coordinated kurta, bottom, and woven ikat dupatta sets in classic Odisha
+                geometrics.</p>
+              <span class="store-collection-cta">Shop Sambalpuri Sets <i class="bi bi-arrow-right"></i></span>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <a href="dress-sets.html" class="store-collection-card">
+            <div class="store-collection-media">
+              <img src="../assets/images/products/sambalpuri-ikat-detail.jpg" alt="Cotton Dress Collections">
+              <span class="store-collection-pill" data-dress-count="cotton">All-Season Cotton</span>
+            </div>
+            <div class="store-collection-body">
+              <h3 class="store-collection-title">Cotton Dress Sets</h3>
+              <p class="store-collection-desc">Soft, skin-friendly handloom cotton sets tailored for effortless work and
+                day wear.</p>
+              <span class="store-collection-cta">Shop Cotton Sets <i class="bi bi-arrow-right"></i></span>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <a href="dress-sets.html" class="store-collection-card">
+            <div class="store-collection-media">
+              <img src="../assets/images/products/tussar-sambalpuri-silk.jpg" alt="Silk Dress Collections">
+              <span class="store-collection-pill" data-dress-count="silk">Festive Silk</span>
+            </div>
+            <div class="store-collection-body">
+              <h3 class="store-collection-title">Silk Dress Sets</h3>
+              <p class="store-collection-desc">Rich tussar and silk-blend dress sets designed for celebrations and
+                evening gatherings.</p>
+              <span class="store-collection-cta">Shop Silk Sets <i class="bi bi-arrow-right"></i></span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Live Dress Collection Products -->
+      <div class="mt-5 pt-2">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
+          <div class="section-tabs mb-0" id="storeDressTabs">
+            <button type="button" class="section-tab-btn active" data-dress-filter="all">All Dress Sets</button>
+            <button type="button" class="section-tab-btn" data-dress-filter="sambalpuri">Sambalpuri</button>
+            <button type="button" class="section-tab-btn" data-dress-filter="cotton">Cotton</button>
+            <button type="button" class="section-tab-btn" data-dress-filter="silk">Silk</button>
+          </div>
+          <a href="dress-sets.html" class="btn btn-sm btn-outline">Browse Dress Sets <i
+              class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="row g-4" id="storeDressGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. FEATURED COLLECTIONS -->
+  <section class="section-padding" style="background:var(--color-cream,#F6EFE6);">
+    <div class="container">
+      <div class="text-center mb-5" data-reveal="fade-up">
+        <span class="section-label">Handpicked Edit</span>
+        <h2 class="section-title mt-2">Featured Collections</h2>
+        <p class="section-subtitle mx-auto" style="max-width:580px;">
+          Our most-celebrated handloom weaves across sarees, dress sets, and pure yardage fabrics.
+        </p>
+      </div>
+
+      <div class="row g-4" data-stagger="fade-up">
+        <div class="col-12 col-lg-6">
+          <a href="sambalpuri-sarees.html" class="store-feature-tile store-feature-tile--tall">
+            <img src="../assets/images/banners/promo-sambalpuri.jpg" alt="Heritage Sambalpuri Edit">
+            <div class="store-feature-tile-overlay"></div>
+            <div class="store-feature-tile-content">
+              <span
+                style="font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--color-gold-light,#E8D5AE);font-weight:600;">
+                Flagship Edit
+              </span>
+              <h3 style="font-family:var(--font-heading);font-size:1.85rem;color:#fff;margin:0.35rem 0 0.5rem;">
+                The Pasapali &amp; Bomkai Archive
+              </h3>
+              <p style="font-size:0.92rem;color:rgba(255,255,255,0.82);max-width:420px;margin-bottom:0.9rem;">
+                Intricate temple borders and dice-pattern ikats woven over weeks by Bargarh master families.
+              </p>
+              <span
+                style="font-size:0.82rem;font-weight:700;color:var(--color-gold-light,#E8D5AE);text-transform:uppercase;letter-spacing:0.1em;">
+                Explore Collection <i class="bi bi-arrow-right ms-1"></i>
+              </span>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-12 col-lg-6">
+          <div class="row g-4 h-100">
+            <div class="col-12 col-sm-6">
+              <a href="silk-sarees.html" class="store-feature-tile">
+                <img src="../assets/images/products/tussar-sambalpuri-silk.jpg" alt="Bridal & Festive Silks">
+                <div class="store-feature-tile-overlay"></div>
+                <div class="store-feature-tile-content">
+                  <span
+                    style="font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-gold-light,#E8D5AE);font-weight:600;">Pure
+                    Silk</span>
+                  <h3 style="font-family:var(--font-heading);font-size:1.35rem;color:#fff;margin:0.25rem 0;">Bridal
+                    &amp; Festive Silks</h3>
+                  <span style="font-size:0.78rem;color:rgba(255,255,255,0.85);">Shop Silk <i
+                      class="bi bi-arrow-right ms-1"></i></span>
+                </div>
+              </a>
+            </div>
+            <div class="col-12 col-sm-6">
+              <a href="fabrics.html" class="store-feature-tile">
+                <img src="../assets/images/products/sambalpuri-handloom-fabric.jpg" alt="Handloom Yardage Fabrics">
+                <div class="store-feature-tile-overlay"></div>
+                <div class="store-feature-tile-content">
+                  <span
+                    style="font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-gold-light,#E8D5AE);font-weight:600;">By
+                    The Meter</span>
+                  <h3 style="font-family:var(--font-heading);font-size:1.35rem;color:#fff;margin:0.25rem 0;">Artisan
+                    Fabrics</h3>
+                  <span style="font-size:0.78rem;color:rgba(255,255,255,0.85);">Shop Fabrics <i
+                      class="bi bi-arrow-right ms-1"></i></span>
+                </div>
+              </a>
+            </div>
+            <div class="col-12">
+              <a href="shop.html" class="store-feature-tile" style="min-height:210px;">
+                <img src="../assets/images/banners/sambalpuri-banner-3.jpg" alt="Complete Handloom Store">
+                <div class="store-feature-tile-overlay"></div>
+                <div class="store-feature-tile-content">
+                  <span
+                    style="font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-gold-light,#E8D5AE);font-weight:600;">Full
+                    Catalogue</span>
+                  <h3 style="font-family:var(--font-heading);font-size:1.45rem;color:#fff;margin:0.25rem 0;">Browse All
+                    100% Authentic Handlooms</h3>
+                  <span style="font-size:0.78rem;color:rgba(255,255,255,0.85);">Open Shop Catalogue <i
+                      class="bi bi-arrow-right ms-1"></i></span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Featured Products -->
+      <div class="mt-5 pt-2">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
+          <h3 style="font-family:var(--font-heading);font-size:1.5rem;font-weight:700;margin:0;">Featured Handloom
+            Pieces</h3>
+          <a href="shop.html" class="btn btn-sm btn-outline">View All Featured <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="row g-4" id="storeFeaturedGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. TRENDING NOW -->
+  <section id="trendingNow" class="section-padding" style="background:#fff;">
+    <div class="container">
+      <div class="d-flex align-items-end justify-content-between flex-wrap gap-3 mb-5" data-reveal="fade-up">
+        <div>
+          <span class="section-label">Most Loved This Season</span>
+          <h2 class="section-title mt-2 mb-0">Trending Now</h2>
+        </div>
+        <a href="shop.html" class="btn btn-outline">
+          Shop All Trending <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+
+      <div class="row g-4" id="storeTrendingGrid" data-stagger="fade-up">
+        <!-- Loaded dynamically by MeherProductLoader -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SAMBALPURI HERITAGE -->
+  <section class="section-padding store-heritage">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6" data-reveal="fade-right">
+          <div class="store-heritage-img-wrap">
+            <img src="../assets/images/artisans/weaving-sambalpuri.jpg"
+              alt="Master weaver crafting Sambalpuri ikat on traditional loom">
+          </div>
+        </div>
+        <div class="col-lg-6" data-reveal="fade-left">
+          <span class="section-label" style="color:var(--color-gold-light,#E8D5AE);">Since 2004 · Bargarh &amp;
+            Sambalpur</span>
+          <h2 class="section-title mt-2" style="color:#fff;">Sambalpuri Heritage</h2>
+          <p style="color:rgba(255,255,255,0.78);line-height:1.75;margin-bottom:1.5rem;">
+            Every Meher Handloom weave begins with tie-dyed yarns aligned thread by thread on traditional pit looms. By
+            partnering directly with weaver families across Odisha, we preserve centuries-old <em>Bandhakala</em>
+            artistry with zero middlemen.
+          </p>
+
+          <div class="d-flex flex-column gap-3 mb-4">
+            <div class="store-pillar">
+              <div class="store-pillar-icon"><i class="bi bi-grid-3x3-gap"></i></div>
+              <div>
+                <h4 style="font-size:0.98rem;font-weight:700;color:#fff;margin-bottom:0.2rem;">Authentic Bandhakala Ikat
+                </h4>
+                <p style="font-size:0.85rem;color:rgba(255,255,255,0.68);margin:0;">Motifs are resist-dyed on both warp
+                  and weft before a single shuttle passes.</p>
+              </div>
+            </div>
+            <div class="store-pillar">
+              <div class="store-pillar-icon"><i class="bi bi-award"></i></div>
+              <div>
+                <h4 style="font-size:0.98rem;font-weight:700;color:#fff;margin-bottom:0.2rem;">Direct Weaver Empowerment
+                </h4>
+                <p style="font-size:0.85rem;color:rgba(255,255,255,0.68);margin:0;">Fair remuneration and direct
+                  sourcing from master looms in Bargarh and Sambalpur.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap gap-3">
+            <a href="about-us.html" class="btn btn-gold">
+              Our Heritage Story <i class="bi bi-arrow-right"></i>
+            </a>
+            <a href="sambalpuri-sarees.html" class="btn btn-outline-white">
+              Explore Sambalpuri Weaves
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. STYLE INSPIRATION / LOOKBOOK -->
+  <section id="styleLookbook" class="section-padding" style="background:var(--color-ivory,#FDFAF5);">
+    <div class="container">
+      <div class="text-center mb-5" data-reveal="fade-up">
+        <span class="section-label">Editorial Lookbook</span>
+        <h2 class="section-title mt-2">Style Inspiration</h2>
+        <p class="section-subtitle mx-auto" style="max-width:560px;">
+          From auspicious wedding drapes to effortless handloom workwear — discover how to style Odisha weaves for every
+          moment.
+        </p>
+      </div>
+
+      <div class="row g-4" data-stagger="fade-up">
+        <div class="col-6 col-lg-3">
+          <a href="silk-sarees.html" class="store-lookbook-card">
+            <img src="../assets/images/products/sambalpuri-heritage-silk.jpg" alt="Festive Crimson Silk Look">
+            <div class="store-lookbook-overlay">
+              <span class="store-lookbook-tag">Festive &amp; Wedding</span>
+              <h3 class="store-lookbook-title">Royal Bapta Drape</h3>
+              <span class="store-lookbook-link">Shop Silk Look <i class="bi bi-arrow-right"></i></span>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <a href="sambalpuri-sarees.html" class="store-lookbook-card">
+            <img src="../assets/images/products/dongria-sambalpuri.jpg" alt="Heritage Tribal Motif Look">
+            <div class="store-lookbook-overlay">
+              <span class="store-lookbook-tag">Cultural Heritage</span>
+              <h3 class="store-lookbook-title">Dongria Motif Elegance</h3>
+              <span class="store-lookbook-link">Shop Sambalpuri <i class="bi bi-arrow-right"></i></span>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <a href="cotton-sarees.html" class="store-lookbook-card">
+            <img src="../assets/images/products/bomkai-extra-weft.jpg" alt="Everyday Cotton Grace">
+            <div class="store-lookbook-overlay">
+              <span class="store-lookbook-tag">Work &amp; Daytime</span>
+              <h3 class="store-lookbook-title">Bespoke Cotton Grace</h3>
+              <span class="store-lookbook-link">Shop Cotton Look <i class="bi bi-arrow-right"></i></span>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <a href="dress-sets.html" class="store-lookbook-card">
+            <img src="../assets/images/artisans/loom-bargarh.jpg" alt="Artisan Dress Set & Custom Look">
+            <div class="store-lookbook-overlay">
+              <span class="store-lookbook-tag">Modern Silhouettes</span>
+              <h3 class="store-lookbook-title">Ikat Dress Sets</h3>
+              <span class="store-lookbook-link">Shop Dress Sets <i class="bi bi-arrow-right"></i></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-grid">
+
+          <!-- Brand Column -->
+          <div class="footer-col footer-col-brand">
+            <img src="../assets/images/logo/meher-handloom-logo.svg" alt="Meher Handloom" class="footer-brand-logo"
+              onerror="this.outerHTML='<div style=\'font-family:var(--font-heading);font-size:1.5rem;font-weight:800;color:var(--color-brand-red);margin-bottom:1.25rem;\'>Meher Handloom</div>'">
+            <p class="footer-brand-desc">
+              Authentic handwoven textiles from the master weavers of Odisha. Connecting you directly with India's
+              finest handloom heritage since 2004.
+            </p>
+            <div class="footer-social">
+              <a href="#" class="footer-social-link" aria-label="Facebook" target="_blank" rel="noopener">
+                <i class="bi bi-facebook"></i>
+              </a>
+              <a href="#" class="footer-social-link" aria-label="Instagram" target="_blank" rel="noopener">
+                <i class="bi bi-instagram"></i>
+              </a>
+              <a href="#" class="footer-social-link" aria-label="WhatsApp" target="_blank" rel="noopener">
+                <i class="bi bi-whatsapp"></i>
+              </a>
+              <a href="#" class="footer-social-link" aria-label="YouTube" target="_blank" rel="noopener">
+                <i class="bi bi-youtube"></i>
+              </a>
+              <a href="#" class="footer-social-link" aria-label="Pinterest" target="_blank" rel="noopener">
+                <i class="bi bi-pinterest"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="footer-col">
+            <h3 class="footer-heading">Shop</h3>
+            <ul class="footer-links">
+              <li><a href="sambalpuri-sarees.html" class="footer-link">Sambalpuri Sarees</a></li>
+              <li><a href="cotton-sarees.html" class="footer-link">Cotton Sarees</a></li>
+              <li><a href="silk-sarees.html" class="footer-link">Silk Sarees</a></li>
+              <li><a href="dress-sets.html" class="footer-link">Dress Sets</a></li>
+              <li><a href="fabrics.html" class="footer-link">Fabrics</a></li>
+              <li><a href="shop.html" class="footer-link">View All</a></li>
+            </ul>
+          </div>
+
+          <!-- Customer Service -->
+          <div class="footer-col">
+            <h3 class="footer-heading">Account</h3>
+            <ul class="footer-links">
+              <li><a href="login.html" class="footer-link">Sign In</a></li>
+              <li><a href="register.html" class="footer-link">Create Account</a></li>
+              <li><a href="my-orders.html" class="footer-link">My Orders</a></li>
+              <li><a href="wishlist.html" class="footer-link">Wishlist</a></li>
+              <li><a href="cart.html" class="footer-link">My Bag</a></li>
+            </ul>
+          </div>
+
+          <!-- Info + Contact -->
+          <div class="footer-col footer-col-info">
+            <h3 class="footer-heading">Information</h3>
+            <ul class="footer-links">
+              <li><a href="about-us.html" class="footer-link">About Meher Handloom</a></li>
+              <li><a href="contact-us.html" class="footer-link">Contact Us</a></li>
+              <li><a href="faq.html" class="footer-link">FAQs</a></li>
+              <li><a href="suggestion.html" class="footer-link">Suggestion Box</a></li>
+              <li><a href="shipping-policy.html" class="footer-link">Shipping Policy</a></li>
+              <li><a href="return-refund-policy.html" class="footer-link">Returns &amp; Refunds</a></li>
+              <li><a href="privacy-policy.html" class="footer-link">Privacy Policy</a></li>
+              <li><a href="terms-conditions.html" class="footer-link">Terms &amp; Conditions</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col footer-col-contact">
+            <h3 class="footer-heading">Contact</h3>
+            <div class="footer-contact-item">
+              <i class="bi bi-geo-alt"></i>
+              <span>Odisha, India<br><small style="opacity:0.7;">(Full address to be updated)</small></span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="bi bi-telephone"></i>
+              <a href="tel:+" style="color:inherit;">+91 XXXXX XXXXX</a>
+            </div>
+            <div class="footer-contact-item">
+              <i class="bi bi-envelope"></i>
+              <a href="mailto:info@meherhandloom.com" style="color:inherit;">info@meherhandloom.com</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <p class="footer-copyright">
+          © 2026 Meher Handloom. All rights reserved. Made with <i class="bi bi-heart-fill"
+            style="color:var(--color-brand-red);font-size:0.7em;"></i> in Odisha, India.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="cart-drawer-overlay" id="cartDrawerOverlay"></div>
+  <div class="cart-drawer" id="cartDrawer" aria-label="Shopping Bag" role="dialog">
+    <div class="cart-drawer-header">
+      <h2 class="cart-drawer-title">My Bag <span id="cartDrawerCount"
+          style="font-size:0.9rem;color:var(--color-text-muted);font-weight:400;"></span></h2>
+      <button class="cart-drawer-close" id="cartDrawerClose" aria-label="Close bag">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+    <div class="cart-drawer-body" id="cartDrawerBody"></div>
+    <div class="cart-drawer-footer" id="cartDrawerFooter">
+      <div class="cart-summary-row"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
+      <div class="cart-total-row"><span>Total</span><span id="cartTotal">₹0</span></div>
+      <a href="checkout.html" class="btn btn-primary w-full mb-2">Checkout</a>
+      <a href="cart.html" class="btn btn-outline w-full">View Cart</a>
+    </div>
+  </div>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+  <!-- Quick View Modal -->
+  <div class="modal-overlay" id="quickViewModal" role="dialog" aria-modal="true" aria-label="Product Quick View">
+    <div class="modal-dialog modal-lg">
+      <button class="modal-close" onclick="MeherQuickView.close()" aria-label="Close"><i
+          class="bi bi-x-lg"></i></button>
+      <div class="modal-body-inner"></div>
+    </div>
+  </div>
+
+  <!-- WhatsApp Float -->
+  <div class="whatsapp-float" id="whatsappFloat">
+    <a href="https://wa.me/91XXXXXXXXXX?text=Hello%20Meher%20Handloom%2C%20I%20need%20help." class="whatsapp-btn"
+      target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+      <i class="bi bi-whatsapp"></i>
+    </a>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/main.js?v=20261208l"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/authentication.js?v=20261208c"></script>
+  <script src="../assets/js/navigation.js"></script>
+  <script src="../assets/js/wishlist.js?v=20261210"></script>
+  <script src="../assets/js/cart.js?v=20261209"></script>
+  <script src="../assets/js/products.js?v=20261209"></script>
+  <script src="../assets/js/animations.js?v=20261208j"></script>
+
+  <script>
+    (function () {
+      const CATEGORY_PAGE_MAP = {
+        'sambalpuri-sarees': 'sambalpuri-sarees.html',
+        'cotton-sarees': 'cotton-sarees.html',
+        'silk-sarees': 'silk-sarees.html',
+        'dress-sets': 'dress-sets.html',
+        'fabrics': 'fabrics.html',
+      };
+
+      function showSkeletons(container, count = 4) {
+        if (!container) return;
+        container.innerHTML = Array(count).fill(
+          '<div class="col-6 col-md-4 col-lg-3"><div class="skeleton" style="height:340px;border-radius:12px;"></div></div>'
+        ).join('');
+      }
+
+      function showEmptyState(container, title, subtitle, linkHref = 'shop.html', linkText = 'Browse All Products') {
+        if (!container) return;
+        container.innerHTML = `
+          <div class="col-12">
+            <div class="text-center py-5 px-3" style="background:rgba(246,239,230,0.45);border:1px dashed var(--color-beige-dark,#D8C8B4);border-radius:14px;">
+              <i class="bi bi-bag-heart" style="font-size:2rem;color:var(--color-gold,#C9A96E);"></i>
+              <h4 style="font-family:var(--font-heading);font-size:1.25rem;margin:0.75rem 0 0.35rem;">${title}</h4>
+              <p style="color:var(--color-text-muted);font-size:0.9rem;max-width:420px;margin:0 auto 1rem;">${subtitle}</p>
+              <a href="${linkHref}" class="btn btn-sm btn-outline">${linkText} <i class="bi bi-arrow-right ms-1"></i></a>
+            </div>
+          </div>`;
+      }
+
+      function showErrorState(container, message, retryFnName) {
+        if (!container) return;
+        container.innerHTML = `
+          <div class="col-12">
+            <div class="text-center py-4 px-3" style="background:#fff5f5;border:1px solid #f5c2c7;border-radius:14px;">
+              <i class="bi bi-exclamation-triangle" style="font-size:1.75rem;color:var(--color-brand-red,#B01C2E);"></i>
+              <p style="color:var(--color-text-primary);font-size:0.92rem;margin:0.5rem 0 0.9rem;">${message}</p>
+              <button type="button" class="btn btn-sm btn-primary" onclick="window.__storeRetry && window.__storeRetry('${retryFnName}')">
+                <i class="bi bi-arrow-clockwise me-1"></i> Retry
+              </button>
+            </div>
+          </div>`;
+      }
+
+      function renderProductsInto(container, products) {
+        if (!container) return;
+        // Merge into MEHER_PRODUCTS so Quick View finds them cleanly
+        if (Array.isArray(window.MEHER_PRODUCTS)) {
+          products.forEach(p => {
+            if (!window.MEHER_PRODUCTS.some(x => x.id == p.id)) window.MEHER_PRODUCTS.push(p);
+          });
+        }
+        container.innerHTML = products.map((p, i) =>
+          `<div class="col-6 col-md-4 col-lg-3">${renderProductCard(p, { animationDelay: i * 60 })}</div>`
+        ).join('');
+        container.querySelectorAll('[data-reveal]').forEach(el => el.classList.add('revealed'));
+        if (window.MeherWishlist) MeherWishlist.updateHeartButtons();
+      }
+
+      let activeSareeSlug = 'sambalpuri-sarees';
+      let activeDressFilter = 'all';
+      let cachedDressProducts = null;
+
+      async function loadCategoryCounts() {
+        try {
+          const res = await MeherAPI.categories.list();
+          if (res.ok && res.data?.success && Array.isArray(res.data.data?.categories)) {
+            res.data.data.categories.forEach(cat => {
+              const badge = document.querySelector(`[data-cat-count="${cat.slug}"]`);
+              if (badge) {
+                const count = parseInt(cat.product_count || 0, 10);
+                badge.textContent = `${count} Style${count !== 1 ? 's' : ''}`;
+              }
+            });
+          }
+        } catch { }
+      }
+
+      async function loadSareeCollection(slug) {
+        activeSareeSlug = slug;
+        const grid = document.getElementById('storeSareeGrid');
+        const link = document.getElementById('storeSareeCatLink');
+        if (link && CATEGORY_PAGE_MAP[slug]) link.href = CATEGORY_PAGE_MAP[slug];
+
+        showSkeletons(grid, 4);
+        try {
+          const res = await MeherAPI.products.list({ category: slug, per_page: 4 });
+          if (!res.ok || !res.data?.success) {
+            showErrorState(grid, 'Unable to load saree collection right now.', 'sarees');
+            return;
+          }
+          const products = res.data.data?.products || [];
+          if (!products.length) {
+            showEmptyState(grid, 'No Sarees Found', 'No active sarees are currently available in this collection.', CATEGORY_PAGE_MAP[slug] || 'sarees.html', 'Explore Sarees');
+            return;
+          }
+          renderProductsInto(grid, products);
+        } catch {
+          showErrorState(grid, 'Network error while loading saree collection.', 'sarees');
+        }
+      }
+
+      async function loadDressCollection(filter) {
+        activeDressFilter = filter;
+        const grid = document.getElementById('storeDressGrid');
+        showSkeletons(grid, 4);
+
+        try {
+          if (!cachedDressProducts) {
+            const res = await MeherAPI.products.list({ category: 'dress-sets', per_page: 12 });
+            if (!res.ok || !res.data?.success) {
+              showErrorState(grid, 'Unable to load dress collections right now.', 'dresses');
+              return;
+            }
+            cachedDressProducts = res.data.data?.products || [];
+
+            // Update cotton / silk dress count pills from live DB data
+            const cottonCount = cachedDressProducts.filter(p => (p.fabric || '').toLowerCase().includes('cotton')).length;
+            const silkCount = cachedDressProducts.filter(p => (p.fabric || '').toLowerCase().includes('silk')).length;
+            const cottonBadge = document.querySelector('[data-dress-count="cotton"]');
+            const silkBadge = document.querySelector('[data-dress-count="silk"]');
+            if (cottonBadge) cottonBadge.textContent = `${cottonCount} Style${cottonCount !== 1 ? 's' : ''}`;
+            if (silkBadge) silkBadge.textContent = `${silkCount} Style${silkCount !== 1 ? 's' : ''}`;
+          }
+
+          let list = cachedDressProducts;
+          if (filter === 'sambalpuri') {
+            list = cachedDressProducts.filter(p => `${p.name} ${p.description} ${p.weave_type}`.toLowerCase().includes('sambalpuri') || `${p.weave_type}`.toLowerCase().includes('ikat'));
+          } else if (filter === 'cotton') {
+            list = cachedDressProducts.filter(p => (p.fabric || '').toLowerCase().includes('cotton'));
+          } else if (filter === 'silk') {
+            list = cachedDressProducts.filter(p => (p.fabric || '').toLowerCase().includes('silk'));
+          }
+
+          if (!list.length) {
+            showEmptyState(grid, `No ${filter === 'all' ? '' : filter.charAt(0).toUpperCase() + filter.slice(1) + ' '}Dress Sets Available`, 'Check back soon for new handloom arrivals in this weave, or explore all dress sets.', 'dress-sets.html', 'View All Dress Sets');
+            return;
+          }
+          renderProductsInto(grid, list.slice(0, 4));
+        } catch {
+          showErrorState(grid, 'Network error while loading dress collections.', 'dresses');
+        }
+      }
+
+      async function loadFeaturedProducts() {
+        const grid = document.getElementById('storeFeaturedGrid');
+        showSkeletons(grid, 4);
+        try {
+          const res = await MeherAPI.products.featured();
+          if (!res.ok || !res.data?.success) {
+            showErrorState(grid, 'Unable to load featured products right now.', 'featured');
+            return;
+          }
+          const products = (res.data.data?.products || []).slice(0, 4);
+          if (!products.length) {
+            showEmptyState(grid, 'No Featured Products Yet', 'Explore our full handloom catalogue to discover all weaves.');
+            return;
+          }
+          renderProductsInto(grid, products);
+        } catch {
+          showErrorState(grid, 'Network error while loading featured products.', 'featured');
+        }
+      }
+
+      async function loadTrendingProducts() {
+        const grid = document.getElementById('storeTrendingGrid');
+        showSkeletons(grid, 4);
+        try {
+          const res = await MeherAPI.products.bestSellers();
+          if (!res.ok || !res.data?.success) {
+            showErrorState(grid, 'Unable to load trending products right now.', 'trending');
+            return;
+          }
+          const products = (res.data.data?.products || []).slice(0, 4);
+          if (!products.length) {
+            showEmptyState(grid, 'No Trending Products Yet', 'Explore our shop catalogue for all available weaves.');
+            return;
+          }
+          renderProductsInto(grid, products);
+        } catch {
+          showErrorState(grid, 'Network error while loading trending products.', 'trending');
+        }
+      }
+
+      window.__storeRetry = function (section) {
+        if (section === 'sarees') loadSareeCollection(activeSareeSlug);
+        else if (section === 'dresses') { cachedDressProducts = null; loadDressCollection(activeDressFilter); }
+        else if (section === 'featured') loadFeaturedProducts();
+        else if (section === 'trending') loadTrendingProducts();
+      };
+
+      document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('#storeSareeTabs [data-saree-cat]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('#storeSareeTabs .section-tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            loadSareeCollection(btn.dataset.sareeCat);
+          });
+        });
+
+        document.querySelectorAll('#storeDressTabs [data-dress-filter]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('#storeDressTabs .section-tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            loadDressCollection(btn.dataset.dressFilter);
+          });
+        });
+
+        loadCategoryCounts();
+        loadSareeCollection(activeSareeSlug);
+        loadDressCollection(activeDressFilter);
+        loadFeaturedProducts();
+        loadTrendingProducts();
+      });
+    })();
+  </script>
+</body>
+
+</html>

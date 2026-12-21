@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suggestions Management — Meher Handloom Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary-navy': '#17243A',
+            'on-primary-navy': '#FFFFFF',
+            'navy-hover': '#243147',
+            'navy-border': '#2A3952',
+            'navy-muted': '#9FABC7',
+            'main-background': '#F4F6FA',
+            'card-background': '#FFFFFF',
+            'surface-subtle': '#F9FAFB',
+            'primary-blue': '#3B82F6',
+            'primary-action': '#2563EB',
+            'on-primary-action': '#FFFFFF',
+            'accent-teal': '#16A085',
+            'main-text': '#1F2937',
+            'secondary-text': '#6B7280',
+            'muted-text': '#9CA3AF',
+            'border': '#E5E7EB',
+            'border-strong': '#D1D5DB',
+            'info-bg': '#EFF6FF',
+            'on-info-bg': '#1E40AF',
+            'success-bg': '#ECFDF5',
+            'on-success-bg': '#065F46',
+            'warning-bg': '#FFFBEB',
+            'on-warning-bg': '#92400E',
+            'error-bg': '#FEF2F2',
+            'on-error-bg': '#991B1B',
+            'neutral-bg': '#F3F4F6',
+            'on-neutral-bg': '#374151',
+            'chart-indigo': '#6366F1',
+            'chart-amber': '#F59E0B',
+            'chart-rose': '#EF4444',
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '8px',
+            'md': '10px',
+            'lg': '12px',
+            'full': '9999px',
+          },
+          spacing: {
+            'xs': '4px',
+            'sm': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '20px',
+            '2xl': '24px',
+            '3xl': '32px',
+          },
+          fontFamily: {
+            'headline': ['"Inter"', 'sans-serif'],
+            'title': ['"Inter"', 'sans-serif'],
+            'metric': ['"Inter"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+            'caption': ['"Inter"', 'sans-serif'],
+          },
+          fontSize: {
+            'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.02em', fontWeight: '700' }],
+            'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.015em', fontWeight: '600' }],
+            'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.01em', fontWeight: '600' }],
+            'metric-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.025em', fontWeight: '700' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+            'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+            'caption-xs': ['11px', { lineHeight: '16px', letterSpacing: '0.04em', fontWeight: '600' }],
+          },
+          transitionDuration: {
+            'state-change': '150ms',
+            'surface-enter': '320ms',
+            'chart-draw': '500ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+            'chart-draw': 'cubic-bezier(0.22, 1, 0.36, 1)',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideInRight {
+      from { transform: translateX(24px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes modalPop {
+      from { transform: scale(0.98) translateY(6px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    @keyframes shimmer {
+      0% { background-position: -400px 0; }
+      100% { background-position: 400px 0; }
+    }
+    .animate-section {
+      animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .delay-1 { animation-delay: 0.03s; }
+    .delay-2 { animation-delay: 0.07s; }
+    .delay-3 { animation-delay: 0.11s; }
+    .drawer-enter {
+      animation: slideInRight 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .modal-panel-enter {
+      animation: modalPop 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .skeleton-shimmer {
+      background: linear-gradient(90deg, #F3F4F6 25%, #E5E7EB 50%, #F3F4F6 75%);
+      background-size: 800px 100%;
+      animation: shimmer 1.4s infinite linear;
+    }
+    .kpi-card {
+      transition: transform 0.2s ease-out, box-shadow 0.2s ease-out, border-color 0.2s ease-out;
+    }
+    .kpi-card:hover {
+      transform: translateY(-2px);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-section,
+      .drawer-enter,
+      .modal-panel-enter,
+      .skeleton-shimmer,
+      .kpi-card {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-main-background text-main-text font-body">
+
+  <div class="min-h-screen flex bg-main-background">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-primary-navy/50 z-40 lg:hidden hidden transition-opacity" aria-hidden="true"></div>
+
+    <!-- Fixed Left Sidebar -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 min-h-screen bg-primary-navy text-on-primary-navy flex flex-col justify-between border-r border-navy-border transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
+      <div>
+        <!-- Brand Header with Exact Original Logo -->
+        <div class="px-xl py-lg border-b border-navy-border flex items-center justify-between gap-md">
+          <div class="flex flex-col items-start gap-xs">
+            <a href="index.html" class="inline-flex items-center bg-white/95 px-md py-xs rounded-lg shadow-sm">
+              <img src="../frontend/assets/images/logo/meher-handloom-logo.svg" alt="Meher Handloom" class="h-8 w-auto object-contain">
+            </a>
+            <span class="font-caption text-caption-xs uppercase text-navy-muted tracking-wider">Admin Console</span>
+          </div>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden p-xs rounded text-navy-muted hover:text-on-primary-navy hover:bg-navy-hover transition-colors">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Admin Navigation" class="px-md py-lg flex flex-col gap-xs">
+          <a href="index.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="products.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="package" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Products</span>
+          </a>
+
+          <a href="orders.html" class="flex items-center justify-between px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <span class="flex items-center gap-md">
+              <i data-lucide="shopping-bag" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span>Orders</span>
+            </span>
+            <span id="sidebar-pending-orders" class="hidden px-sm py-0.5 rounded-full bg-primary-action text-on-primary-action font-caption text-caption-xs tabular-nums">0</span>
+          </a>
+
+          <a href="customers.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="users" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Customers</span>
+          </a>
+
+          <a href="memberships.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="award" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Membership</span>
+          </a>
+
+          <a href="suggestions.html" aria-current="page" class="relative flex items-center gap-md px-md py-sm rounded bg-navy-hover text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <span class="absolute left-0 top-1.5 bottom-1.5 w-1 rounded-r bg-primary-blue" aria-hidden="true"></span>
+            <i data-lucide="message-square" class="w-4 h-4 text-primary-blue shrink-0" aria-hidden="true"></i>
+            <span>Suggestions</span>
+          </a>
+
+          <a href="banners.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="image" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Banners</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Account Actions -->
+      <div class="px-md py-lg border-t border-navy-border flex flex-col gap-xs">
+        <a href="profile.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+          <i data-lucide="user-cog" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span>Admin Profile</span>
+        </a>
+        <button type="button" data-logout-btn class="w-full flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change text-left">
+          <i data-lucide="log-out" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 lg:pl-64 flex flex-col min-w-0">
+      <!-- Top Navigation Bar -->
+      <header class="sticky top-0 z-30 bg-card-background border-b border-border px-lg sm:px-2xl py-md">
+        <div class="flex flex-wrap items-center justify-between gap-lg">
+          <div class="flex items-center gap-md">
+            <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border text-main-text hover:bg-surface-subtle transition-colors">
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+            <div>
+              <h1 class="font-headline text-headline-lg text-main-text">Suggestions Management</h1>
+              <p class="font-body text-body-sm text-secondary-text">Review customer feedback, suggestions and submitted requests.</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-md">
+            <!-- Global Search -->
+            <div class="relative hidden md:block w-64 xl:w-72">
+              <i data-lucide="search" class="w-4 h-4 text-secondary-text absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+              <input id="header-search" type="search" aria-label="Search suggestions" placeholder="Search customer, phone, location..." class="w-full pl-9 pr-md py-sm rounded bg-surface-subtle border border-border text-body-sm font-body text-main-text placeholder:text-secondary-text focus:outline-none focus:bg-card-background focus:border-primary-blue focus:ring-1 focus:ring-primary-blue transition-colors">
+            </div>
+
+            <!-- Notification Bell -->
+            <div class="relative">
+              <button id="notif-btn" type="button" aria-label="Notifications" aria-expanded="false" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-card-background text-secondary-text border border-border hover:bg-surface-subtle hover:text-main-text transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+                <i data-lucide="bell" class="w-4 h-4"></i>
+                <span id="notif-dot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary-blue ring-2 ring-card-background"></span>
+              </button>
+
+              <div id="notif-menu" hidden class="absolute right-0 mt-sm w-80 bg-card-background border border-border rounded-lg shadow-lg z-40 py-sm">
+                <div class="px-lg py-sm border-b border-border flex items-center justify-between">
+                  <span class="font-title text-title-md text-main-text">Notifications</span>
+                  <span id="notif-count-label" class="font-label text-label-sm text-primary-action">0 alerts</span>
+                </div>
+                <div id="notif-list" class="divide-y divide-border max-h-72 overflow-y-auto">
+                  <div class="px-lg py-md text-body-sm text-secondary-text">Loading alerts...</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Admin Profile Dropdown -->
+            <div class="relative">
+              <button id="profile-btn" type="button" aria-expanded="false" class="flex items-center gap-sm pl-xs pr-sm py-xs rounded border border-transparent hover:bg-surface-subtle hover:border-border transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+                <div id="admin-avatar-initials" class="w-8 h-8 rounded-full bg-primary-navy text-on-primary-navy flex items-center justify-center font-label text-label-sm font-semibold border border-border">A</div>
+                <div class="hidden sm:flex flex-col items-start text-left">
+                  <span id="admin-display-name" class="font-label text-label-md text-main-text leading-tight">Admin</span>
+                  <span id="admin-display-role" class="font-label text-label-sm text-secondary-text leading-tight">Administrator</span>
+                </div>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-secondary-text hidden sm:block" aria-hidden="true"></i>
+              </button>
+
+              <div id="profile-menu" hidden class="absolute right-0 mt-sm w-48 bg-card-background border border-border rounded-lg shadow-lg z-40 py-xs">
+                <a href="profile.html" class="flex items-center gap-sm px-lg py-sm text-body-sm font-body text-main-text hover:bg-surface-subtle transition-colors">
+                  <i data-lucide="user-cog" class="w-4 h-4 text-secondary-text" aria-hidden="true"></i>
+                  <span>Admin Profile</span>
+                </a>
+                <div class="my-xs border-t border-border"></div>
+                <button type="button" data-logout-btn class="w-full flex items-center gap-sm px-lg py-sm text-body-sm font-body text-on-error-bg hover:bg-error-bg transition-colors text-left">
+                  <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+                  <span>Logout</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-lg sm:p-2xl flex flex-col gap-xl max-w-[1440px] w-full mx-auto">
+
+        <!-- Page Action Bar -->
+        <section aria-label="Suggestions Actions" class="animate-section delay-1 flex flex-wrap items-center justify-between gap-md">
+          <div class="flex flex-wrap items-center gap-sm">
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded bg-card-background border border-border font-label text-label-sm text-secondary-text tabular-nums">
+              <i data-lucide="message-square" class="w-3.5 h-3.5 text-primary-blue" aria-hidden="true"></i>
+              <span>Customer Feedback • Website Submissions</span>
+            </span>
+          </div>
+          <div class="flex flex-wrap items-center gap-sm">
+            <button id="refresh-btn" type="button" class="inline-flex items-center justify-center gap-sm px-md py-sm rounded bg-card-background text-main-text border border-border font-label text-label-md hover:bg-surface-subtle hover:border-border-strong active:scale-[0.99] transition-all duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue whitespace-nowrap">
+              <i id="refresh-icon" data-lucide="refresh-cw" class="w-4 h-4 text-secondary-text" aria-hidden="true"></i>
+              <span>Refresh</span>
+            </button>
+
+            <button id="export-btn" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-primary-action text-on-primary-action font-label text-label-md hover:opacity-90 active:scale-[0.99] transition-all duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue focus-visible:ring-offset-2 whitespace-nowrap">
+              <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Export Suggestions</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Overview KPI Cards -->
+        <section aria-label="Suggestions Overview" class="animate-section delay-2 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-lg items-stretch">
+          <!-- KPI 1: Total Suggestions -->
+          <article class="kpi-card h-full bg-card-background border border-border rounded-lg p-lg shadow-sm hover:border-border-strong hover:shadow-md flex flex-col justify-between gap-md">
+            <div class="flex items-center justify-between gap-md">
+              <span class="font-label text-label-md text-secondary-text">Total Suggestions</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-info-bg text-primary-action shrink-0">
+                <i data-lucide="message-square" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </div>
+            <div class="flex items-end justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <p id="kpi-total" class="font-metric text-metric-lg text-main-text tabular-nums">0</p>
+                <div class="flex items-center gap-xs flex-wrap">
+                  <span id="kpi-month-badge" class="inline-flex items-center gap-xs px-xs py-0.5 rounded bg-success-bg text-on-success-bg font-label text-label-sm tabular-nums whitespace-nowrap">
+                    <i data-lucide="trending-up" class="w-3 h-3" aria-hidden="true"></i>
+                    <span id="kpi-month-count">+0</span>
+                  </span>
+                  <span class="font-label text-label-sm text-secondary-text">this month</span>
+                </div>
+              </div>
+              <svg viewBox="0 0 64 28" class="w-14 h-7 shrink-0" aria-hidden="true">
+                <path d="M2 22 L14 19 L26 17 L38 14 L50 10 L62 6" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </article>
+
+          <!-- KPI 2: New Suggestions -->
+          <article class="kpi-card h-full bg-card-background border border-border rounded-lg p-lg shadow-sm hover:border-border-strong hover:shadow-md flex flex-col justify-between gap-md">
+            <div class="flex items-center justify-between gap-md">
+              <span class="font-label text-label-md text-secondary-text">New Suggestions</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-info-bg text-on-info-bg shrink-0">
+                <i data-lucide="inbox" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </div>
+            <div class="flex items-end justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <p id="kpi-new" class="font-metric text-metric-lg text-main-text tabular-nums">0</p>
+                <div class="flex items-center gap-xs flex-wrap">
+                  <span class="inline-flex items-center gap-xs px-xs py-0.5 rounded bg-info-bg text-on-info-bg font-label text-label-sm tabular-nums whitespace-nowrap">
+                    <span>Needs review</span>
+                  </span>
+                  <span class="font-label text-label-sm text-secondary-text">unread queue</span>
+                </div>
+              </div>
+              <svg viewBox="0 0 64 28" class="w-14 h-7 shrink-0" aria-hidden="true">
+                <path d="M2 18 L14 16 L26 19 L38 13 L50 14 L62 10" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </article>
+
+          <!-- KPI 3: Under Review -->
+          <article class="kpi-card h-full bg-card-background border border-border rounded-lg p-lg shadow-sm hover:border-border-strong hover:shadow-md flex flex-col justify-between gap-md">
+            <div class="flex items-center justify-between gap-md">
+              <span class="font-label text-label-md text-secondary-text">Under Review</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-warning-bg text-on-warning-bg shrink-0">
+                <i data-lucide="clock" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </div>
+            <div class="flex items-end justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <p id="kpi-reviewed" class="font-metric text-metric-lg text-main-text tabular-nums">0</p>
+                <div class="flex items-center gap-xs flex-wrap">
+                  <span class="inline-flex items-center gap-xs px-xs py-0.5 rounded bg-warning-bg text-on-warning-bg font-label text-label-sm tabular-nums whitespace-nowrap">
+                    <span>In progress</span>
+                  </span>
+                  <span class="font-label text-label-sm text-secondary-text">with team</span>
+                </div>
+              </div>
+              <svg viewBox="0 0 64 28" class="w-14 h-7 shrink-0" aria-hidden="true">
+                <path d="M2 16 L14 18 L26 15 L38 14 L50 16 L62 13" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </article>
+
+          <!-- KPI 4: Resolved Suggestions -->
+          <article class="kpi-card h-full bg-card-background border border-border rounded-lg p-lg shadow-sm hover:border-border-strong hover:shadow-md flex flex-col justify-between gap-md">
+            <div class="flex items-center justify-between gap-md">
+              <span class="font-label text-label-md text-secondary-text">Resolved Suggestions</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-success-bg text-on-success-bg shrink-0">
+                <i data-lucide="check-circle-2" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </div>
+            <div class="flex items-end justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <p id="kpi-resolved" class="font-metric text-metric-lg text-main-text tabular-nums">0</p>
+                <div class="flex items-center gap-xs flex-wrap">
+                  <span class="inline-flex items-center gap-xs px-xs py-0.5 rounded bg-success-bg text-on-success-bg font-label text-label-sm tabular-nums whitespace-nowrap">
+                    <i data-lucide="trending-up" class="w-3 h-3" aria-hidden="true"></i>
+                    <span id="kpi-resolved-rate">0%</span>
+                  </span>
+                  <span class="font-label text-label-sm text-secondary-text">resolved rate</span>
+                </div>
+              </div>
+              <svg viewBox="0 0 64 28" class="w-14 h-7 shrink-0" aria-hidden="true">
+                <path d="M2 22 L14 19 L26 16 L38 12 L50 8 L62 5" fill="none" stroke="#16A085" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </article>
+        </section>
+
+        <!-- Suggestions Table & Filters Container -->
+        <section aria-label="Customer Suggestions" class="animate-section delay-3 bg-card-background border border-border rounded-lg shadow-sm flex flex-col">
+
+          <!-- Search & Filters Toolbar -->
+          <div class="p-lg border-b border-border flex flex-col gap-md">
+            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-md">
+              <!-- Search by Name, Phone, or Location -->
+              <div class="relative flex-1 max-w-md">
+                <i data-lucide="search" class="w-4 h-4 text-secondary-text absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+                <input id="suggestion-search" type="search" aria-label="Search by Customer Name, Phone Number or Location" placeholder="Search by customer name, phone or location..." class="w-full pl-9 pr-md py-sm rounded bg-surface-subtle border border-border text-body-sm font-body text-main-text placeholder:text-secondary-text focus:outline-none focus:bg-card-background focus:border-primary-blue focus:ring-1 focus:ring-primary-blue transition-colors">
+              </div>
+
+              <!-- Filter Dropdowns -->
+              <div class="flex flex-wrap items-center gap-sm">
+                <select id="filter-status" aria-label="Filter by suggestion status" class="pl-md pr-2xl py-sm rounded bg-card-background border border-border font-label text-label-sm text-main-text focus:outline-none focus:border-primary-blue focus-visible:ring-2 focus-visible:ring-primary-blue transition-colors">
+                  <option value="all">Status: All</option>
+                  <option value="new">New</option>
+                  <option value="reviewed">Under Review</option>
+                  <option value="actioned">Resolved</option>
+                </select>
+
+                <select id="filter-location" aria-label="Filter by location" class="pl-md pr-2xl py-sm rounded bg-card-background border border-border font-label text-label-sm text-main-text focus:outline-none focus:border-primary-blue focus-visible:ring-2 focus-visible:ring-primary-blue transition-colors">
+                  <option value="all">Location: All</option>
+                </select>
+
+                <select id="filter-date" aria-label="Filter by submission date" class="pl-md pr-2xl py-sm rounded bg-card-background border border-border font-label text-label-sm text-main-text focus:outline-none focus:border-primary-blue focus-visible:ring-2 focus-visible:ring-primary-blue transition-colors">
+                  <option value="all">Date: All</option>
+                  <option value="today">Today</option>
+                  <option value="7days">Last 7 Days</option>
+                  <option value="month">This Month</option>
+                </select>
+
+                <select id="sort-suggestions" aria-label="Sort suggestions" class="pl-md pr-2xl py-sm rounded bg-card-background border border-border font-label text-label-sm text-main-text focus:outline-none focus:border-primary-blue focus-visible:ring-2 focus-visible:ring-primary-blue transition-colors">
+                  <option value="newest">Sort: Newest</option>
+                  <option value="oldest">Sort: Oldest</option>
+                </select>
+
+                <button id="clear-filters-btn" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded bg-surface-subtle border border-border font-label text-label-sm text-secondary-text hover:text-main-text hover:border-border-strong transition-colors whitespace-nowrap">
+                  <i data-lucide="rotate-ccw" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  <span>Clear Filters</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Loading Skeletons -->
+          <div id="loading-skeleton" class="p-lg flex flex-col gap-md" aria-busy="true" aria-label="Loading suggestions">
+            <div class="flex items-center gap-lg py-sm border-b border-border">
+              <div class="h-4 w-32 rounded skeleton-shimmer"></div>
+              <div class="flex-1 h-4 rounded skeleton-shimmer"></div>
+              <div class="h-4 w-24 rounded skeleton-shimmer"></div>
+              <div class="h-6 w-20 rounded-full skeleton-shimmer"></div>
+            </div>
+            <div class="flex items-center gap-lg py-sm border-b border-border">
+              <div class="h-4 w-32 rounded skeleton-shimmer"></div>
+              <div class="flex-1 h-4 rounded skeleton-shimmer"></div>
+              <div class="h-4 w-24 rounded skeleton-shimmer"></div>
+              <div class="h-6 w-20 rounded-full skeleton-shimmer"></div>
+            </div>
+            <div class="flex items-center gap-lg py-sm">
+              <div class="h-4 w-32 rounded skeleton-shimmer"></div>
+              <div class="flex-1 h-4 rounded skeleton-shimmer"></div>
+              <div class="h-4 w-24 rounded skeleton-shimmer"></div>
+              <div class="h-6 w-20 rounded-full skeleton-shimmer"></div>
+            </div>
+          </div>
+
+          <!-- Empty State -->
+          <div id="empty-state" hidden class="p-3xl flex flex-col items-center justify-center text-center gap-md">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-subtle border border-border text-secondary-text">
+              <i data-lucide="message-square-off" class="w-6 h-6" aria-hidden="true"></i>
+            </span>
+            <div class="flex flex-col gap-xs max-w-sm">
+              <h2 class="font-title text-title-md text-main-text">No suggestions found</h2>
+              <p class="font-body text-body-sm text-secondary-text">Try adjusting your search query, location, or status filter to view customer feedback.</p>
+            </div>
+            <button id="empty-reset-btn" type="button" class="inline-flex items-center gap-sm px-lg py-sm rounded bg-primary-action text-on-primary-action font-label text-label-md hover:opacity-90 transition-opacity">
+              <i data-lucide="rotate-ccw" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Clear Filters</span>
+            </button>
+          </div>
+
+          <!-- Error State -->
+          <div id="error-state" hidden class="p-3xl flex flex-col items-center justify-center text-center gap-md">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-error-bg text-on-error-bg">
+              <i data-lucide="alert-triangle" class="w-6 h-6" aria-hidden="true"></i>
+            </span>
+            <div class="flex flex-col gap-xs max-w-sm">
+              <h2 class="font-title text-title-md text-main-text">Unable to load suggestions</h2>
+              <p id="error-state-msg" class="font-body text-body-sm text-secondary-text">A temporary connection issue interrupted syncing customer suggestions. Please retry.</p>
+            </div>
+            <button id="retry-btn" type="button" class="inline-flex items-center gap-sm px-lg py-sm rounded bg-primary-action text-on-primary-action font-label text-label-md hover:opacity-90 transition-opacity">
+              <i data-lucide="refresh-cw" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Retry Sync</span>
+            </button>
+          </div>
+
+          <!-- Suggestions Data Table -->
+          <div id="table-container" hidden class="w-full overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-subtle border-b border-border">
+                  <th scope="col" class="pl-lg pr-sm py-md font-caption text-caption-xs uppercase text-secondary-text">Customer Name</th>
+                  <th scope="col" class="px-sm py-md font-caption text-caption-xs uppercase text-secondary-text">Phone Number</th>
+                  <th scope="col" class="px-sm py-md font-caption text-caption-xs uppercase text-secondary-text">Location</th>
+                  <th scope="col" class="px-sm py-md font-caption text-caption-xs uppercase text-secondary-text">Suggestion Preview</th>
+                  <th scope="col" class="px-sm py-md font-caption text-caption-xs uppercase text-secondary-text">Attachment</th>
+                  <th scope="col" class="px-sm py-md font-caption text-caption-xs uppercase text-secondary-text">Submitted</th>
+                  <th scope="col" class="px-sm py-md font-caption text-caption-xs uppercase text-secondary-text">Status</th>
+                  <th scope="col" class="pl-sm pr-lg py-md font-caption text-caption-xs uppercase text-secondary-text text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="suggestions-tbody" class="divide-y divide-border"></tbody>
+            </table>
+          </div>
+
+          <!-- Pagination Footer -->
+          <div id="pagination-bar" class="px-lg py-md border-t border-border flex flex-wrap items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <span id="pagination-summary" class="font-body text-body-sm text-secondary-text tabular-nums">Showing 0 of 0 suggestions</span>
+              <div class="flex items-center gap-xs">
+                <label for="items-per-page" class="font-body text-body-sm text-secondary-text">Rows:</label>
+                <select id="items-per-page" class="pl-sm pr-xl py-xs rounded bg-card-background border border-border font-label text-label-sm text-main-text tabular-nums focus:outline-none focus:border-primary-blue focus-visible:ring-2 focus-visible:ring-primary-blue">
+                  <option value="6">6</option>
+                  <option value="12" selected>12</option>
+                  <option value="24">24</option>
+                </select>
+              </div>
+            </div>
+
+            <nav id="pagination-nav" aria-label="Pagination" class="flex items-center gap-xs"></nav>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Suggestion Details Slide-Over Panel -->
+  <div id="suggestion-drawer" hidden class="fixed inset-0 z-50 flex justify-end bg-primary-navy/50" role="dialog" aria-modal="true" aria-labelledby="drawer-customer-name">
+    <div class="drawer-enter bg-card-background border-l border-border w-full max-w-xl h-full flex flex-col shadow-xl overflow-hidden">
+      <div class="px-xl py-lg border-b border-border flex items-center justify-between gap-md">
+        <div>
+          <div class="flex items-center gap-sm flex-wrap">
+            <h2 id="drawer-customer-name" class="font-headline text-headline-md text-main-text">—</h2>
+            <span id="drawer-status-badge" class="inline-flex items-center px-sm py-0.5 rounded-full bg-info-bg text-on-info-bg font-label text-label-sm">New</span>
+          </div>
+          <p id="drawer-date" class="font-body text-body-sm text-secondary-text tabular-nums">—</p>
+        </div>
+        <button id="close-drawer-btn" type="button" aria-label="Close suggestion details" class="inline-flex items-center justify-center w-8 h-8 rounded text-secondary-text hover:bg-surface-subtle hover:text-main-text transition-colors">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="p-xl overflow-y-auto flex-1 flex flex-col gap-xl">
+        <!-- Customer Information -->
+        <div class="p-lg rounded-lg bg-surface-subtle border border-border flex flex-col gap-xs">
+          <span class="font-caption text-caption-xs uppercase text-secondary-text">Customer Information</span>
+          <p id="drawer-phone" class="font-body text-body-sm text-main-text tabular-nums">—</p>
+          <p id="drawer-location" class="font-body text-body-sm text-secondary-text">—</p>
+        </div>
+
+        <!-- Complete Suggestion Message -->
+        <div class="p-lg rounded-lg border border-border flex flex-col gap-sm">
+          <span class="font-caption text-caption-xs uppercase text-secondary-text">Submitted Suggestion</span>
+          <p id="drawer-message" class="font-body text-body-md text-main-text whitespace-pre-wrap break-words">—</p>
+        </div>
+
+        <!-- Attachment Section -->
+        <div class="p-lg rounded-lg border border-border flex flex-col gap-md">
+          <div class="flex items-center justify-between">
+            <span class="font-caption text-caption-xs uppercase text-secondary-text">Attachment</span>
+            <button id="preview-attachment-btn" type="button" class="inline-flex items-center gap-xs font-label text-label-sm text-primary-action hover:underline">
+              <i data-lucide="maximize-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span>Preview Larger</span>
+            </button>
+          </div>
+          <div id="attachment-image-box" class="flex items-center gap-md">
+            <img id="drawer-attachment-img" src="" alt="Customer attachment" class="w-24 h-24 rounded-lg object-cover border border-border bg-surface-subtle">
+            <div class="flex flex-col gap-xs min-w-0">
+              <p id="drawer-attachment-name" class="font-label text-label-md text-main-text truncate">—</p>
+              <p class="font-body text-body-sm text-secondary-text">Uploaded reference image</p>
+            </div>
+          </div>
+          <div id="attachment-empty-box" hidden class="py-md px-md text-center rounded bg-surface-subtle border border-border">
+            <p class="font-body text-body-sm text-secondary-text">No image attachment was submitted with this suggestion.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drawer Footer -->
+      <div class="px-xl py-md border-t border-border bg-surface-subtle flex flex-wrap items-center justify-end gap-sm">
+        <button id="drawer-reopen-btn" type="button" hidden class="px-md py-sm rounded border border-border bg-card-background text-main-text font-label text-label-md hover:bg-surface-subtle transition-colors">
+          <span>Reopen Suggestion</span>
+        </button>
+        <button id="drawer-review-btn" type="button" class="px-md py-sm rounded border border-border bg-card-background text-main-text font-label text-label-md hover:bg-surface-subtle transition-colors">
+          <span>Mark Under Review</span>
+        </button>
+        <button id="drawer-resolve-btn" type="button" class="px-lg py-sm rounded bg-primary-action text-on-primary-action font-label text-label-md hover:opacity-90 transition-opacity">
+          <span>Mark Resolved</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Attachment Preview Modal -->
+  <div id="attachment-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-lg bg-primary-navy/70" role="dialog" aria-modal="true" aria-labelledby="attachment-modal-title">
+    <div class="modal-panel-enter bg-card-background border border-border rounded-lg shadow-xl w-full max-w-lg overflow-hidden">
+      <div class="px-xl py-md border-b border-border flex items-center justify-between gap-md">
+        <h2 id="attachment-modal-title" class="font-title text-title-md text-main-text">Attachment Preview</h2>
+        <button id="close-attachment-btn" type="button" aria-label="Close preview" class="inline-flex items-center justify-center w-8 h-8 rounded text-secondary-text hover:bg-surface-subtle hover:text-main-text transition-colors">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="p-xl bg-surface-subtle flex items-center justify-center">
+        <img id="modal-attachment-img" src="" alt="Full attachment preview" class="max-h-[60vh] w-auto rounded-lg border border-border object-contain">
+      </div>
+    </div>
+  </div>
+
+  <!-- Status Confirmation Modal -->
+  <div id="confirm-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-lg bg-primary-navy/50" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="modal-panel-enter bg-card-background border border-border rounded-lg shadow-xl w-full max-w-md overflow-hidden">
+      <div class="p-xl flex items-start gap-md">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-warning-bg text-on-warning-bg shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5" aria-hidden="true"></i>
+        </span>
+        <div class="flex flex-col gap-xs">
+          <h2 id="confirm-modal-title" class="font-title text-title-md text-main-text">Confirm Action?</h2>
+          <p id="confirm-modal-desc" class="font-body text-body-sm text-secondary-text">Confirm updating this customer suggestion.</p>
+        </div>
+      </div>
+      <div class="px-xl py-md border-t border-border bg-surface-subtle flex items-center justify-end gap-sm">
+        <button id="cancel-confirm-btn" type="button" class="px-lg py-sm rounded bg-card-background border border-border text-main-text font-label text-label-md hover:bg-surface-subtle transition-colors">
+          <span>Cancel</span>
+        </button>
+        <button id="accept-confirm-btn" type="button" class="px-lg py-sm rounded bg-primary-action text-on-primary-action font-label text-label-md hover:opacity-90 transition-opacity">
+          <span>Confirm</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Action Toast -->
+  <div id="toast" hidden class="fixed bottom-6 right-6 z-50 px-lg py-md rounded-lg bg-primary-navy text-on-primary-navy shadow-lg border border-navy-border flex items-center gap-sm">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-accent-teal shrink-0" aria-hidden="true"></i>
+    <span id="toast-message" class="font-label text-label-md">Suggestion updated</span>
+  </div>
+
+  <script src="assets/js/admin-api.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (window.lucide) lucide.createIcons();
+
+      // 1. Auth Guard
+      const meRes = await MeherAdminAPI.auth.me();
+      if (!meRes.ok || !meRes.data || !meRes.data.success || !meRes.data.data?.admin) {
+        window.location.href = 'login.html';
+        return;
+      }
+      const admin = meRes.data.data.admin;
+      document.querySelectorAll('[data-logout-btn]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          await MeherAdminAPI.auth.logout();
+          window.location.href = 'login.html';
+        });
+      });
+
+      const adminNameEl = document.getElementById('admin-display-name');
+      const adminRoleEl = document.getElementById('admin-display-role');
+      const adminAvatarEl = document.getElementById('admin-avatar-initials');
+      if (adminNameEl) adminNameEl.textContent = admin.name || admin.email || 'Admin';
+      if (adminRoleEl) adminRoleEl.textContent = (admin.role || 'admin').replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+      if (adminAvatarEl) {
+        const initials = (admin.name || admin.email || 'A').split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+        adminAvatarEl.textContent = initials || 'A';
+      }
+
+      // 2. Sidebar Mobile Drawer
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openSidebarBtn = document.getElementById('open-sidebar-btn');
+      const closeSidebarBtn = document.getElementById('close-sidebar-btn');
+      const toggleSidebar = (open) => {
+        if (!sidebar || !backdrop) return;
+        sidebar.classList.toggle('-translate-x-full', !open);
+        backdrop.classList.toggle('hidden', !open);
+      };
+      if (openSidebarBtn) openSidebarBtn.addEventListener('click', () => toggleSidebar(true));
+      if (closeSidebarBtn) closeSidebarBtn.addEventListener('click', () => toggleSidebar(false));
+      if (backdrop) backdrop.addEventListener('click', () => toggleSidebar(false));
+
+      // 3. Header Dropdowns (Notifications & Profile)
+      const notifBtn = document.getElementById('notif-btn');
+      const notifMenu = document.getElementById('notif-menu');
+      const profileBtn = document.getElementById('profile-btn');
+      const profileMenu = document.getElementById('profile-menu');
+
+      const closeHeaderMenus = () => {
+        if (notifMenu) notifMenu.hidden = true;
+        if (notifBtn) notifBtn.setAttribute('aria-expanded', 'false');
+        if (profileMenu) profileMenu.hidden = true;
+        if (profileBtn) profileBtn.setAttribute('aria-expanded', 'false');
+      };
+
+      if (notifBtn && notifMenu) {
+        notifBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const willOpen = notifMenu.hidden;
+          closeHeaderMenus();
+          notifMenu.hidden = !willOpen;
+          notifBtn.setAttribute('aria-expanded', String(willOpen));
+        });
+      }
+      if (profileBtn && profileMenu) {
+        profileBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const willOpen = profileMenu.hidden;
+          closeHeaderMenus();
+          profileMenu.hidden = !willOpen;
+          profileBtn.setAttribute('aria-expanded', String(willOpen));
+        });
+      }
+
+      // 4. Toast Helper
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      let toastTimer;
+      const showToast = (msg) => {
+        if (!toast || !toastMsg) return;
+        toastMsg.textContent = msg;
+        toast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toast.hidden = true; }, 3200);
+      };
+
+      // 5. Status & Date Helpers
+      const STATUS_META = {
+        new:      { label: 'New',          badgeClass: 'bg-info-bg text-on-info-bg' },
+        reviewed: { label: 'Under Review', badgeClass: 'bg-warning-bg text-on-warning-bg' },
+        actioned: { label: 'Resolved',     badgeClass: 'bg-success-bg text-on-success-bg' },
+      };
+
+      const parseDate = (ts) => {
+        if (!ts) return null;
+        const iso = String(ts).replace(' ', 'T');
+        const d = new Date(iso);
+        return Number.isNaN(d.getTime()) ? null : d;
+      };
+
+      const formatShortDate = (ts) => {
+        const d = parseDate(ts);
+        if (!d) return '—';
+        return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+      };
+
+      const formatFullDate = (ts) => {
+        const d = parseDate(ts);
+        if (!d) return '—';
+        const dateStr = d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+        const timeStr = d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+        return `${dateStr} • ${timeStr}`;
+      };
+
+      const safeAttachmentUrl = (imagePath) => {
+        if (!imagePath) return '';
+        const cleaned = String(imagePath).replace(/^\/+/, '');
+        if (cleaned.includes('..')) return '';
+        if (cleaned.startsWith('uploads/')) return `../backend/${cleaned}`;
+        return `../backend/uploads/${cleaned}`;
+      };
+
+      // 6. State
+      let allSuggestions = [];
+      let filteredSuggestions = [];
+      let currentPage = 1;
+      let activeSuggestionId = null;
+      let pendingAction = null;
+
+      // DOM Refs
+      const headerSearch = document.getElementById('header-search');
+      const searchInput = document.getElementById('suggestion-search');
+      const filterStatus = document.getElementById('filter-status');
+      const filterLocation = document.getElementById('filter-location');
+      const filterDate = document.getElementById('filter-date');
+      const sortSelect = document.getElementById('sort-suggestions');
+      const clearFiltersBtn = document.getElementById('clear-filters-btn');
+      const emptyResetBtn = document.getElementById('empty-reset-btn');
+      const retryBtn = document.getElementById('retry-btn');
+      const refreshBtn = document.getElementById('refresh-btn');
+      const refreshIcon = document.getElementById('refresh-icon');
+      const exportBtn = document.getElementById('export-btn');
+
+      const loadingSkeleton = document.getElementById('loading-skeleton');
+      const emptyState = document.getElementById('empty-state');
+      const errorState = document.getElementById('error-state');
+      const errorStateMsg = document.getElementById('error-state-msg');
+      const tableContainer = document.getElementById('table-container');
+      const tbody = document.getElementById('suggestions-tbody');
+      const paginationBar = document.getElementById('pagination-bar');
+      const paginationSummary = document.getElementById('pagination-summary');
+      const paginationNav = document.getElementById('pagination-nav');
+      const itemsPerPageSelect = document.getElementById('items-per-page');
+
+      // KPI Refs
+      const kpiTotal = document.getElementById('kpi-total');
+      const kpiMonthCount = document.getElementById('kpi-month-count');
+      const kpiNew = document.getElementById('kpi-new');
+      const kpiReviewed = document.getElementById('kpi-reviewed');
+      const kpiResolved = document.getElementById('kpi-resolved');
+      const kpiResolvedRate = document.getElementById('kpi-resolved-rate');
+
+      // Drawer & Modal Refs
+      const drawer = document.getElementById('suggestion-drawer');
+      const closeDrawerBtn = document.getElementById('close-drawer-btn');
+      const drawerName = document.getElementById('drawer-customer-name');
+      const drawerStatusBadge = document.getElementById('drawer-status-badge');
+      const drawerDate = document.getElementById('drawer-date');
+      const drawerPhone = document.getElementById('drawer-phone');
+      const drawerLocation = document.getElementById('drawer-location');
+      const drawerMessage = document.getElementById('drawer-message');
+      const previewAttachmentBtn = document.getElementById('preview-attachment-btn');
+      const attachmentImageBox = document.getElementById('attachment-image-box');
+      const attachmentEmptyBox = document.getElementById('attachment-empty-box');
+      const drawerAttachmentImg = document.getElementById('drawer-attachment-img');
+      const drawerAttachmentName = document.getElementById('drawer-attachment-name');
+      const drawerReopenBtn = document.getElementById('drawer-reopen-btn');
+      const drawerReviewBtn = document.getElementById('drawer-review-btn');
+      const drawerResolveBtn = document.getElementById('drawer-resolve-btn');
+
+      const attachmentModal = document.getElementById('attachment-modal');
+      const closeAttachmentBtn = document.getElementById('close-attachment-btn');
+      const modalAttachmentImg = document.getElementById('modal-attachment-img');
+
+      const confirmModal = document.getElementById('confirm-modal');
+      const confirmModalTitle = document.getElementById('confirm-modal-title');
+      const confirmModalDesc = document.getElementById('confirm-modal-desc');
+      const cancelConfirmBtn = document.getElementById('cancel-confirm-btn');
+      const acceptConfirmBtn = document.getElementById('accept-confirm-btn');
+
+      // 7. Load Sidebar Badge & Header Alerts
+      const loadHeaderAlerts = async () => {
+        try {
+          const res = await MeherAdminAPI.dashboard.overview();
+          const data = (res.ok && res.data?.success) ? (res.data.data || {}) : {};
+          const kpis = data.kpis || {};
+          const pendingOrders = Number(kpis.pending_orders || 0);
+          const lowStock = Array.isArray(data.low_stock) ? data.low_stock : [];
+          const recentSuggestions = Array.isArray(data.recent_suggestions) ? data.recent_suggestions : [];
+
+          const badge = document.getElementById('sidebar-pending-orders');
+          if (badge) {
+            badge.textContent = String(pendingOrders);
+            badge.classList.toggle('hidden', pendingOrders <= 0);
+          }
+
+          const alerts = [];
+          if (pendingOrders > 0) {
+            alerts.push({
+              href: 'orders.html',
+              title: `${pendingOrders} pending order${pendingOrders === 1 ? '' : 's'}`,
+              sub: 'Requires fulfillment attention',
+            });
+          }
+          if (lowStock.length > 0) {
+            alerts.push({
+              href: 'products.html',
+              title: `${lowStock.length} low-stock product${lowStock.length === 1 ? '' : 's'}`,
+              sub: lowStock[0].name ? `Includes ${lowStock[0].name}` : 'Inventory alert',
+            });
+          }
+          const unreadSug = recentSuggestions.filter((s) => s.status === 'new').length;
+          if (unreadSug > 0) {
+            alerts.push({
+              href: 'suggestions.html',
+              title: `${unreadSug} new customer suggestion${unreadSug === 1 ? '' : 's'}`,
+              sub: 'Waiting for admin review',
+            });
+          }
+
+          const notifDot = document.getElementById('notif-dot');
+          const notifCountLabel = document.getElementById('notif-count-label');
+          const notifList = document.getElementById('notif-list');
+          if (notifDot) notifDot.classList.toggle('hidden', alerts.length === 0);
+          if (notifCountLabel) notifCountLabel.textContent = `${alerts.length} alert${alerts.length === 1 ? '' : 's'}`;
+          if (notifList) {
+            notifList.innerHTML = alerts.length
+              ? alerts.map((a) => `
+                <a href="${a.href}" class="block px-lg py-md hover:bg-surface-subtle transition-colors">
+                  <p class="font-label text-label-md text-main-text">${AdminUI.esc(a.title)}</p>
+                  <p class="font-body text-body-sm text-secondary-text">${AdminUI.esc(a.sub)}</p>
+                </a>
+              `).join('')
+              : '<div class="px-lg py-md text-body-sm text-secondary-text">All caught up — no active alerts.</div>';
+          }
+        } catch {
+          // Non-blocking header alerts
+        }
+      };
+
+      // 8. KPI Counter Animation
+      const animateCount = (el, target, suffix = '') => {
+        if (!el) return;
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced) {
+          el.textContent = `${target}${suffix}`;
+          return;
+        }
+        const start = 0;
+        const duration = 420;
+        const startTime = performance.now();
+        const step = (now) => {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const val = Math.round(start + (target - start) * eased);
+          el.textContent = `${val}${suffix}`;
+          if (progress < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      };
+
+      const updateKPIs = () => {
+        const now = new Date();
+        const thisMonth = now.getMonth();
+        const thisYear = now.getFullYear();
+
+        const total = allSuggestions.length;
+        const newCount = allSuggestions.filter((s) => s.status === 'new').length;
+        const reviewedCount = allSuggestions.filter((s) => s.status === 'reviewed').length;
+        const resolvedCount = allSuggestions.filter((s) => s.status === 'actioned').length;
+        const monthCount = allSuggestions.filter((s) => {
+          const d = parseDate(s.created_at);
+          return d && d.getMonth() === thisMonth && d.getFullYear() === thisYear;
+        }).length;
+        const resolvedPct = total > 0 ? Math.round((resolvedCount / total) * 1000) / 10 : 0;
+
+        animateCount(kpiTotal, total);
+        animateCount(kpiNew, newCount);
+        animateCount(kpiReviewed, reviewedCount);
+        animateCount(kpiResolved, resolvedCount);
+        if (kpiMonthCount) kpiMonthCount.textContent = `+${monthCount}`;
+        if (kpiResolvedRate) kpiResolvedRate.textContent = `${resolvedPct}%`;
+      };
+
+      // 9. Populate Dynamic Location Filter
+      const populateLocationFilter = () => {
+        if (!filterLocation) return;
+        const prev = filterLocation.value;
+        const locations = [...new Set(allSuggestions.map((s) => (s.location || '').trim()).filter(Boolean))].sort();
+        filterLocation.innerHTML = '<option value="all">Location: All</option>' +
+          locations.map((loc) => `<option value="${AdminUI.esc(loc)}">${AdminUI.esc(loc)}</option>`).join('');
+        if (locations.includes(prev)) {
+          filterLocation.value = prev;
+        }
+      };
+
+      // 10. Filtering, Sorting & Pagination
+      const matchesDateBucket = (ts, bucket) => {
+        if (bucket === 'all') return true;
+        const d = parseDate(ts);
+        if (!d) return false;
+        const now = new Date();
+        if (bucket === 'today') {
+          return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+        }
+        if (bucket === '7days') {
+          const diffDays = (now.getTime() - d.getTime()) / (1000 * 60 * 60 * 24);
+          return diffDays >= 0 && diffDays <= 7;
+        }
+        if (bucket === 'month') {
+          return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
+        }
+        return true;
+      };
+
+      const closeRowMenus = () => {
+        document.querySelectorAll('.row-menu').forEach((m) => { m.hidden = true; });
+      };
+
+      const applyFiltersAndRender = (resetPage = false) => {
+        if (resetPage) currentPage = 1;
+        const q = (searchInput?.value || '').trim().toLowerCase();
+        const st = filterStatus?.value || 'all';
+        const loc = filterLocation?.value || 'all';
+        const dt = filterDate?.value || 'all';
+        const sort = sortSelect?.value || 'newest';
+
+        filteredSuggestions = allSuggestions.filter((s) => {
+          const name = (s.customer_name || '').toLowerCase();
+          const phone = (s.phone_number || '').toLowerCase();
+          const location = (s.location || '').toLowerCase();
+          const message = (s.message || '').toLowerCase();
+          const matchesSearch = !q || name.includes(q) || phone.includes(q) || location.includes(q) || message.includes(q);
+          const matchesStatus = st === 'all' || s.status === st;
+          const matchesLocation = loc === 'all' || (s.location || '') === loc;
+          const matchesDate = matchesDateBucket(s.created_at, dt);
+          return matchesSearch && matchesStatus && matchesLocation && matchesDate;
+        });
+
+        filteredSuggestions.sort((a, b) => {
+          const da = parseDate(a.created_at)?.getTime() || 0;
+          const db = parseDate(b.created_at)?.getTime() || 0;
+          return sort === 'oldest' ? da - db : db - da;
+        });
+
+        renderTablePage();
+      };
+
+      const renderTablePage = () => {
+        const perPage = Number(itemsPerPageSelect?.value || 12);
+        const total = filteredSuggestions.length;
+        const totalPages = Math.max(1, Math.ceil(total / perPage));
+        if (currentPage > totalPages) currentPage = totalPages;
+
+        loadingSkeleton.hidden = true;
+        errorState.hidden = true;
+
+        if (total === 0) {
+          tableContainer.hidden = true;
+          emptyState.hidden = false;
+          paginationBar.hidden = true;
+          if (window.lucide) lucide.createIcons();
+          return;
+        }
+
+        emptyState.hidden = true;
+        tableContainer.hidden = false;
+        paginationBar.hidden = false;
+
+        const startIdx = (currentPage - 1) * perPage;
+        const pageRows = filteredSuggestions.slice(startIdx, startIdx + perPage);
+
+        tbody.innerHTML = pageRows.map((s) => {
+          const meta = STATUS_META[s.status] || STATUS_META.new;
+          const hasImage = Boolean(s.image_path);
+          const attachmentBadge = hasImage
+            ? `<span class="inline-flex items-center gap-xs px-sm py-0.5 rounded-full bg-info-bg text-on-info-bg font-label text-label-sm whitespace-nowrap">
+                <i data-lucide="paperclip" class="w-3 h-3" aria-hidden="true"></i>
+                <span>Image</span>
+              </span>`
+            : `<span class="inline-flex items-center px-sm py-0.5 rounded-full bg-neutral-bg text-on-neutral-bg font-label text-label-sm whitespace-nowrap">
+                <span>None</span>
+              </span>`;
+
+          const actionButtons = [
+            `<button type="button" data-action="view" data-id="${s.id}" class="w-full flex items-center gap-sm px-md py-xs text-body-sm font-body text-main-text hover:bg-surface-subtle transition-colors">
+              <i data-lucide="eye" class="w-3.5 h-3.5 text-secondary-text" aria-hidden="true"></i>
+              <span>View Details</span>
+            </button>`,
+          ];
+          if (s.status !== 'reviewed') {
+            actionButtons.push(
+              `<button type="button" data-action="reviewed" data-id="${s.id}" class="w-full flex items-center gap-sm px-md py-xs text-body-sm font-body text-main-text hover:bg-surface-subtle transition-colors">
+                <i data-lucide="clock" class="w-3.5 h-3.5 text-on-warning-bg" aria-hidden="true"></i>
+                <span>Mark Under Review</span>
+              </button>`
+            );
+          }
+          if (s.status !== 'actioned') {
+            actionButtons.push(
+              `<button type="button" data-action="actioned" data-id="${s.id}" class="w-full flex items-center gap-sm px-md py-xs text-body-sm font-body text-on-success-bg hover:bg-success-bg transition-colors">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span>Mark Resolved</span>
+              </button>`
+            );
+          }
+          if (s.status !== 'new') {
+            actionButtons.push(
+              `<button type="button" data-action="new" data-id="${s.id}" class="w-full flex items-center gap-sm px-md py-xs text-body-sm font-body text-main-text hover:bg-surface-subtle transition-colors">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-primary-action" aria-hidden="true"></i>
+                <span>Reopen Suggestion</span>
+              </button>`
+            );
+          }
+
+          return `
+            <tr class="suggestion-row hover:bg-surface-subtle transition-colors duration-state-change">
+              <td class="pl-lg pr-sm py-md whitespace-nowrap">
+                <button type="button" data-open-id="${s.id}" class="open-suggestion-btn font-label text-label-md text-main-text hover:text-primary-action transition-colors text-left">
+                  ${AdminUI.esc(s.customer_name || 'Guest')}
+                </button>
+              </td>
+              <td class="px-sm py-md font-body text-body-sm text-main-text tabular-nums whitespace-nowrap">
+                ${AdminUI.esc(s.phone_number || '—')}
+              </td>
+              <td class="px-sm py-md font-body text-body-sm text-secondary-text whitespace-nowrap">
+                ${AdminUI.esc(s.location || '—')}
+              </td>
+              <td class="px-sm py-md max-w-[240px]">
+                <p class="font-body text-body-sm text-secondary-text truncate" title="${AdminUI.esc(s.message || '')}">${AdminUI.esc(s.message || '')}</p>
+              </td>
+              <td class="px-sm py-md whitespace-nowrap">
+                ${attachmentBadge}
+              </td>
+              <td class="px-sm py-md font-body text-body-sm text-secondary-text tabular-nums whitespace-nowrap">
+                ${AdminUI.esc(formatShortDate(s.created_at))}
+              </td>
+              <td class="px-sm py-md whitespace-nowrap">
+                <span class="status-badge inline-flex items-center px-sm py-0.5 rounded-full ${meta.badgeClass} font-label text-label-sm whitespace-nowrap">
+                  ${AdminUI.esc(meta.label)}
+                </span>
+              </td>
+              <td class="pl-sm pr-lg py-md text-right relative">
+                <button type="button" aria-label="Actions for ${AdminUI.esc(s.customer_name || 'customer')}" class="row-menu-btn inline-flex items-center justify-center w-8 h-8 rounded border border-transparent text-secondary-text hover:bg-card-background hover:border-border hover:text-main-text transition-colors">
+                  <i data-lucide="more-vertical" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+                <div hidden class="row-menu absolute right-6 top-12 w-48 bg-card-background border border-border rounded-lg shadow-lg z-30 py-xs text-left">
+                  ${actionButtons.join('')}
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        paginationSummary.textContent = `Showing ${startIdx + 1}–${Math.min(startIdx + perPage, total)} of ${total} suggestion${total === 1 ? '' : 's'}`;
+
+        // Render pagination buttons
+        const pageButtons = [];
+        pageButtons.push(`
+          <button type="button" data-page="${currentPage - 1}" ${currentPage <= 1 ? 'disabled' : ''} aria-label="Previous page" class="inline-flex items-center justify-center px-sm py-xs rounded border border-border bg-card-background text-secondary-text hover:bg-surface-subtle hover:text-main-text disabled:opacity-40 disabled:pointer-events-none font-label text-label-sm transition-colors">
+            <i data-lucide="chevron-left" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="hidden sm:inline">Previous</span>
+          </button>
+        `);
+        for (let p = 1; p <= totalPages; p++) {
+          const active = p === currentPage;
+          pageButtons.push(`
+            <button type="button" data-page="${p}" ${active ? 'aria-current="page"' : ''} class="inline-flex items-center justify-center w-8 h-8 rounded ${active ? 'bg-primary-action text-on-primary-action' : 'border border-border bg-card-background text-main-text hover:bg-surface-subtle'} font-label text-label-sm tabular-nums transition-colors">
+              <span>${p}</span>
+            </button>
+          `);
+        }
+        pageButtons.push(`
+          <button type="button" data-page="${currentPage + 1}" ${currentPage >= totalPages ? 'disabled' : ''} aria-label="Next page" class="inline-flex items-center justify-center px-sm py-xs rounded border border-border bg-card-background text-main-text hover:bg-surface-subtle disabled:opacity-40 disabled:pointer-events-none font-label text-label-sm transition-colors">
+            <span class="hidden sm:inline">Next</span>
+            <i data-lucide="chevron-right" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        `);
+        paginationNav.innerHTML = pageButtons.join('');
+
+        if (window.lucide) lucide.createIcons();
+      };
+
+      // 11. Drawer & Modals
+      const openDrawer = (id) => {
+        const s = allSuggestions.find((item) => Number(item.id) === Number(id));
+        if (!s) return;
+        activeSuggestionId = s.id;
+        const meta = STATUS_META[s.status] || STATUS_META.new;
+
+        drawerName.textContent = s.customer_name || 'Guest';
+        drawerStatusBadge.textContent = meta.label;
+        drawerStatusBadge.className = `inline-flex items-center px-sm py-0.5 rounded-full font-label text-label-sm ${meta.badgeClass}`;
+        drawerDate.textContent = `SUG-${s.id} • ${formatFullDate(s.created_at)}`;
+        drawerPhone.textContent = s.phone_number || '—';
+        drawerLocation.textContent = s.location || '—';
+        drawerMessage.textContent = s.message || '—';
+
+        const imgUrl = safeAttachmentUrl(s.image_path);
+        if (imgUrl) {
+          drawerAttachmentImg.src = imgUrl;
+          drawerAttachmentName.textContent = s.image_original || 'attachment.jpg';
+          modalAttachmentImg.src = imgUrl;
+          attachmentImageBox.hidden = false;
+          previewAttachmentBtn.hidden = false;
+          attachmentEmptyBox.hidden = true;
+        } else {
+          drawerAttachmentImg.src = '';
+          modalAttachmentImg.src = '';
+          attachmentImageBox.hidden = true;
+          previewAttachmentBtn.hidden = true;
+          attachmentEmptyBox.hidden = false;
+        }
+
+        drawerReopenBtn.hidden = s.status === 'new';
+        drawerReviewBtn.hidden = s.status === 'reviewed';
+        drawerResolveBtn.hidden = s.status === 'actioned';
+
+        drawer.hidden = false;
+        if (window.lucide) lucide.createIcons();
+      };
+
+      const closeDrawer = () => {
+        drawer.hidden = true;
+        activeSuggestionId = null;
+      };
+
+      const openConfirmStatus = (id, targetStatus) => {
+        const s = allSuggestions.find((item) => Number(item.id) === Number(id));
+        if (!s) return;
+        const meta = STATUS_META[targetStatus] || STATUS_META.new;
+        pendingAction = { id: s.id, status: targetStatus };
+        confirmModalTitle.textContent = `Mark as ${meta.label}?`;
+        confirmModalDesc.textContent = `Update suggestion SUG-${s.id} from ${s.customer_name || 'customer'} to "${meta.label}".`;
+        confirmModal.hidden = false;
+      };
+
+      const executePendingStatus = async () => {
+        if (!pendingAction) return;
+        const { id, status } = pendingAction;
+        acceptConfirmBtn.disabled = true;
+        try {
+          const res = await MeherAdminAPI.suggestions.updateStatus(id, status);
+          if (!res.ok || !res.data?.success) {
+            throw new Error(res.data?.message || 'Failed to update suggestion status.');
+          }
+          const updated = res.data.data?.suggestion;
+          const idx = allSuggestions.findIndex((item) => Number(item.id) === Number(id));
+          if (idx !== -1) {
+            allSuggestions[idx] = updated ? updated : { ...allSuggestions[idx], status };
+          }
+          confirmModal.hidden = true;
+          pendingAction = null;
+          updateKPIs();
+          applyFiltersAndRender(false);
+          if (activeSuggestionId && Number(activeSuggestionId) === Number(id)) {
+            openDrawer(id);
+          }
+          loadHeaderAlerts();
+          const label = (STATUS_META[status] || {}).label || status;
+          showToast(`Suggestion marked as ${label}`);
+        } catch (err) {
+          confirmModal.hidden = true;
+          pendingAction = null;
+          showToast(err?.message || 'Failed to update suggestion status');
+        } finally {
+          acceptConfirmBtn.disabled = false;
+        }
+      };
+
+      // 12. Load Suggestions from API
+      const loadSuggestions = async (showSpinner = false) => {
+        if (showSpinner && refreshIcon) refreshIcon.classList.add('animate-spin');
+        loadingSkeleton.hidden = false;
+        tableContainer.hidden = true;
+        emptyState.hidden = true;
+        errorState.hidden = true;
+
+        try {
+          const res = await MeherAdminAPI.suggestions.list();
+          if (!res.ok || !res.data?.success) {
+            throw new Error(res.data?.message || 'Unable to load customer suggestions. Please retry.');
+          }
+          const rows = res.data.data?.suggestions || [];
+          allSuggestions = Array.isArray(rows) ? rows : [];
+          updateKPIs();
+          populateLocationFilter();
+          applyFiltersAndRender(false);
+        } catch (err) {
+          loadingSkeleton.hidden = true;
+          tableContainer.hidden = true;
+          emptyState.hidden = true;
+          errorState.hidden = false;
+          if (errorStateMsg) errorStateMsg.textContent = err?.message || 'Unable to load customer suggestions. Please retry.';
+        } finally {
+          if (refreshIcon) refreshIcon.classList.remove('animate-spin');
+        }
+      };
+
+      // 13. Event Listeners
+      if (searchInput) {
+        searchInput.addEventListener('input', () => {
+          if (headerSearch && headerSearch.value !== searchInput.value) headerSearch.value = searchInput.value;
+          applyFiltersAndRender(true);
+        });
+      }
+      if (headerSearch) {
+        headerSearch.addEventListener('input', () => {
+          if (searchInput && searchInput.value !== headerSearch.value) searchInput.value = headerSearch.value;
+          applyFiltersAndRender(true);
+        });
+      }
+      [filterStatus, filterLocation, filterDate, sortSelect].forEach((el) => {
+        if (el) el.addEventListener('change', () => applyFiltersAndRender(true));
+      });
+      if (itemsPerPageSelect) {
+        itemsPerPageSelect.addEventListener('change', () => {
+          currentPage = 1;
+          renderTablePage();
+        });
+      }
+
+      const resetFilters = () => {
+        if (searchInput) searchInput.value = '';
+        if (headerSearch) headerSearch.value = '';
+        if (filterStatus) filterStatus.value = 'all';
+        if (filterLocation) filterLocation.value = 'all';
+        if (filterDate) filterDate.value = 'all';
+        if (sortSelect) sortSelect.value = 'newest';
+        applyFiltersAndRender(true);
+      };
+      if (clearFiltersBtn) clearFiltersBtn.addEventListener('click', resetFilters);
+      if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetFilters);
+      if (retryBtn) retryBtn.addEventListener('click', () => loadSuggestions(true));
+      if (refreshBtn) refreshBtn.addEventListener('click', () => {
+        loadSuggestions(true);
+        loadHeaderAlerts();
+        showToast('Suggestions refreshed');
+      });
+
+      // Table delegated clicks
+      if (tbody) {
+        tbody.addEventListener('click', (e) => {
+          const openBtn = e.target.closest('[data-open-id]');
+          if (openBtn) {
+            openDrawer(openBtn.getAttribute('data-open-id'));
+            return;
+          }
+
+          const menuBtn = e.target.closest('.row-menu-btn');
+          if (menuBtn) {
+            e.stopPropagation();
+            const menu = menuBtn.parentElement.querySelector('.row-menu');
+            const willOpen = menu ? menu.hidden : false;
+            closeRowMenus();
+            if (menu) menu.hidden = !willOpen;
+            return;
+          }
+
+          const actionBtn = e.target.closest('[data-action]');
+          if (actionBtn) {
+            e.stopPropagation();
+            closeRowMenus();
+            const action = actionBtn.getAttribute('data-action');
+            const id = actionBtn.getAttribute('data-id');
+            if (action === 'view') {
+              openDrawer(id);
+            } else if (['new', 'reviewed', 'actioned'].includes(action)) {
+              openConfirmStatus(id, action);
+            }
+          }
+        });
+      }
+
+      // Pagination clicks
+      if (paginationNav) {
+        paginationNav.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-page]');
+          if (!btn || btn.disabled) return;
+          const p = Number(btn.getAttribute('data-page'));
+          if (Number.isFinite(p) && p >= 1) {
+            currentPage = p;
+            renderTablePage();
+          }
+        });
+      }
+
+      // Drawer actions
+      if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', closeDrawer);
+      if (drawer) drawer.addEventListener('click', (e) => { if (e.target === drawer) closeDrawer(); });
+      if (drawerReviewBtn) drawerReviewBtn.addEventListener('click', () => { if (activeSuggestionId) openConfirmStatus(activeSuggestionId, 'reviewed'); });
+      if (drawerResolveBtn) drawerResolveBtn.addEventListener('click', () => { if (activeSuggestionId) openConfirmStatus(activeSuggestionId, 'actioned'); });
+      if (drawerReopenBtn) drawerReopenBtn.addEventListener('click', () => { if (activeSuggestionId) openConfirmStatus(activeSuggestionId, 'new'); });
+
+      // Attachment Preview Modal
+      if (previewAttachmentBtn) previewAttachmentBtn.addEventListener('click', () => { if (modalAttachmentImg.src) attachmentModal.hidden = false; });
+      if (closeAttachmentBtn) closeAttachmentBtn.addEventListener('click', () => { attachmentModal.hidden = true; });
+      if (attachmentModal) attachmentModal.addEventListener('click', (e) => { if (e.target === attachmentModal) attachmentModal.hidden = true; });
+
+      // Confirmation Modal
+      if (cancelConfirmBtn) cancelConfirmBtn.addEventListener('click', () => { confirmModal.hidden = true; pendingAction = null; });
+      if (confirmModal) confirmModal.addEventListener('click', (e) => { if (e.target === confirmModal) { confirmModal.hidden = true; pendingAction = null; } });
+      if (acceptConfirmBtn) acceptConfirmBtn.addEventListener('click', executePendingStatus);
+
+      // Export CSV
+      if (exportBtn) {
+        exportBtn.addEventListener('click', () => {
+          if (!filteredSuggestions.length) {
+            showToast('No suggestions to export');
+            return;
+          }
+          const csvCell = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+          const headers = ['Suggestion ID', 'Customer Name', 'Phone Number', 'Location', 'Message', 'Attachment', 'Status', 'Submitted At'];
+          const rows = filteredSuggestions.map((s) => [
+            `SUG-${s.id}`,
+            s.customer_name || '',
+            s.phone_number || '',
+            s.location || '',
+            s.message || '',
+            s.image_path ? (s.image_original || s.image_path) : 'None',
+            (STATUS_META[s.status] || {}).label || s.status,
+            s.created_at || '',
+          ].map(csvCell).join(','));
+          const csv = [headers.map(csvCell).join(','), ...rows].join('\r\n');
+          const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `meher-suggestions-${new Date().toISOString().slice(0, 10)}.csv`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast(`Exported ${filteredSuggestions.length} suggestion(s)`);
+        });
+      }
+
+      // Global click & Escape
+      document.addEventListener('click', () => {
+        closeHeaderMenus();
+        closeRowMenus();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (confirmModal && !confirmModal.hidden) { confirmModal.hidden = true; pendingAction = null; return; }
+          if (attachmentModal && !attachmentModal.hidden) { attachmentModal.hidden = true; return; }
+          if (drawer && !drawer.hidden) { closeDrawer(); return; }
+          closeHeaderMenus();
+          closeRowMenus();
+        }
+      });
+
+      // 14. Initial Fetch
+      await Promise.all([loadHeaderAlerts(), loadSuggestions(false)]);
+    });
+  </script>
+</body>
+</html>

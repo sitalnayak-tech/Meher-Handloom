@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Return & Refund Policy — Meher Handloom</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261211d">
+  <link rel="stylesheet" href="../assets/css/animations.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css?v=20261208k">
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div id="announcementBar" class="announcement-bar">
+    <div class="container-fluid">
+      <div class="container">
+        <div class="d-flex align-items-center w-100" style="overflow:hidden;">
+          <div class="announcement-ticker" style="display:flex;gap:4rem;white-space:nowrap;animation:marquee 32s linear infinite;">
+            <span>Free shipping on orders above ₹999</span>
+            <span>Authentic Handwoven Odisha Textiles</span>
+            <span>Direct from the Weavers — No Middlemen</span>
+            <span>New Festive Collection Now Available</span>
+            <span>Free shipping on orders above ₹999</span>
+            <span>Authentic Handwoven Odisha Textiles</span>
+            <span>Direct from the Weavers — No Middlemen</span>
+            <span>New Festive Collection Now Available</span>
+          </div>
+        </div>
+        <button id="announcementClose" class="announcement-close ms-3 flex-shrink-0" aria-label="Close announcement">
+          <i class="bi bi-x"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+
+      <!-- Logo -->
+      <a href="../index.html" class="site-logo" aria-label="Meher Handloom Home">
+        <img src="../assets/images/logo/meher-handloom-logo.svg" alt="Meher Handloom" width="180" height="52"
+          onerror="this.outerHTML='<span style=\'font-family:var(--font-heading);font-size:1.3rem;font-weight:800;color:var(--color-brand-red);\'>Meher Handloom</span>'">
+      </a>
+
+      <!-- Primary Navigation -->
+      <nav class="primary-nav" aria-label="Main Navigation">
+        <div class="nav-item">
+          <a href="../index.html" class="nav-link">Home</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="shop.html" class="nav-link">Shop <i class="bi bi-chevron-down nav-arrow"></i></a>
+          <div class="nav-dropdown">
+            <a href="shop.html">All Products</a>
+            <a href="sarees.html">All Sarees</a>
+            <a href="sambalpuri-sarees.html">Sambalpuri Sarees</a>
+            <a href="cotton-sarees.html">Cotton Sarees</a>
+            <a href="silk-sarees.html">Silk Sarees</a>
+            <a href="dress-sets.html">Dress Sets</a>
+            <a href="fabrics.html">Fabrics</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="store.html" class="nav-link">Store</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="sarees.html" class="nav-link">Sarees <i class="bi bi-chevron-down nav-arrow"></i></a>
+          <div class="nav-dropdown">
+            <a href="sambalpuri-sarees.html">Sambalpuri Sarees</a>
+            <a href="cotton-sarees.html">Cotton Sarees</a>
+            <a href="silk-sarees.html">Silk Sarees</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="dress-sets.html" class="nav-link">Dress Sets</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="about-us.html" class="nav-link">About</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="contact-us.html" class="nav-link">Contact</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="suggestion.html" class="nav-link">Suggestion Box</a>
+        </div>
+      </nav>
+
+      <!-- Search + Actions -->
+      <div class="header-actions">
+        <!-- Search Bar (desktop) -->
+        <div class="search-bar-wrapper d-none d-xl-block">
+          <i class="bi bi-search search-icon"></i>
+          <input type="text" placeholder="Search sarees, fabrics…" aria-label="Search" id="headerSearchInput"
+            data-search-open readonly>
+        </div>
+
+        <!-- Search icon (smaller screens) -->
+        <button class="header-action-btn d-xl-none" data-search-open aria-label="Search">
+          <i class="bi bi-search"></i>
+        </button>
+
+        <!-- Login / Register buttons (shown when logged out) -->
+        <div class="nav-auth-buttons" id="navAuthButtons">
+          <a href="login.html" class="btn-nav-login">
+            <i class="bi bi-box-arrow-in-right"></i> Login
+          </a>
+          <a href="register.html" class="btn-nav-register">
+            <i class="bi bi-person-plus"></i> Register
+          </a>
+        </div>
+
+        <!-- User menu pill (shown when logged in) -->
+        <div class="nav-user-menu" id="navUserMenu" hidden>
+          <button class="nav-user-trigger" aria-haspopup="true" aria-expanded="false">
+            <div class="nav-user-avatar" id="navUserInitial">U</div>
+            <span class="nav-user-name" id="navUserName">Account</span>
+            <i class="bi bi-chevron-down" style="font-size:0.65rem;color:var(--color-text-muted);"></i>
+          </button>
+          <div class="nav-user-dropdown">
+            <a href="my-account.html"><i class="bi bi-grid"></i> Dashboard</a>
+            <a href="my-orders.html"><i class="bi bi-bag"></i> My Orders</a>
+            <a href="wishlist.html"><i class="bi bi-heart"></i> Wishlist</a>
+            <a href="order-tracking.html"><i class="bi bi-geo-alt"></i> Track Order</a>
+            <div class="dropdown-divider"></div>
+            <button id="navLogoutBtn" class="logout-btn"><i class="bi bi-box-arrow-right"></i> Logout</button>
+          </div>
+        </div>
+
+        <!-- Account icon (hidden on desktop when auth buttons visible, shown on mobile) -->
+        <a href="login.html" class="header-action-btn d-lg-none" id="headerAccountLink" aria-label="My Account"
+          title="My Account">
+          <i class="bi bi-person"></i>
+        </a>
+
+        <!-- Wishlist -->
+        <a href="wishlist.html" class="header-action-btn" aria-label="Wishlist" title="Wishlist">
+          <i class="bi bi-heart"></i>
+          <span class="badge wishlist-badge" aria-live="polite">0</span>
+        </a>
+
+        <!-- Cart -->
+        <a href="cart.html" class="header-action-btn cart-action-btn" aria-label="Shopping Bag" title="Shopping Bag">
+          <i class="bi bi-bag"></i>
+          <span class="badge cart-badge" aria-live="polite">0</span>
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Open Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Overlay -->
+  <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile Navigation">
+    <div class="mobile-nav-header">
+      <img src="../assets/images/logo/meher-handloom-logo.svg" alt="Meher Handloom" height="42"
+        onerror="this.outerHTML='<span style=\'font-family:var(--font-heading);font-weight:800;color:var(--color-brand-red);font-size:1.1rem;\'>Meher Handloom</span>'">
+      <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close Menu">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <div class="mobile-nav-body">
+      <a href="../index.html" class="mobile-nav-link">Home</a>
+
+      <a class="mobile-nav-link" data-toggle="mobileShopMenu" href="#">
+        Shop <i class="bi bi-chevron-right nav-arrow ms-auto"></i>
+      </a>
+      <div class="mobile-nav-submenu" id="mobileShopMenu">
+        <a href="shop.html">All Products</a>
+        <a href="sambalpuri-sarees.html">Sambalpuri Sarees</a>
+        <a href="cotton-sarees.html">Cotton Sarees</a>
+        <a href="silk-sarees.html">Silk Sarees</a>
+        <a href="dress-sets.html">Dress Sets</a>
+        <a href="fabrics.html">Fabrics</a>
+            <a href="fabrics.html">Fabrics</a>
+      </div>
+
+      <a href="store.html" class="mobile-nav-link">Store</a>
+
+      <a href="sarees.html" class="mobile-nav-link">Sarees</a>
+      <a href="dress-sets.html" class="mobile-nav-link">Dress Sets</a>
+      <a href="about-us.html" class="mobile-nav-link">About Us</a>
+      <a href="contact-us.html" class="mobile-nav-link">Contact</a>
+      <a href="suggestion.html" class="mobile-nav-link">Suggestion Box</a>
+
+      <div style="padding: 1.5rem 1.5rem 0.5rem; border-top: 1px solid var(--color-cream); margin-top: 0.5rem;">
+        <a href="login.html" class="btn btn-primary w-full mb-2">
+          <i class="bi bi-person"></i> Sign In
+        </a>
+        <a href="register.html" class="btn btn-outline w-full">
+          <i class="bi bi-person-plus"></i> Create Account
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Search Overlay -->
+  <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-overlay-inner">
+      <form class="search-overlay-input-wrap" id="searchForm">
+        <i class="bi bi-search" style="font-size:1.3rem;color:var(--color-text-muted);"></i>
+        <input type="search" id="searchOverlayInput" placeholder="Search for sarees, fabrics, collections…"
+          autocomplete="off" aria-label="Search products">
+        <button type="button" id="searchOverlayClose" aria-label="Close search">
+          <i class="bi bi-x-lg" style="font-size:1.2rem;color:var(--color-text-muted);"></i>
+        </button>
+      </form>
+      <div id="searchResults" style="max-width:700px;margin:1rem auto 0;"></div>
+    </div>
+  </div>
+
+<div class="info-page-hero"><div class="container"><h1>Return &amp; Refund Policy</h1><p>Your satisfaction is our priority</p></div></div>
+<nav class="breadcrumb-nav"><div class="container"><ol class="breadcrumb mb-0"><li class="breadcrumb-item"><a href="../index.html">Home</a><i class="bi bi-chevron-right breadcrumb-separator ms-2"></i></li><li class="breadcrumb-item active">Return &amp; Refund Policy</li></ol></div></nav>
+
+<div class="info-content">
+  <p><em>Last Updated: December 2026</em></p>
+
+  <h2>Return Policy</h2>
+  <p>We offer a <strong>7-day return policy</strong> from the date of delivery. If you are not satisfied with your purchase for any reason, you may request a return within 7 days.</p>
+
+  <h2>Conditions for Return</h2>
+  <ul>
+    <li>The product must be unused, unwashed, and in its original condition.</li>
+    <li>All original tags, packaging, and accessories must be intact.</li>
+    <li>Products that have been washed, altered, or used cannot be returned.</li>
+    <li>Customised or made-to-order products are not eligible for return unless defective.</li>
+    <li>Returns must be initiated within 7 days of the delivery date.</li>
+  </ul>
+
+  <h2>Non-Returnable Items</h2>
+  <ul>
+    <li>Products purchased during clearance or final sale events.</li>
+    <li>Customised or personalised items.</li>
+    <li>Products returned after 7 days of delivery.</li>
+    <li>Products that show signs of use, washing, or alteration.</li>
+  </ul>
+
+  <h2>How to Initiate a Return</h2>
+  <ul>
+    <li>Contact us at <a href="mailto:info@meherhandloom.com" style="color:var(--color-brand-red);">info@meherhandloom.com</a> or via WhatsApp with your Order ID and reason for return.</li>
+    <li>Our team will review your request within 2 business days.</li>
+    <li>If approved, we will arrange a pickup or provide a return shipping address.</li>
+    <li>Please pack the product securely in its original packaging before shipping.</li>
+  </ul>
+
+  <h2>Refund Process</h2>
+  <p>Once we receive and inspect the returned product, we will process your refund within <strong>5–7 business days</strong>. Refunds will be credited to the original payment method (bank account for COD orders).</p>
+
+  <h2>Damaged or Defective Products</h2>
+  <p>If you receive a product that is damaged during transit or has a manufacturing defect, please contact us within 48 hours of delivery with photographs. We will arrange a replacement or full refund at no additional cost to you.</p>
+
+  <h2>Exchange Policy</h2>
+  <p>We currently do not offer direct exchanges. If you wish to exchange a product, please initiate a return and place a new order for the desired item.</p>
+
+  <h2>Shipping Charges for Returns</h2>
+  <p>For returns due to our error (wrong product, defective product), we will cover the return shipping cost. For returns due to change of mind or personal preference, the customer bears the return shipping charges.</p>
+
+  <div class="demo-notice mt-5">
+    <i class="bi bi-info-circle"></i> This is a placeholder policy. The actual terms must be reviewed and confirmed by Meher Handloom before the website goes live.
+  </div>
+</div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-grid">
+
+          <!-- Brand Column -->
+          <div class="footer-col footer-col-brand">
+            <img src="../assets/images/logo/meher-handloom-logo.svg" alt="Meher Handloom" class="footer-brand-logo"
+              onerror="this.outerHTML='<div style=\'font-family:var(--font-heading);font-size:1.5rem;font-weight:800;color:var(--color-brand-red);margin-bottom:1.25rem;\'>Meher Handloom</div>'">
+            <p class="footer-brand-desc">
+              Authentic handwoven textiles from the master weavers of Odisha. Connecting you directly with India's
+              finest handloom heritage since 2004.
+            </p>
+            <div class="footer-social">
+              <a href="#" class="footer-social-link" aria-label="Facebook" target="_blank" rel="noopener">
+                <i class="bi bi-facebook"></i>
+              </a>
+              <a href="#" class="footer-social-link" aria-label="Instagram" target="_blank" rel="noopener">
+                <i class="bi bi-instagram"></i>
+              </a>
+              <a href="#" class="footer-social-link" aria-label="WhatsApp" target="_blank" rel="noopener">
+                <i class="bi bi-whatsapp"></i>
+              </a>
+              <a href="#" class="footer-social-link" aria-label="YouTube" target="_blank" rel="noopener">
+                <i class="bi bi-youtube"></i>
+              </a>
+              <a href="#" class="footer-social-link" aria-label="Pinterest" target="_blank" rel="noopener">
+                <i class="bi bi-pinterest"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="footer-col">
+            <h3 class="footer-heading">Shop</h3>
+            <ul class="footer-links">
+              <li><a href="sambalpuri-sarees.html" class="footer-link">Sambalpuri Sarees</a></li>
+              <li><a href="cotton-sarees.html" class="footer-link">Cotton Sarees</a></li>
+              <li><a href="silk-sarees.html" class="footer-link">Silk Sarees</a></li>
+              <li><a href="dress-sets.html" class="footer-link">Dress Sets</a></li>
+              <li><a href="fabrics.html" class="footer-link">Fabrics</a></li>
+              <li><a href="shop.html" class="footer-link">View All</a></li>
+            </ul>
+          </div>
+
+          <!-- Customer Service -->
+          <div class="footer-col">
+            <h3 class="footer-heading">Account</h3>
+            <ul class="footer-links">
+              <li><a href="login.html" class="footer-link">Sign In</a></li>
+              <li><a href="register.html" class="footer-link">Create Account</a></li>
+              <li><a href="my-orders.html" class="footer-link">My Orders</a></li>
+              <li><a href="wishlist.html" class="footer-link">Wishlist</a></li>
+              <li><a href="cart.html" class="footer-link">My Bag</a></li>
+            </ul>
+          </div>
+
+          <!-- Info + Contact -->
+          <div class="footer-col footer-col-info">
+            <h3 class="footer-heading">Information</h3>
+            <ul class="footer-links">
+              <li><a href="about-us.html" class="footer-link">About Meher Handloom</a></li>
+              <li><a href="contact-us.html" class="footer-link">Contact Us</a></li>
+              <li><a href="faq.html" class="footer-link">FAQs</a></li>
+              <li><a href="suggestion.html" class="footer-link">Suggestion Box</a></li>
+              <li><a href="shipping-policy.html" class="footer-link">Shipping Policy</a></li>
+              <li><a href="return-refund-policy.html" class="footer-link">Returns &amp; Refunds</a></li>
+              <li><a href="privacy-policy.html" class="footer-link">Privacy Policy</a></li>
+              <li><a href="terms-conditions.html" class="footer-link">Terms &amp; Conditions</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col footer-col-contact">
+            <h3 class="footer-heading">Contact</h3>
+            <div class="footer-contact-item">
+              <i class="bi bi-geo-alt"></i>
+              <span>Odisha, India<br><small style="opacity:0.7;">(Full address to be updated)</small></span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="bi bi-telephone"></i>
+              <a href="tel:+" style="color:inherit;">+91 XXXXX XXXXX</a>
+            </div>
+            <div class="footer-contact-item">
+              <i class="bi bi-envelope"></i>
+              <a href="mailto:info@meherhandloom.com" style="color:inherit;">info@meherhandloom.com</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <p class="footer-copyright">
+          © 2026 Meher Handloom. All rights reserved. Made with <i class="bi bi-heart-fill"
+            style="color:var(--color-brand-red);font-size:0.7em;"></i> in Odisha, India.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+<div class="cart-drawer-overlay" id="cartDrawerOverlay"></div><div class="cart-drawer" id="cartDrawer"><div class="cart-drawer-header"><h2 class="cart-drawer-title">My Bag</h2><button class="cart-drawer-close" id="cartDrawerClose"><i class="bi bi-x-lg"></i></button></div><div class="cart-drawer-body" id="cartDrawerBody"></div><div class="cart-drawer-footer" id="cartDrawerFooter"><div class="cart-summary-row"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div><div class="cart-total-row"><span>Total</span><span id="cartTotal">₹0</span></div><a href="checkout.html" class="btn btn-primary w-full mb-2">Checkout</a></div></div>
+<button class="back-to-top" id="backToTop"><i class="bi bi-arrow-up"></i></button>
+  <!-- WhatsApp Float -->
+  <div class="whatsapp-float" id="whatsappFloat">
+    <a href="https://wa.me/91XXXXXXXXXX?text=Hello%20Meher%20Handloom%2C%20I%20need%20help." class="whatsapp-btn"
+      target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+      <i class="bi bi-whatsapp"></i>
+    </a>
+  </div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/main.js?v=20261208l"></script><script src="../assets/js/api.js"></script>
+<script src="../assets/js/authentication.js?v=20261208c"></script>
+<script src="../assets/js/navigation.js"></script><script src="../assets/js/wishlist.js"></script><script src="../assets/js/cart.js?v=20261209"></script>
+</body>
+</html>

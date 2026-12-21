@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Membership Management — Meher Handloom Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    /** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary-navy': '#17243A',
+            'on-primary-navy': '#FFFFFF',
+            'navy-hover': '#243147',
+            'navy-border': '#2A3952',
+            'navy-muted': '#9FABC7',
+            'main-background': '#F4F6FA',
+            'card-background': '#FFFFFF',
+            'surface-subtle': '#F9FAFB',
+            'primary-blue': '#3B82F6',
+            'primary-action': '#2563EB',
+            'on-primary-action': '#FFFFFF',
+            'accent-teal': '#16A085',
+            'main-text': '#1F2937',
+            'secondary-text': '#6B7280',
+            'muted-text': '#9CA3AF',
+            'border': '#E5E7EB',
+            'border-strong': '#D1D5DB',
+            'info-bg': '#EFF6FF',
+            'on-info-bg': '#1E40AF',
+            'success-bg': '#ECFDF5',
+            'on-success-bg': '#065F46',
+            'warning-bg': '#FFFBEB',
+            'on-warning-bg': '#92400E',
+            'error-bg': '#FEF2F2',
+            'on-error-bg': '#991B1B',
+            'neutral-bg': '#F3F4F6',
+            'on-neutral-bg': '#374151',
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '8px',
+            'md': '10px',
+            'lg': '12px',
+            'full': '9999px',
+          },
+          spacing: {
+            'xs': '4px',
+            'sm': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '20px',
+            '2xl': '24px',
+            '3xl': '32px',
+          },
+          fontFamily: {
+            'headline': ['"Inter"', 'sans-serif'],
+            'title': ['"Inter"', 'sans-serif'],
+            'metric': ['"Inter"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+            'caption': ['"Inter"', 'sans-serif'],
+          },
+          fontSize: {
+            'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.02em', fontWeight: '700' }],
+            'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.015em', fontWeight: '600' }],
+            'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.01em', fontWeight: '600' }],
+            'metric-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.025em', fontWeight: '700' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+            'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+            'caption-xs': ['11px', { lineHeight: '16px', letterSpacing: '0.04em', fontWeight: '600' }],
+          },
+          transitionDuration: {
+            'state-change': '150ms',
+            'surface-enter': '320ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideInRight {
+      from { transform: translateX(24px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes shimmer {
+      0% { background-position: -400px 0; }
+      100% { background-position: 400px 0; }
+    }
+    .animate-section {
+      animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .delay-1 { animation-delay: 0.03s; }
+    .delay-2 { animation-delay: 0.07s; }
+    .delay-3 { animation-delay: 0.11s; }
+    .delay-4 { animation-delay: 0.15s; }
+    .drawer-enter {
+      animation: slideInRight 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .skeleton-shimmer {
+      background: linear-gradient(90deg, #F3F4F6 25%, #E5E7EB 50%, #F3F4F6 75%);
+      background-size: 800px 100%;
+      animation: shimmer 1.4s infinite linear;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-section,
+      .drawer-enter,
+      .skeleton-shimmer {
+        animation: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-main-background text-main-text font-body">
+
+  <div class="min-h-screen flex bg-main-background">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-primary-navy/50 z-40 lg:hidden hidden transition-opacity" aria-hidden="true"></div>
+
+    <!-- Fixed Left Sidebar -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 min-h-screen bg-primary-navy text-on-primary-navy flex flex-col justify-between border-r border-navy-border transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
+      <div>
+        <!-- Brand Header with Exact Original Logo -->
+        <div class="px-xl py-lg border-b border-navy-border flex items-center justify-between gap-md">
+          <div class="flex flex-col items-start gap-xs">
+            <a href="index.html" class="inline-flex items-center bg-white/95 px-md py-xs rounded-lg shadow-sm">
+              <img src="../frontend/assets/images/logo/meher-handloom-logo.svg" alt="Meher Handloom" class="h-8 w-auto object-contain">
+            </a>
+            <span class="font-caption text-caption-xs uppercase tracking-wider text-navy-muted pl-xs">Admin Panel</span>
+          </div>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden p-xs rounded text-navy-muted hover:text-on-primary-navy hover:bg-navy-hover transition-colors">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Admin Navigation" class="px-md py-lg flex flex-col gap-xs">
+          <a href="index.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="products.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="package" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Products</span>
+          </a>
+
+          <a href="orders.html" class="flex items-center justify-between px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <span class="flex items-center gap-md">
+              <i data-lucide="shopping-bag" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span>Orders</span>
+            </span>
+            <span id="sidebar-pending-orders" class="hidden px-sm py-0.5 rounded-full bg-primary-action text-on-primary-action font-caption text-caption-xs tabular-nums">0</span>
+          </a>
+
+          <a href="customers.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="users" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Customers</span>
+          </a>
+
+          <a href="memberships.html" aria-current="page" class="relative flex items-center gap-md px-md py-sm rounded bg-navy-hover text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <span class="absolute left-0 top-1.5 bottom-1.5 w-1 rounded-r bg-primary-blue" aria-hidden="true"></span>
+            <i data-lucide="award" class="w-4 h-4 text-primary-blue shrink-0" aria-hidden="true"></i>
+            <span>Membership</span>
+          </a>
+
+          <a href="suggestions.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="message-square" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Suggestions</span>
+          </a>
+
+          <a href="banners.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="image" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Banners</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Account Actions -->
+      <div class="px-md py-lg border-t border-navy-border flex flex-col gap-xs">
+        <a href="profile.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+          <i data-lucide="user-cog" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span>Admin Profile</span>
+        </a>
+        <button type="button" data-logout-btn class="w-full flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change text-left">
+          <i data-lucide="log-out" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 lg:pl-64 flex flex-col min-w-0">
+      <!-- Top Navigation Bar -->
+      <header class="sticky top-0 z-30 bg-card-background border-b border-border px-lg sm:px-2xl py-md">
+        <div class="flex flex-wrap items-center justify-between gap-lg">
+          <div class="flex items-center gap-md">
+            <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border text-main-text hover:bg-surface-subtle transition-colors">
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+            <div>
+              <h1 class="font-headline text-headline-lg text-main-text">Membership Management</h1>
+              <p class="font-body text-body-sm text-secondary-text">Monitor Meher Handloom members and manage membership activity.</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-md">
+            <!-- Global Search -->
+            <div class="relative hidden md:block w-64 xl:w-72">
+              <i data-lucide="search" class="w-4 h-4 text-secondary-text absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+              <input id="header-search" type="search" aria-label="Search members" placeholder="Search by name, ID, email..." class="w-full pl-9 pr-md py-sm rounded bg-surface-subtle border border-border text-body-sm font-body text-main-text placeholder:text-secondary-text focus:outline-none focus:bg-card-background focus:border-primary-blue focus:ring-1 focus:ring-primary-blue transition-colors">
+            </div>
+
+            <!-- Notification Bell -->
+            <div class="relative">
+              <button id="notif-btn" type="button" aria-label="Notifications" aria-expanded="false" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-card-background text-secondary-text border border-border hover:bg-surface-subtle hover:text-main-text transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+                <i data-lucide="bell" class="w-4 h-4"></i>
+                <span id="notif-dot" hidden class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary-blue ring-2 ring-card-background"></span>
+              </button>
+
+              <div id="notif-menu" hidden class="absolute right-0 mt-sm w-80 bg-card-background border border-border rounded-lg shadow-lg z-40 py-sm">
+                <div class="px-lg py-sm border-b border-border flex items-center justify-between">
+                  <span class="font-title text-title-md text-main-text">Notifications</span>
+                  <span id="notif-count" class="font-label text-label-sm text-primary-action">0 alerts</span>
+                </div>
+                <div id="notif-list" class="divide-y divide-border max-h-72 overflow-y-auto">
+                  <div class="px-lg py-md text-body-sm text-secondary-text">Loading alerts...</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Admin Profile Dropdown -->
+            <div class="relative">
+              <button id="profile-btn" type="button" aria-expanded="false" class="flex items-center gap-sm pl-xs pr-sm py-xs rounded border border-transparent hover:bg-surface-subtle hover:border-border transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+                <span id="admin-avatar-initials" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary-navy text-on-primary-navy font-label text-label-sm border border-border shrink-0">MH</span>
+                <div class="hidden sm:flex flex-col items-start text-left">
+                  <span id="admin-name-display" class="font-label text-label-md text-main-text leading-tight">Admin</span>
+                  <span id="admin-role-display" class="font-label text-label-sm text-secondary-text leading-tight">Administrator</span>
+                </div>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-secondary-text hidden sm:block" aria-hidden="true"></i>
+              </button>
+
+              <div id="profile-menu" hidden class="absolute right-0 mt-sm w-48 bg-card-background border border-border rounded-lg shadow-lg z-40 py-xs">
+                <a href="profile.html" class="flex items-center gap-sm px-lg py-sm text-body-sm font-body text-main-text hover:bg-surface-subtle transition-colors">
+                  <i data-lucide="user-cog" class="w-4 h-4 text-secondary-text" aria-hidden="true"></i>
+                  <span>Admin Profile</span>
+                </a>
+                <div class="my-xs border-t border-border"></div>
+                <button type="button" data-logout-btn class="w-full flex items-center gap-sm px-lg py-sm text-body-sm font-body text-on-error-bg hover:bg-error-bg transition-colors text-left">
+                  <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+                  <span>Logout</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-lg sm:p-2xl flex flex-col gap-xl max-w-[1440px] w-full mx-auto">
+
+        <!-- Page Action Bar -->
+        <section aria-label="Membership Actions" class="animate-section delay-1 flex flex-wrap items-center justify-between gap-md">
+          <div class="flex flex-wrap items-center gap-sm">
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded bg-card-background border border-border font-label text-label-sm text-secondary-text tabular-nums">
+              <i data-lucide="award" class="w-3.5 h-3.5 text-primary-blue" aria-hidden="true"></i>
+              <span id="directory-summary">Meher Membership • Free Lifetime Program</span>
+            </span>
+          </div>
+          <div class="flex flex-wrap items-center gap-sm">
+            <button id="refresh-btn" type="button" class="inline-flex items-center justify-center gap-sm px-md py-sm rounded bg-card-background text-main-text border border-border font-label text-label-md hover:bg-surface-subtle hover:border-border-strong active:scale-[0.99] transition-all duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue whitespace-nowrap">
+              <i id="refresh-icon" data-lucide="refresh-cw" class="w-4 h-4 text-secondary-text" aria-hidden="true"></i>
+              <span>Refresh</span>
+            </button>
+
+            <button id="export-btn" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-primary-action text-on-primary-action font-label text-label-md hover:opacity-90 active:scale-[0.99] transition-all duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue focus-visible:ring-offset-2 whitespace-nowrap">
+              <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Export Members</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Membership Overview KPI Cards -->
+        <section aria-label="Membership Overview" class="animate-section delay-2 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-lg items-stretch">
+          <!-- KPI 1: Total Members -->
+          <article class="h-full bg-card-background border border-border rounded-lg p-lg shadow-sm hover:border-border-strong hover:shadow-md transition-all duration-state-change ease-state-change flex flex-col justify-between gap-md">
+            <div class="flex items-center justify-between gap-md">
+              <span class="font-label text-label-md text-secondary-text">Total Members</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-info-bg text-primary-action shrink-0">
+                <i data-lucide="award" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </div>
+            <div class="flex items-end justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <p id="kpi-total-members" class="font-metric text-metric-lg text-main-text tabular-nums">—</p>
+                <div class="flex items-center gap-xs flex-wrap">
+                  <span class="inline-flex items-center gap-xs px-xs py-0.5 rounded bg-info-bg text-on-info-bg font-label text-label-sm tabular-nums whitespace-nowrap">
+                    <span>Lifetime</span>
+                  </span>
+                  <span class="font-label text-label-sm text-secondary-text">enrolled members</span>
+                </div>
+              </div>
+              <svg viewBox="0 0 64 28" class="w-14 h-7 shrink-0" aria-hidden="true">
+                <path d="M2 22 L14 18 L26 17 L38 12 L50 9 L62 4" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </article>
+
+          <!-- KPI 2: Active Members -->
+          <article class="h-full bg-card-background border border-border rounded-lg p-lg shadow-sm hover:border-border-strong hover:shadow-md transition-all duration-state-change ease-state-change flex flex-col justify-between gap-md">
+            <div class="flex items-center justify-between gap-md">
+              <span class="font-label text-label-md text-secondary-text">Active Members</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-success-bg text-on-success-bg shrink-0">
+                <i data-lucide="check-circle-2" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </div>
+            <div class="flex items-end justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <p id="kpi-active-members" class="font-metric text-metric-lg text-main-text tabular-nums">—</p>
+                <div class="flex items-center gap-xs flex-wrap">
+                  <span class="inline-flex items-center gap-xs px-xs py-0.5 rounded bg-success-bg text-on-success-bg font-label text-label-sm tabular-nums whitespace-nowrap">
+                    <span id="kpi-active-pct">0%</span>
+                  </span>
+                  <span class="font-label text-label-sm text-secondary-text">active lifetime</span>
+                </div>
+              </div>
+              <svg viewBox="0 0 64 28" class="w-14 h-7 shrink-0" aria-hidden="true">
+                <path d="M2 20 L14 17 L26 16 L38 13 L50 8 L62 5" fill="none" stroke="#16A085" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </article>
+
+          <!-- KPI 3: New Members This Month -->
+          <article class="h-full bg-card-background border border-border rounded-lg p-lg shadow-sm hover:border-border-strong hover:shadow-md transition-all duration-state-change ease-state-change flex flex-col justify-between gap-md">
+            <div class="flex items-center justify-between gap-md">
+              <span class="font-label text-label-md text-secondary-text">New Members This Month</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-info-bg text-on-info-bg shrink-0">
+                <i data-lucide="user-plus" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </div>
+            <div class="flex items-end justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <p id="kpi-new-members" class="font-metric text-metric-lg text-main-text tabular-nums">—</p>
+                <div class="flex items-center gap-xs flex-wrap">
+                  <span class="inline-flex items-center gap-xs px-xs py-0.5 rounded bg-info-bg text-on-info-bg font-label text-label-sm tabular-nums whitespace-nowrap">
+                    <span id="kpi-new-month-label">This Month</span>
+                  </span>
+                  <span class="font-label text-label-sm text-secondary-text">joined</span>
+                </div>
+              </div>
+              <svg viewBox="0 0 64 28" class="w-14 h-7 shrink-0" aria-hidden="true">
+                <path d="M2 24 L14 20 L26 17 L38 15 L50 11 L62 6" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </article>
+
+          <!-- KPI 4: Birthday Benefits Eligible -->
+          <article class="h-full bg-card-background border border-border rounded-lg p-lg shadow-sm hover:border-border-strong hover:shadow-md transition-all duration-state-change ease-state-change flex flex-col justify-between gap-md">
+            <div class="flex items-center justify-between gap-md">
+              <span class="font-label text-label-md text-secondary-text">Birthday Benefits Eligible</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-success-bg text-on-success-bg shrink-0">
+                <i data-lucide="cake" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </div>
+            <div class="flex items-end justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <p id="kpi-birthday-members" class="font-metric text-metric-lg text-main-text tabular-nums">—</p>
+                <div class="flex items-center gap-xs flex-wrap">
+                  <span class="inline-flex items-center gap-xs px-xs py-0.5 rounded bg-success-bg text-on-success-bg font-label text-label-sm tabular-nums whitespace-nowrap">
+                    <span id="kpi-birthday-pct">0%</span>
+                  </span>
+                  <span class="font-label text-label-sm text-secondary-text">birthday added</span>
+                </div>
+              </div>
+              <svg viewBox="0 0 64 28" class="w-14 h-7 shrink-0" aria-hidden="true">
+                <path d="M2 21 L14 18 L26 16 L38 14 L50 10 L62 6" fill="none" stroke="#16A085" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </article>
+        </section>
+
+        <!-- Membership Information Card -->
+        <section aria-label="Membership Program Information" class="animate-section delay-3 bg-card-background border border-border rounded-lg p-xl shadow-sm">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+            <!-- Left: Program Identity & Price -->
+            <div class="lg:col-span-5 flex flex-col gap-md border-b lg:border-b-0 lg:border-r border-border pb-lg lg:pb-0 lg:pr-xl">
+              <div class="flex items-center justify-between gap-md">
+                <div class="flex items-center gap-sm">
+                  <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-info-bg text-primary-action shrink-0">
+                    <i data-lucide="sparkles" class="w-4 h-4" aria-hidden="true"></i>
+                  </span>
+                  <div>
+                    <h2 class="font-title text-title-md text-main-text">Meher Membership</h2>
+                    <p class="font-body text-body-sm text-secondary-text">Free Lifetime Membership</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center px-sm py-0.5 rounded-full bg-success-bg text-on-success-bg font-label text-label-sm tabular-nums whitespace-nowrap">
+                  <span>Price: ₹0</span>
+                </span>
+              </div>
+              <p class="font-body text-body-sm text-secondary-text">
+                Every eligible customer receives a single active lifetime membership with a unique Membership ID—no subscription fees or renewals required.
+              </p>
+            </div>
+
+            <!-- Right: Membership Benefits (loaded from DB) -->
+            <div class="lg:col-span-7 flex flex-col gap-md">
+              <span class="font-caption text-caption-xs uppercase text-secondary-text">Included Membership Benefits</span>
+              <div id="program-benefits-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                <div class="flex items-center gap-sm p-sm rounded bg-surface-subtle border border-border">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-accent-teal shrink-0" aria-hidden="true"></i>
+                  <span class="font-label text-label-md text-main-text">Exclusive member offers</span>
+                </div>
+                <div class="flex items-center gap-sm p-sm rounded bg-surface-subtle border border-border">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-accent-teal shrink-0" aria-hidden="true"></i>
+                  <span class="font-label text-label-md text-main-text">Birthday benefits</span>
+                </div>
+                <div class="flex items-center gap-sm p-sm rounded bg-surface-subtle border border-border">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-accent-teal shrink-0" aria-hidden="true"></i>
+                  <span class="font-label text-label-md text-main-text">Early access to festive promotions</span>
+                </div>
+                <div class="flex items-center gap-sm p-sm rounded bg-surface-subtle border border-border">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-accent-teal shrink-0" aria-hidden="true"></i>
+                  <span class="font-label text-label-md text-main-text">Special member discounts</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Members Table & Filters Container -->
+        <section aria-label="Meher Members Directory" class="animate-section delay-4 bg-card-background border border-border rounded-lg shadow-sm flex flex-col">
+
+          <!-- Search & Filters Toolbar -->
+          <div class="p-lg border-b border-border flex flex-col gap-md">
+            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-md">
+              <!-- Search -->
+              <div class="relative flex-1 max-w-md">
+                <i data-lucide="search" class="w-4 h-4 text-secondary-text absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+                <input id="member-search" type="search" aria-label="Search by Customer Name, Membership ID, Email or Phone" placeholder="Search by name, Membership ID, email or phone..." class="w-full pl-9 pr-md py-sm rounded bg-surface-subtle border border-border text-body-sm font-body text-main-text placeholder:text-secondary-text focus:outline-none focus:bg-card-background focus:border-primary-blue focus:ring-1 focus:ring-primary-blue transition-colors">
+              </div>
+
+              <!-- Filters -->
+              <div class="flex flex-wrap items-center gap-sm">
+                <select id="filter-status" aria-label="Filter by membership status" class="pl-md pr-2xl py-sm rounded bg-card-background border border-border font-label text-label-sm text-main-text focus:outline-none focus:border-primary-blue focus-visible:ring-2 focus-visible:ring-primary-blue transition-colors">
+                  <option value="all">Status: All</option>
+                  <option value="active">Active</option>
+                  <option value="inactive">Inactive</option>
+                </select>
+
+                <select id="filter-joined" aria-label="Filter by registration date" class="pl-md pr-2xl py-sm rounded bg-card-background border border-border font-label text-label-sm text-main-text focus:outline-none focus:border-primary-blue focus-visible:ring-2 focus-visible:ring-primary-blue transition-colors">
+                  <option value="all">Joined: All</option>
+                  <option value="30days">Last 30 Days</option>
+                  <option value="this_year">This Year</option>
+                </select>
+
+                <select id="filter-birthday" aria-label="Filter by birthday month" class="pl-md pr-2xl py-sm rounded bg-card-background border border-border font-label text-label-sm text-main-text focus:outline-none focus:border-primary-blue focus-visible:ring-2 focus-visible:ring-primary-blue transition-colors">
+                  <option value="all">Birthday Month: All</option>
+                  <option value="01">January</option>
+                  <option value="02">February</option>
+                  <option value="03">March</option>
+                  <option value="04">April</option>
+                  <option value="05">May</option>
+                  <option value="06">June</option>
+                  <option value="07">July</option>
+                  <option value="08">August</option>
+                  <option value="09">September</option>
+                  <option value="10">October</option>
+                  <option value="11">November</option>
+                  <option value="12">December</option>
+                </select>
+
+                <select id="sort-members" aria-label="Sort members" class="pl-md pr-2xl py-sm rounded bg-card-background border border-border font-label text-label-sm text-main-text focus:outline-none focus:border-primary-blue focus-visible:ring-2 focus-visible:ring-primary-blue transition-colors">
+                  <option value="newest">Sort: Newest</option>
+                  <option value="oldest">Oldest</option>
+                  <option value="mem-id">Membership ID</option>
+                </select>
+
+                <button id="clear-filters-btn" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded bg-surface-subtle border border-border font-label text-label-sm text-secondary-text hover:text-main-text hover:border-border-strong transition-colors whitespace-nowrap">
+                  <i data-lucide="rotate-ccw" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  <span>Clear Filters</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Loading Skeletons -->
+          <div id="loading-skeleton" class="p-lg flex flex-col gap-md" aria-busy="true" aria-label="Loading members">
+            <div class="flex items-center gap-lg py-sm border-b border-border">
+              <div class="w-9 h-9 rounded-full skeleton-shimmer shrink-0"></div>
+              <div class="flex-1 h-4 rounded skeleton-shimmer"></div>
+              <div class="h-4 w-28 rounded skeleton-shimmer"></div>
+              <div class="h-6 w-16 rounded-full skeleton-shimmer"></div>
+            </div>
+            <div class="flex items-center gap-lg py-sm border-b border-border">
+              <div class="w-9 h-9 rounded-full skeleton-shimmer shrink-0"></div>
+              <div class="flex-1 h-4 rounded skeleton-shimmer"></div>
+              <div class="h-4 w-28 rounded skeleton-shimmer"></div>
+              <div class="h-6 w-16 rounded-full skeleton-shimmer"></div>
+            </div>
+            <div class="flex items-center gap-lg py-sm">
+              <div class="w-9 h-9 rounded-full skeleton-shimmer shrink-0"></div>
+              <div class="flex-1 h-4 rounded skeleton-shimmer"></div>
+              <div class="h-4 w-28 rounded skeleton-shimmer"></div>
+              <div class="h-6 w-16 rounded-full skeleton-shimmer"></div>
+            </div>
+          </div>
+
+          <!-- Empty State -->
+          <div id="empty-state" hidden class="p-3xl flex flex-col items-center justify-center text-center gap-md">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-subtle border border-border text-secondary-text">
+              <i data-lucide="award" class="w-6 h-6" aria-hidden="true"></i>
+            </span>
+            <div class="flex flex-col gap-xs max-w-sm">
+              <h2 class="font-title text-title-md text-main-text">No members match your filters</h2>
+              <p class="font-body text-body-sm text-secondary-text">Try adjusting your search query, birthday month, or membership status filters.</p>
+            </div>
+            <button id="empty-reset-btn" type="button" class="inline-flex items-center gap-sm px-lg py-sm rounded bg-primary-action text-on-primary-action font-label text-label-md hover:opacity-90 transition-opacity">
+              <i data-lucide="rotate-ccw" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Clear Filters</span>
+            </button>
+          </div>
+
+          <!-- Error State -->
+          <div id="error-state" hidden class="p-3xl flex flex-col items-center justify-center text-center gap-md">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-error-bg text-on-error-bg">
+              <i data-lucide="alert-triangle" class="w-6 h-6" aria-hidden="true"></i>
+            </span>
+            <div class="flex flex-col gap-xs max-w-sm">
+              <h2 class="font-title text-title-md text-main-text">Unable to load members</h2>
+              <p id="error-message" class="font-body text-body-sm text-secondary-text">A temporary connection issue interrupted the membership sync. Please retry.</p>
+            </div>
+            <button id="retry-btn" type="button" class="inline-flex items-center gap-sm px-lg py-sm rounded bg-primary-action text-on-primary-action font-label text-label-md hover:opacity-90 transition-opacity">
+              <i data-lucide="refresh-cw" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Retry Sync</span>
+            </button>
+          </div>
+
+          <!-- Members Data Table -->
+          <div id="table-container" hidden class="w-full overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-subtle border-b border-border">
+                  <th scope="col" class="pl-lg pr-sm py-md font-caption text-caption-xs uppercase text-secondary-text">Customer</th>
+                  <th scope="col" class="px-sm py-md font-caption text-caption-xs uppercase text-secondary-text">Membership ID</th>
+                  <th scope="col" class="px-sm py-md font-caption text-caption-xs uppercase text-secondary-text">Email</th>
+                  <th scope="col" class="px-sm py-md font-caption text-caption-xs uppercase text-secondary-text">Phone Number</th>
+                  <th scope="col" class="px-sm py-md font-caption text-caption-xs uppercase text-secondary-text">Joined Date</th>
+                  <th scope="col" class="px-sm py-md font-caption text-caption-xs uppercase text-secondary-text">Birthday</th>
+                  <th scope="col" class="px-sm py-md font-caption text-caption-xs uppercase text-secondary-text">Status</th>
+                  <th scope="col" class="pl-sm pr-lg py-md font-caption text-caption-xs uppercase text-secondary-text text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="members-tbody" class="divide-y divide-border"></tbody>
+            </table>
+          </div>
+
+          <!-- Pagination Footer -->
+          <div id="pagination-bar" hidden class="px-lg py-md border-t border-border flex flex-wrap items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <span id="pagination-summary" class="font-body text-body-sm text-secondary-text tabular-nums">Showing 0 of 0 members</span>
+              <div class="flex items-center gap-xs">
+                <label for="items-per-page" class="font-body text-body-sm text-secondary-text">Rows:</label>
+                <select id="items-per-page" class="pl-sm pr-xl py-xs rounded bg-card-background border border-border font-label text-label-sm text-main-text tabular-nums focus:outline-none focus:border-primary-blue focus-visible:ring-2 focus-visible:ring-primary-blue">
+                  <option value="8" selected>8</option>
+                  <option value="12">12</option>
+                  <option value="24">24</option>
+                </select>
+              </div>
+            </div>
+
+            <nav id="pagination-controls" aria-label="Pagination" class="flex items-center gap-xs"></nav>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Member Details Slide-Over Panel -->
+  <div id="member-drawer" hidden class="fixed inset-0 z-50 flex justify-end bg-primary-navy/50" role="dialog" aria-modal="true" aria-labelledby="drawer-member-name">
+    <div class="drawer-enter bg-card-background border-l border-border w-full max-w-2xl h-full flex flex-col shadow-xl overflow-hidden">
+      <div class="px-xl py-lg border-b border-border flex items-center justify-between gap-md">
+        <div class="flex items-center gap-md">
+          <span id="drawer-avatar" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-info-bg text-on-info-bg font-headline text-title-md shrink-0">—</span>
+          <div>
+            <div class="flex items-center gap-sm flex-wrap">
+              <h2 id="drawer-member-name" class="font-headline text-headline-md text-main-text">—</h2>
+              <span id="drawer-status-badge" class="inline-flex items-center px-sm py-0.5 rounded-full bg-success-bg text-on-success-bg font-label text-label-sm">Active</span>
+            </div>
+            <p id="drawer-mem-id" class="font-body text-body-sm text-primary-action tabular-nums">— • Free Lifetime Membership</p>
+          </div>
+        </div>
+        <button id="close-drawer-btn" type="button" aria-label="Close member details" class="inline-flex items-center justify-center w-8 h-8 rounded text-secondary-text hover:bg-surface-subtle hover:text-main-text transition-colors">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="p-xl overflow-y-auto flex-1 flex flex-col gap-xl">
+        <!-- Customer & Membership Information -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-lg">
+          <div class="p-lg rounded-lg bg-surface-subtle border border-border flex flex-col gap-xs">
+            <span class="font-caption text-caption-xs uppercase text-secondary-text">Customer Information</span>
+            <p id="drawer-email" class="font-body text-body-sm text-main-text break-all">—</p>
+            <p id="drawer-phone" class="font-body text-body-sm text-main-text tabular-nums">—</p>
+            <p id="drawer-location" class="font-body text-body-sm text-secondary-text">Location: Loading...</p>
+            <p id="drawer-reg-date" class="font-body text-body-sm text-secondary-text tabular-nums">Joined: —</p>
+          </div>
+
+          <div class="p-lg rounded-lg bg-surface-subtle border border-border flex flex-col gap-xs">
+            <span class="font-caption text-caption-xs uppercase text-secondary-text">Membership Details</span>
+            <p class="font-label text-label-md text-main-text">Meher Membership (₹0)</p>
+            <p id="drawer-plan-type" class="font-body text-body-sm text-secondary-text">Type: Free Lifetime Membership</p>
+            <p id="drawer-joined-date" class="font-body text-body-sm text-secondary-text tabular-nums">Member Since: —</p>
+            <p id="drawer-birthday" class="font-body text-body-sm text-main-text tabular-nums">Birthday Benefit: Not provided</p>
+          </div>
+        </div>
+
+        <!-- Benefits Information -->
+        <div class="p-lg rounded-lg border border-border flex flex-col gap-sm">
+          <span class="font-caption text-caption-xs uppercase text-secondary-text">Active Member Benefits</span>
+          <div id="drawer-benefits-list" class="grid grid-cols-1 sm:grid-cols-2 gap-sm"></div>
+        </div>
+
+        <!-- Shopping Activity -->
+        <div class="flex flex-col gap-sm">
+          <span class="font-caption text-caption-xs uppercase text-secondary-text">Shopping Activity</span>
+          <div class="grid grid-cols-2 gap-md">
+            <div class="p-md rounded-lg border border-border bg-card-background">
+              <span class="font-label text-label-sm text-secondary-text">Total Orders</span>
+              <p id="drawer-orders" class="font-title text-title-md text-main-text tabular-nums">—</p>
+            </div>
+            <div class="p-md rounded-lg border border-border bg-card-background">
+              <span class="font-label text-label-sm text-secondary-text">Total Amount Spent</span>
+              <p id="drawer-spent" class="font-title text-title-md text-main-text tabular-nums">—</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Orders -->
+        <div class="border border-border rounded-lg overflow-hidden">
+          <div class="px-lg py-sm bg-surface-subtle border-b border-border flex items-center justify-between">
+            <span class="font-caption text-caption-xs uppercase text-secondary-text">Recent Orders</span>
+            <a id="drawer-all-orders-link" href="orders.html" class="font-label text-label-sm text-primary-action hover:underline">View All Orders</a>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-border bg-card-background">
+                  <th class="px-md py-sm font-caption text-caption-xs uppercase text-secondary-text">Order ID</th>
+                  <th class="px-md py-sm font-caption text-caption-xs uppercase text-secondary-text">Date</th>
+                  <th class="px-md py-sm font-caption text-caption-xs uppercase text-secondary-text text-right">Amount</th>
+                  <th class="px-md py-sm font-caption text-caption-xs uppercase text-secondary-text">Status</th>
+                </tr>
+              </thead>
+              <tbody id="drawer-orders-tbody" class="divide-y divide-border">
+                <tr>
+                  <td colspan="4" class="px-md py-lg text-center text-body-sm text-secondary-text">Loading orders...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-xl py-md border-t border-border bg-surface-subtle flex flex-wrap items-center justify-between gap-md">
+        <a id="drawer-profile-link" href="customers.html" class="inline-flex items-center gap-xs px-md py-sm rounded border border-border bg-card-background text-main-text font-label text-label-md hover:bg-surface-subtle transition-colors">
+          <i data-lucide="user" class="w-4 h-4 text-secondary-text" aria-hidden="true"></i>
+          <span>View Customer Profile</span>
+        </a>
+        <button id="drawer-close-footer-btn" type="button" class="px-lg py-sm rounded bg-primary-action text-on-primary-action font-label text-label-md hover:opacity-90 transition-opacity">
+          <span>Close</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Action Toast -->
+  <div id="toast" hidden class="fixed bottom-6 right-6 z-50 px-lg py-md rounded-lg bg-primary-navy text-on-primary-navy shadow-lg border border-navy-border flex items-center gap-sm">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-accent-teal shrink-0" aria-hidden="true"></i>
+    <span id="toast-message" class="font-label text-label-md">Action completed</span>
+  </div>
+
+  <script src="assets/js/admin-api.js"></script>
+  <script>
+    (() => {
+      'use strict';
+
+      let allMemberships = [];
+      let filteredMemberships = [];
+      let allBenefits = [];
+      let currentPage = 1;
+      let rowsPerPage = 8;
+      let toastTimer = null;
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const esc = (str) => String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+
+      const fmtCurrency = (val) => {
+        const num = Number(val || 0);
+        return '₹' + num.toLocaleString('en-IN', { maximumFractionDigits: 0 });
+      };
+
+      const fmtDate = (iso) => {
+        if (!iso) return '—';
+        const d = new Date(String(iso).replace(' ', 'T'));
+        if (Number.isNaN(d.getTime())) return String(iso);
+        return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+      };
+
+      const getInitials = (name) => {
+        const parts = String(name || 'M').trim().split(/\s+/);
+        if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+        return String(name || 'M').slice(0, 2).toUpperCase();
+      };
+
+      const avatarTone = (id) => {
+        const tones = [
+          'bg-info-bg text-on-info-bg',
+          'bg-success-bg text-on-success-bg',
+          'bg-warning-bg text-on-warning-bg',
+          'bg-neutral-bg text-on-neutral-bg',
+        ];
+        return tones[Math.abs(Number(id || 0)) % tones.length];
+      };
+
+      const statusBadgeHtml = (status) => {
+        const s = String(status || '').toLowerCase();
+        if (s === 'active') {
+          return '<span class="inline-flex items-center px-sm py-0.5 rounded-full bg-success-bg text-on-success-bg font-label text-label-sm whitespace-nowrap">Active</span>';
+        }
+        if (s === 'inactive') {
+          return '<span class="inline-flex items-center px-sm py-0.5 rounded-full bg-warning-bg text-on-warning-bg font-label text-label-sm whitespace-nowrap">Inactive</span>';
+        }
+        return `<span class="inline-flex items-center px-sm py-0.5 rounded-full bg-neutral-bg text-on-neutral-bg font-label text-label-sm whitespace-nowrap capitalize">${esc(status || 'Unknown')}</span>`;
+      };
+
+      const orderStatusBadge = (status) => {
+        const s = String(status || '').toLowerCase();
+        if (s === 'delivered') return '<span class="px-sm py-0.5 rounded-full bg-success-bg text-on-success-bg font-label text-label-sm">Delivered</span>';
+        if (s === 'cancelled') return '<span class="px-sm py-0.5 rounded-full bg-error-bg text-on-error-bg font-label text-label-sm">Cancelled</span>';
+        if (s === 'shipped' || s === 'processing') return `<span class="px-sm py-0.5 rounded-full bg-info-bg text-on-info-bg font-label text-label-sm capitalize">${esc(s)}</span>`;
+        return `<span class="px-sm py-0.5 rounded-full bg-warning-bg text-on-warning-bg font-label text-label-sm capitalize">${esc(s || 'Pending')}</span>`;
+      };
+
+      const animateCount = (el, target) => {
+        if (!el) return;
+        const end = Number(target || 0);
+        if (prefersReducedMotion || end === 0) {
+          el.textContent = end.toLocaleString('en-IN');
+          return;
+        }
+        const duration = 450;
+        const start = performance.now();
+        const step = (now) => {
+          const progress = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.round(eased * end).toLocaleString('en-IN');
+          if (progress < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      };
+
+      const showToast = (msg) => {
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toast-message');
+        if (!toast || !toastMsg) return;
+        toastMsg.textContent = msg;
+        toast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toast.hidden = true; }, 2800);
+      };
+
+      // DOM elements
+      const sidebar = document.getElementById('sidebar');
+      const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+      const openSidebarBtn = document.getElementById('open-sidebar-btn');
+      const closeSidebarBtn = document.getElementById('close-sidebar-btn');
+
+      const notifBtn = document.getElementById('notif-btn');
+      const notifMenu = document.getElementById('notif-menu');
+      const profileBtn = document.getElementById('profile-btn');
+      const profileMenu = document.getElementById('profile-menu');
+
+      const headerSearch = document.getElementById('header-search');
+      const memberSearch = document.getElementById('member-search');
+      const filterStatus = document.getElementById('filter-status');
+      const filterJoined = document.getElementById('filter-joined');
+      const filterBirthday = document.getElementById('filter-birthday');
+      const sortMembers = document.getElementById('sort-members');
+      const clearFiltersBtn = document.getElementById('clear-filters-btn');
+      const emptyResetBtn = document.getElementById('empty-reset-btn');
+      const itemsPerPageSelect = document.getElementById('items-per-page');
+      const refreshBtn = document.getElementById('refresh-btn');
+      const refreshIcon = document.getElementById('refresh-icon');
+      const exportBtn = document.getElementById('export-btn');
+      const retryBtn = document.getElementById('retry-btn');
+
+      const loadingSkeleton = document.getElementById('loading-skeleton');
+      const emptyState = document.getElementById('empty-state');
+      const errorState = document.getElementById('error-state');
+      const errorMessage = document.getElementById('error-message');
+      const tableContainer = document.getElementById('table-container');
+      const tbody = document.getElementById('members-tbody');
+      const paginationBar = document.getElementById('pagination-bar');
+      const paginationSummary = document.getElementById('pagination-summary');
+      const paginationControls = document.getElementById('pagination-controls');
+
+      const drawer = document.getElementById('member-drawer');
+      const closeDrawerBtn = document.getElementById('close-drawer-btn');
+      const drawerCloseFooterBtn = document.getElementById('drawer-close-footer-btn');
+
+      // Sidebar mobile controls
+      const openSidebar = () => {
+        sidebar.classList.remove('-translate-x-full');
+        sidebarBackdrop.classList.remove('hidden');
+      };
+      const closeSidebar = () => {
+        sidebar.classList.add('-translate-x-full');
+        sidebarBackdrop.classList.add('hidden');
+      };
+      openSidebarBtn?.addEventListener('click', openSidebar);
+      closeSidebarBtn?.addEventListener('click', closeSidebar);
+      sidebarBackdrop?.addEventListener('click', closeSidebar);
+
+      // Dropdowns & menus
+      const closeAllMenus = () => {
+        if (notifMenu) notifMenu.hidden = true;
+        if (notifBtn) notifBtn.setAttribute('aria-expanded', 'false');
+        if (profileMenu) profileMenu.hidden = true;
+        if (profileBtn) profileBtn.setAttribute('aria-expanded', 'false');
+        document.querySelectorAll('.row-menu').forEach((m) => { m.hidden = true; });
+      };
+
+      notifBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = !notifMenu.hidden;
+        closeAllMenus();
+        notifMenu.hidden = isOpen;
+        notifBtn.setAttribute('aria-expanded', String(!isOpen));
+      });
+
+      profileBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = !profileMenu.hidden;
+        closeAllMenus();
+        profileMenu.hidden = isOpen;
+        profileBtn.setAttribute('aria-expanded', String(!isOpen));
+      });
+
+      document.addEventListener('click', closeAllMenus);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeAllMenus();
+          if (drawer && !drawer.hidden) closeDrawer();
+        }
+      });
+
+      // Auth & Header Chrome
+      async function initShell() {
+        const res = await MeherAdminAPI.auth.me();
+        if (!res.ok || !res.data?.success) {
+          window.location.href = 'login.html';
+          return null;
+        }
+        const admin = res.data.data?.admin || {};
+        const nameEl = document.getElementById('admin-name-display');
+        const roleEl = document.getElementById('admin-role-display');
+        const avatarEl = document.getElementById('admin-avatar-initials');
+        if (nameEl) nameEl.textContent = admin.name || 'Admin';
+        if (roleEl) roleEl.textContent = admin.role || 'Administrator';
+        if (avatarEl) avatarEl.textContent = getInitials(admin.name || 'MH');
+
+        document.querySelectorAll('[data-logout-btn]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            await MeherAdminAPI.auth.logout();
+            window.location.href = 'login.html';
+          });
+        });
+
+        return admin;
+      }
+
+      async function loadHeaderAlerts() {
+        try {
+          const res = await MeherAdminAPI.dashboard.stats();
+          if (!res.ok || !res.data?.success) return;
+          const stats = res.data.data || {};
+          const kpis = stats.kpis || {};
+          const pendingOrders = Number(kpis.pending_orders || 0);
+          const pendingBadge = document.getElementById('sidebar-pending-orders');
+          if (pendingBadge) {
+            pendingBadge.textContent = String(pendingOrders);
+            pendingBadge.classList.toggle('hidden', pendingOrders <= 0);
+          }
+
+          const alerts = [];
+          if (pendingOrders > 0) {
+            alerts.push({
+              title: `${pendingOrders} pending order${pendingOrders === 1 ? '' : 's'}`,
+              sub: 'Orders awaiting confirmation or dispatch',
+              href: 'orders.html',
+            });
+          }
+          const lowStock = Array.isArray(stats.low_stock) ? stats.low_stock : [];
+          if (lowStock.length > 0) {
+            alerts.push({
+              title: `${lowStock.length} low-stock product${lowStock.length === 1 ? '' : 's'}`,
+              sub: `${lowStock[0].name || 'Product'} (${lowStock[0].stock ?? 0} left)`,
+              href: 'products.html',
+            });
+          }
+          const recentSuggestions = Array.isArray(stats.recent_suggestions) ? stats.recent_suggestions : [];
+          if (recentSuggestions.length > 0) {
+            alerts.push({
+              title: 'Recent customer suggestion',
+              sub: `${recentSuggestions[0].name || 'Customer'} • ${recentSuggestions[0].location || ''}`,
+              href: 'suggestions.html',
+            });
+          }
+
+          const notifDot = document.getElementById('notif-dot');
+          const notifCount = document.getElementById('notif-count');
+          const notifList = document.getElementById('notif-list');
+          if (notifDot) notifDot.hidden = alerts.length === 0;
+          if (notifCount) notifCount.textContent = `${alerts.length} alert${alerts.length === 1 ? '' : 's'}`;
+          if (notifList) {
+            notifList.innerHTML = alerts.length
+              ? alerts.map((a) => `
+                  <a href="${a.href}" class="block px-lg py-md hover:bg-surface-subtle transition-colors">
+                    <p class="font-label text-label-md text-main-text">${esc(a.title)}</p>
+                    <p class="font-body text-body-sm text-secondary-text">${esc(a.sub)}</p>
+                  </a>
+                `).join('')
+              : '<div class="px-lg py-md text-body-sm text-secondary-text">No active alerts</div>';
+          }
+        } catch {
+          // Non-blocking
+        }
+      }
+
+      async function loadBenefits() {
+        try {
+          const res = await MeherAdminAPI.memberships.benefits();
+          if (res.ok && res.data?.success) {
+            allBenefits = (res.data.data?.benefits || []).filter((b) => Number(b.is_active) === 1);
+            renderProgramBenefits();
+          }
+        } catch {
+          // Keep default benefit cards
+        }
+      }
+
+      function renderProgramBenefits() {
+        const grid = document.getElementById('program-benefits-grid');
+        if (!grid || allBenefits.length === 0) return;
+        grid.innerHTML = allBenefits.map((b) => `
+          <div class="flex items-start gap-sm p-sm rounded bg-surface-subtle border border-border">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-accent-teal shrink-0 mt-0.5" aria-hidden="true"></i>
+            <div class="min-w-0">
+              <span class="font-label text-label-md text-main-text block">${esc(b.title)}</span>
+              ${b.description ? `<span class="font-body text-body-sm text-secondary-text block">${esc(b.description)}</span>` : ''}
+            </div>
+          </div>
+        `).join('');
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function updateKPIs() {
+        const total = allMemberships.length;
+        const active = allMemberships.filter((m) => String(m.status || '').toLowerCase() === 'active').length;
+        const now = new Date();
+        const curMonth = now.getMonth();
+        const curYear = now.getFullYear();
+
+        const newThisMonth = allMemberships.filter((m) => {
+          if (!m.joined_at) return false;
+          const d = new Date(String(m.joined_at).replace(' ', 'T'));
+          return !Number.isNaN(d.getTime()) && d.getMonth() === curMonth && d.getFullYear() === curYear;
+        }).length;
+
+        const withBirthday = allMemberships.filter((m) => Boolean(m.date_of_birth && String(m.date_of_birth).trim())).length;
+
+        const activePct = total > 0 ? ((active / total) * 100).toFixed(1) + '%' : '0%';
+        const birthdayPct = total > 0 ? ((withBirthday / total) * 100).toFixed(1) + '%' : '0%';
+
+        animateCount(document.getElementById('kpi-total-members'), total);
+        animateCount(document.getElementById('kpi-active-members'), active);
+        animateCount(document.getElementById('kpi-new-members'), newThisMonth);
+        animateCount(document.getElementById('kpi-birthday-members'), withBirthday);
+
+        const activePctEl = document.getElementById('kpi-active-pct');
+        const birthdayPctEl = document.getElementById('kpi-birthday-pct');
+        const newMonthLabel = document.getElementById('kpi-new-month-label');
+        const dirSummary = document.getElementById('directory-summary');
+
+        if (activePctEl) activePctEl.textContent = activePct;
+        if (birthdayPctEl) birthdayPctEl.textContent = birthdayPct;
+        if (newMonthLabel) {
+          newMonthLabel.textContent = now.toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
+        }
+        if (dirSummary) {
+          dirSummary.textContent = `Meher Membership • ${total} Free Lifetime Member${total === 1 ? '' : 's'}`;
+        }
+      }
+
+      function applyFilters() {
+        const q = (memberSearch?.value || '').trim().toLowerCase();
+        const statusVal = filterStatus?.value || 'all';
+        const joinedVal = filterJoined?.value || 'all';
+        const bmonthVal = filterBirthday?.value || 'all';
+        const sortVal = sortMembers?.value || 'newest';
+
+        const now = new Date();
+        const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+        const curYear = now.getFullYear();
+
+        filteredMemberships = allMemberships.filter((m) => {
+          if (q) {
+            const hay = [
+              m.customer_name,
+              m.membership_code,
+              m.customer_email,
+              m.customer_phone,
+            ].map((v) => String(v || '').toLowerCase()).join(' ');
+            if (!hay.includes(q)) return false;
+          }
+
+          if (statusVal !== 'all' && String(m.status || '').toLowerCase() !== statusVal) {
+            return false;
+          }
+
+          if (joinedVal !== 'all') {
+            const d = m.joined_at ? new Date(String(m.joined_at).replace(' ', 'T')) : null;
+            if (!d || Number.isNaN(d.getTime())) return false;
+            if (joinedVal === '30days' && d < thirtyDaysAgo) return false;
+            if (joinedVal === 'this_year' && d.getFullYear() !== curYear) return false;
+          }
+
+          if (bmonthVal !== 'all') {
+            if (!m.date_of_birth) return false;
+            const parts = String(m.date_of_birth).split('-');
+            if (parts.length < 2 || parts[1] !== bmonthVal) return false;
+          }
+
+          return true;
+        });
+
+        filteredMemberships.sort((a, b) => {
+          if (sortVal === 'oldest') {
+            return new Date(String(a.joined_at || '').replace(' ', 'T')) - new Date(String(b.joined_at || '').replace(' ', 'T'));
+          }
+          if (sortVal === 'mem-id') {
+            return String(a.membership_code || '').localeCompare(String(b.membership_code || ''));
+          }
+          return new Date(String(b.joined_at || '').replace(' ', 'T')) - new Date(String(a.joined_at || '').replace(' ', 'T'));
+        });
+
+        renderTablePage();
+      }
+
+      function renderTablePage() {
+        const total = filteredMemberships.length;
+        const totalPages = Math.max(1, Math.ceil(total / rowsPerPage));
+        if (currentPage > totalPages) currentPage = totalPages;
+
+        const hasResults = total > 0;
+        if (emptyState) emptyState.hidden = hasResults;
+        if (tableContainer) tableContainer.hidden = !hasResults;
+        if (paginationBar) paginationBar.hidden = !hasResults;
+
+        if (!hasResults) {
+          if (tbody) tbody.innerHTML = '';
+          return;
+        }
+
+        const startIdx = (currentPage - 1) * rowsPerPage;
+        const pageItems = filteredMemberships.slice(startIdx, startIdx + rowsPerPage);
+
+        tbody.innerHTML = pageItems.map((m) => {
+          const id = Number(m.id);
+          const initials = getInitials(m.customer_name);
+          const birthdayText = m.date_of_birth ? fmtDate(m.date_of_birth) : 'Not provided';
+          const birthdayClass = m.date_of_birth ? 'text-main-text' : 'text-secondary-text';
+          const searchParam = encodeURIComponent(m.customer_email || m.customer_name || '');
+
+          return `
+            <tr class="member-row hover:bg-surface-subtle transition-colors duration-state-change" data-id="${id}">
+              <td class="pl-lg pr-sm py-md whitespace-nowrap">
+                <button type="button" data-view-id="${id}" class="open-member-btn flex items-center gap-sm text-left group">
+                  <span class="inline-flex items-center justify-center w-8 h-8 rounded-full ${avatarTone(m.customer_id || id)} font-label text-label-sm shrink-0">${esc(initials)}</span>
+                  <span class="font-label text-label-md text-main-text group-hover:text-primary-action transition-colors">${esc(m.customer_name || 'Customer')}</span>
+                </button>
+              </td>
+              <td class="px-sm py-md font-label text-label-sm text-primary-action tabular-nums whitespace-nowrap">${esc(m.membership_code || '—')}</td>
+              <td class="px-sm py-md font-body text-body-sm text-secondary-text whitespace-nowrap">${esc(m.customer_email || '—')}</td>
+              <td class="px-sm py-md font-body text-body-sm text-main-text tabular-nums whitespace-nowrap">${esc(m.customer_phone || '—')}</td>
+              <td class="px-sm py-md font-body text-body-sm text-secondary-text tabular-nums whitespace-nowrap">${esc(fmtDate(m.joined_at))}</td>
+              <td class="px-sm py-md font-body text-body-sm ${birthdayClass} tabular-nums whitespace-nowrap">${esc(birthdayText)}</td>
+              <td class="px-sm py-md whitespace-nowrap">${statusBadgeHtml(m.status)}</td>
+              <td class="pl-sm pr-lg py-md text-right relative">
+                <button type="button" data-menu-btn="${id}" aria-label="Actions for ${esc(m.customer_name || 'Member')}" class="row-menu-btn inline-flex items-center justify-center w-8 h-8 rounded border border-transparent text-secondary-text hover:bg-card-background hover:border-border hover:text-main-text transition-colors">
+                  <i data-lucide="more-vertical" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+                <div hidden data-row-menu="${id}" class="row-menu absolute right-6 top-12 w-48 bg-card-background border border-border rounded-lg shadow-lg z-30 py-xs text-left">
+                  <button type="button" data-view-id="${id}" class="w-full flex items-center gap-sm px-md py-xs text-body-sm font-body text-main-text hover:bg-surface-subtle transition-colors">
+                    <i data-lucide="eye" class="w-3.5 h-3.5 text-secondary-text" aria-hidden="true"></i>
+                    <span>View Member</span>
+                  </button>
+                  <a href="customers.html?search=${searchParam}" class="w-full flex items-center gap-sm px-md py-xs text-body-sm font-body text-main-text hover:bg-surface-subtle transition-colors">
+                    <i data-lucide="user" class="w-3.5 h-3.5 text-secondary-text" aria-hidden="true"></i>
+                    <span>View Customer Profile</span>
+                  </a>
+                  <a href="orders.html?search=${searchParam}" class="w-full flex items-center gap-sm px-md py-xs text-body-sm font-body text-main-text hover:bg-surface-subtle transition-colors">
+                    <i data-lucide="shopping-bag" class="w-3.5 h-3.5 text-primary-action" aria-hidden="true"></i>
+                    <span>View Orders</span>
+                  </a>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        if (window.lucide) lucide.createIcons();
+
+        const endIdx = Math.min(startIdx + pageItems.length, total);
+        if (paginationSummary) {
+          paginationSummary.textContent = `Showing ${startIdx + 1}–${endIdx} of ${total} member${total === 1 ? '' : 's'}`;
+        }
+
+        if (paginationControls) {
+          let btns = `
+            <button type="button" data-page="${currentPage - 1}" ${currentPage <= 1 ? 'disabled' : ''} aria-label="Previous page" class="inline-flex items-center justify-center px-sm py-xs rounded border border-border bg-card-background text-secondary-text hover:bg-surface-subtle hover:text-main-text disabled:opacity-40 disabled:pointer-events-none font-label text-label-sm transition-colors">
+              <i data-lucide="chevron-left" class="w-4 h-4" aria-hidden="true"></i>
+              <span class="hidden sm:inline">Previous</span>
+            </button>
+          `;
+          for (let p = 1; p <= totalPages; p += 1) {
+            if (p === currentPage) {
+              btns += `<button type="button" data-page="${p}" aria-current="page" class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary-action text-on-primary-action font-label text-label-sm tabular-nums">${p}</button>`;
+            } else {
+              btns += `<button type="button" data-page="${p}" class="inline-flex items-center justify-center w-8 h-8 rounded border border-border bg-card-background text-main-text hover:bg-surface-subtle font-label text-label-sm tabular-nums transition-colors">${p}</button>`;
+            }
+          }
+          btns += `
+            <button type="button" data-page="${currentPage + 1}" ${currentPage >= totalPages ? 'disabled' : ''} aria-label="Next page" class="inline-flex items-center justify-center px-sm py-xs rounded border border-border bg-card-background text-main-text hover:bg-surface-subtle disabled:opacity-40 disabled:pointer-events-none font-label text-label-sm transition-colors">
+              <span class="hidden sm:inline">Next</span>
+              <i data-lucide="chevron-right" class="w-4 h-4" aria-hidden="true"></i>
+            </button>
+          `;
+          paginationControls.innerHTML = btns;
+          if (window.lucide) lucide.createIcons();
+        }
+      }
+
+      async function loadMemberships() {
+        if (loadingSkeleton) loadingSkeleton.hidden = false;
+        if (tableContainer) tableContainer.hidden = true;
+        if (emptyState) emptyState.hidden = true;
+        if (errorState) errorState.hidden = true;
+        if (paginationBar) paginationBar.hidden = true;
+        if (refreshIcon) refreshIcon.classList.add('animate-spin');
+
+        try {
+          const res = await MeherAdminAPI.memberships.list();
+          if (!res.ok || !res.data?.success) {
+            throw new Error(res.data?.message || 'Failed to load membership records');
+          }
+          allMemberships = Array.isArray(res.data.data?.memberships) ? res.data.data.memberships : [];
+          updateKPIs();
+          applyFilters();
+        } catch (err) {
+          if (errorMessage) errorMessage.textContent = err.message || 'Unable to load membership records.';
+          if (errorState) errorState.hidden = false;
+        } finally {
+          if (loadingSkeleton) loadingSkeleton.hidden = true;
+          if (refreshIcon) refreshIcon.classList.remove('animate-spin');
+        }
+      }
+
+      async function openMemberDrawer(membershipId) {
+        const m = allMemberships.find((x) => Number(x.id) === Number(membershipId));
+        if (!m) return;
+
+        closeAllMenus();
+
+        const initials = getInitials(m.customer_name);
+        const searchParam = encodeURIComponent(m.customer_email || m.customer_name || '');
+
+        document.getElementById('drawer-avatar').textContent = initials;
+        document.getElementById('drawer-member-name').textContent = m.customer_name || 'Customer';
+        const statusEl = document.getElementById('drawer-status-badge');
+        statusEl.outerHTML = statusBadgeHtml(m.status).replace('<span ', '<span id="drawer-status-badge" ');
+
+        document.getElementById('drawer-mem-id').textContent = `${m.membership_code || '—'} • ${m.plan_name || 'Free Lifetime Membership'}`;
+        document.getElementById('drawer-email').textContent = m.customer_email || '—';
+        document.getElementById('drawer-phone').textContent = m.customer_phone || '—';
+        document.getElementById('drawer-location').textContent = 'Location: Loading...';
+        document.getElementById('drawer-reg-date').textContent = `Joined: ${fmtDate(m.joined_at)}`;
+        document.getElementById('drawer-plan-type').textContent = `Type: ${m.plan_name || 'Free Lifetime Membership'}`;
+        document.getElementById('drawer-joined-date').textContent = `Member Since: ${fmtDate(m.joined_at)}`;
+        document.getElementById('drawer-birthday').textContent = `Birthday Benefit: ${m.date_of_birth ? fmtDate(m.date_of_birth) : 'Not provided'}`;
+
+        document.getElementById('drawer-profile-link').href = `customers.html?search=${searchParam}`;
+        document.getElementById('drawer-all-orders-link').href = `orders.html?search=${searchParam}`;
+
+        const benefitsList = document.getElementById('drawer-benefits-list');
+        const activeBenefits = allBenefits.length ? allBenefits : [
+          { title: 'Exclusive member offers' },
+          { title: 'Birthday benefits' },
+          { title: 'Early access to festive promotions' },
+          { title: 'Special member discounts' },
+        ];
+        benefitsList.innerHTML = activeBenefits.map((b) => `
+          <div class="flex items-center gap-xs text-body-sm font-body text-main-text">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-accent-teal shrink-0" aria-hidden="true"></i>
+            <span>${esc(b.title)}</span>
+          </div>
+        `).join('');
+        if (window.lucide) lucide.createIcons();
+
+        document.getElementById('drawer-orders').textContent = '—';
+        document.getElementById('drawer-spent').textContent = '—';
+        const ordersTbody = document.getElementById('drawer-orders-tbody');
+        ordersTbody.innerHTML = '<tr><td colspan="4" class="px-md py-lg text-center text-body-sm text-secondary-text">Loading customer orders...</td></tr>';
+
+        drawer.hidden = false;
+
+        // Fetch full customer details & orders via existing endpoint
+        try {
+          const res = await MeherAdminAPI.customers.show(m.customer_id);
+          if (res.ok && res.data?.success) {
+            const payload = res.data.data || {};
+            const customer = payload.customer || {};
+            const addresses = Array.isArray(payload.addresses) ? payload.addresses : [];
+            const orders = Array.isArray(payload.orders) ? payload.orders : [];
+
+            const defAddr = addresses.find((a) => Number(a.is_default) === 1) || addresses[0];
+            const locText = defAddr
+              ? [defAddr.city, defAddr.state].filter(Boolean).join(', ')
+              : 'Not provided';
+            document.getElementById('drawer-location').textContent = `Location: ${locText || 'Not provided'}`;
+            if (customer.created_at) {
+              document.getElementById('drawer-reg-date').textContent = `Customer Since: ${fmtDate(customer.created_at)}`;
+            }
+
+            const totalSpent = orders.reduce((acc, o) => acc + Number(o.total_amount || 0), 0);
+            document.getElementById('drawer-orders').textContent = String(orders.length);
+            document.getElementById('drawer-spent').textContent = fmtCurrency(totalSpent);
+
+            if (orders.length === 0) {
+              ordersTbody.innerHTML = '<tr><td colspan="4" class="px-md py-lg text-center text-body-sm text-secondary-text">No orders placed yet.</td></tr>';
+            } else {
+              ordersTbody.innerHTML = orders.slice(0, 6).map((o) => `
+                <tr>
+                  <td class="px-md py-sm font-label text-label-sm text-primary-action tabular-nums">#${esc(o.order_number || o.id)}</td>
+                  <td class="px-md py-sm font-body text-body-sm text-secondary-text tabular-nums">${esc(fmtDate(o.created_at))}</td>
+                  <td class="px-md py-sm font-label text-label-sm text-main-text text-right tabular-nums">${fmtCurrency(o.total_amount)}</td>
+                  <td class="px-md py-sm">${orderStatusBadge(o.order_status)}</td>
+                </tr>
+              `).join('');
+            }
+          } else {
+            document.getElementById('drawer-location').textContent = 'Location: Unavailable';
+            ordersTbody.innerHTML = '<tr><td colspan="4" class="px-md py-lg text-center text-body-sm text-secondary-text">Unable to load orders.</td></tr>';
+          }
+        } catch {
+          document.getElementById('drawer-location').textContent = 'Location: Unavailable';
+          ordersTbody.innerHTML = '<tr><td colspan="4" class="px-md py-lg text-center text-body-sm text-secondary-text">Unable to load orders.</td></tr>';
+        }
+      }
+
+      function closeDrawer() {
+        if (drawer) drawer.hidden = true;
+      }
+
+      closeDrawerBtn?.addEventListener('click', closeDrawer);
+      drawerCloseFooterBtn?.addEventListener('click', closeDrawer);
+      drawer?.addEventListener('click', (e) => {
+        if (e.target === drawer) closeDrawer();
+      });
+
+      // Table delegation for row actions & view
+      tbody?.addEventListener('click', (e) => {
+        const menuBtn = e.target.closest('[data-menu-btn]');
+        if (menuBtn) {
+          e.stopPropagation();
+          const id = menuBtn.getAttribute('data-menu-btn');
+          const menu = tbody.querySelector(`[data-row-menu="${id}"]`);
+          const wasOpen = menu && !menu.hidden;
+          closeAllMenus();
+          if (menu) menu.hidden = wasOpen;
+          return;
+        }
+        const viewBtn = e.target.closest('[data-view-id]');
+        if (viewBtn) {
+          openMemberDrawer(viewBtn.getAttribute('data-view-id'));
+        }
+      });
+
+      // Pagination clicks
+      paginationControls?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-page]');
+        if (!btn || btn.disabled) return;
+        currentPage = Number(btn.getAttribute('data-page')) || 1;
+        renderTablePage();
+      });
+
+      itemsPerPageSelect?.addEventListener('change', () => {
+        rowsPerPage = Number(itemsPerPageSelect.value) || 8;
+        currentPage = 1;
+        renderTablePage();
+      });
+
+      // Search & Filter listeners
+      headerSearch?.addEventListener('input', () => {
+        if (memberSearch) memberSearch.value = headerSearch.value;
+        currentPage = 1;
+        applyFilters();
+      });
+
+      memberSearch?.addEventListener('input', () => {
+        if (headerSearch) headerSearch.value = memberSearch.value;
+        currentPage = 1;
+        applyFilters();
+      });
+
+      [filterStatus, filterJoined, filterBirthday, sortMembers].forEach((el) => {
+        el?.addEventListener('change', () => {
+          currentPage = 1;
+          applyFilters();
+        });
+      });
+
+      const resetFilters = () => {
+        if (headerSearch) headerSearch.value = '';
+        if (memberSearch) memberSearch.value = '';
+        if (filterStatus) filterStatus.value = 'all';
+        if (filterJoined) filterJoined.value = 'all';
+        if (filterBirthday) filterBirthday.value = 'all';
+        if (sortMembers) sortMembers.value = 'newest';
+        currentPage = 1;
+        applyFilters();
+      };
+
+      clearFiltersBtn?.addEventListener('click', resetFilters);
+      emptyResetBtn?.addEventListener('click', resetFilters);
+      refreshBtn?.addEventListener('click', () => {
+        loadMemberships();
+        loadBenefits();
+      });
+      retryBtn?.addEventListener('click', loadMemberships);
+
+      // Export CSV
+      exportBtn?.addEventListener('click', () => {
+        if (!filteredMemberships.length) {
+          showToast('No member records to export');
+          return;
+        }
+        const csvCell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+        const headers = ['Membership ID', 'Customer Name', 'Email', 'Phone', 'Joined Date', 'Birthday', 'Status'];
+        const rows = filteredMemberships.map((m) => [
+          m.membership_code || '',
+          m.customer_name || '',
+          m.customer_email || '',
+          m.customer_phone || '',
+          fmtDate(m.joined_at),
+          m.date_of_birth ? fmtDate(m.date_of_birth) : 'Not provided',
+          m.status || '',
+        ].map(csvCell).join(','));
+        const csv = [headers.map(csvCell).join(','), ...rows].join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `meher-memberships-${new Date().toISOString().slice(0, 10)}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast(`Exported ${filteredMemberships.length} member${filteredMemberships.length === 1 ? '' : 's'}`);
+      });
+
+      // Boot
+      document.addEventListener('DOMContentLoaded', async () => {
+        if (window.lucide) lucide.createIcons();
+        const admin = await initShell();
+        if (!admin) return;
+        loadHeaderAlerts();
+        await Promise.all([loadBenefits(), loadMemberships()]);
+      });
+    })();
+  </script>
+</body>
+</html>

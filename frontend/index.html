@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Meher Handloom — Premium Odisha handloom sarees, Sambalpuri sarees, cotton sarees, silk sarees, dress sets and fabrics. Authentic handwoven textiles from the looms of Odisha.">
+  <meta name="keywords"
+    content="Sambalpuri saree, handloom saree, Odisha saree, cotton saree, silk saree, ikat saree, Meher Handloom">
+  <meta name="author" content="Meher Handloom">
+  <meta property="og:title" content="Meher Handloom — Authentic Odisha Handloom">
+  <meta property="og:description"
+    content="Discover exquisite handwoven sarees and textiles from the master weavers of Odisha.">
+  <meta property="og:type" content="website">
+  <title>Meher Handloom — Authentic Odisha Handloom Sarees & Textiles</title>
+
+  <!-- Bootstrap 5 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Meher Handloom CSS -->
+  <link rel="stylesheet" href="assets/css/style.css?v=20261211d">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/responsive.css?v=20261209d">
+  <link rel="stylesheet" href="assets/css/membership.css">
+</head>
+
+<body>
+
+  <!-- ============================================================
+     PAGE LOADER
+     ============================================================ -->
+  <div id="pageLoader" class="page-loader">
+    <img src="assets/images/logo/meher-handloom-logo.svg" alt="Meher Handloom" class="loader-logo">
+    <div class="loader-bar">
+      <div class="loader-bar-fill"></div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+     ANNOUNCEMENT BAR
+     ============================================================ -->
+  <div id="announcementBar" class="announcement-bar">
+    <div class="container-fluid">
+      <div class="container">
+        <div class="d-flex align-items-center w-100" style="overflow:hidden;">
+          <div class="announcement-ticker"
+            style="display:flex;gap:4rem;white-space:nowrap;animation:marquee 32s linear infinite;">
+            <span>Free shipping on orders above ₹999</span>
+            <span>Authentic Handwoven Odisha Textiles</span>
+            <span>Direct from the Weavers — No Middlemen</span>
+            <span>New Festive Collection Now Available</span>
+            <span>Free shipping on orders above ₹999</span>
+            <span>Authentic Handwoven Odisha Textiles</span>
+            <span>Direct from the Weavers — No Middlemen</span>
+            <span>New Festive Collection Now Available</span>
+          </div>
+        </div>
+        <button id="announcementClose" class="announcement-close ms-3 flex-shrink-0" aria-label="Close announcement">
+          <i class="bi bi-x"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+     HEADER
+     ============================================================ -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+
+      <!-- Logo -->
+      <a href="index.html" class="site-logo" aria-label="Meher Handloom Home">
+        <img src="assets/images/logo/meher-handloom-logo.svg" alt="Meher Handloom" width="180" height="52"
+          onerror="this.outerHTML='<span style=\'font-family:var(--font-heading);font-size:1.3rem;font-weight:800;color:var(--color-brand-red);\'>Meher Handloom</span>'">
+      </a>
+
+      <!-- Primary Navigation -->
+      <nav class="primary-nav" aria-label="Main Navigation">
+        <div class="nav-item">
+          <a href="index.html" class="nav-link active">Home</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="pages/shop.html" class="nav-link">Shop <i class="bi bi-chevron-down nav-arrow"></i></a>
+          <div class="nav-dropdown">
+            <a href="pages/shop.html">All Products</a>
+            <a href="pages/sarees.html">All Sarees</a>
+            <a href="pages/sambalpuri-sarees.html">Sambalpuri Sarees</a>
+            <a href="pages/cotton-sarees.html">Cotton Sarees</a>
+            <a href="pages/silk-sarees.html">Silk Sarees</a>
+            <a href="pages/dress-sets.html">Dress Sets</a>
+            <a href="pages/fabrics.html">Fabrics</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="pages/store.html" class="nav-link">Store</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="pages/sarees.html" class="nav-link">Sarees <i class="bi bi-chevron-down nav-arrow"></i></a>
+          <div class="nav-dropdown">
+            <a href="pages/sambalpuri-sarees.html">Sambalpuri Sarees</a>
+            <a href="pages/cotton-sarees.html">Cotton Sarees</a>
+            <a href="pages/silk-sarees.html">Silk Sarees</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="pages/dress-sets.html" class="nav-link">Dress Sets</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="pages/about-us.html" class="nav-link">About</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="pages/contact-us.html" class="nav-link">Contact</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="pages/suggestion.html" class="nav-link">Suggestion Box</a>
+        </div>
+      </nav>
+
+      <!-- Search + Actions -->
+      <div class="header-actions">
+        <!-- Search Bar (desktop) -->
+        <div class="search-bar-wrapper d-none d-xl-block">
+          <i class="bi bi-search search-icon"></i>
+          <input type="text" placeholder="Search sarees, fabrics…" aria-label="Search" id="headerSearchInput"
+            data-search-open readonly>
+        </div>
+
+        <!-- Search icon (smaller screens) -->
+        <button class="header-action-btn d-xl-none" data-search-open aria-label="Search">
+          <i class="bi bi-search"></i>
+        </button>
+
+        <!-- Login / Register buttons (shown when logged out) -->
+        <div class="nav-auth-buttons" id="navAuthButtons">
+          <a href="pages/login.html" class="btn-nav-login">
+            <i class="bi bi-box-arrow-in-right"></i> Login
+          </a>
+          <a href="pages/register.html" class="btn-nav-register">
+            <i class="bi bi-person-plus"></i> Register
+          </a>
+        </div>
+
+        <!-- User menu pill (shown when logged in) -->
+        <div class="nav-user-menu" id="navUserMenu" hidden>
+          <button class="nav-user-trigger" aria-haspopup="true" aria-expanded="false">
+            <div class="nav-user-avatar" id="navUserInitial">U</div>
+            <span class="nav-user-name" id="navUserName">Account</span>
+            <i class="bi bi-chevron-down" style="font-size:0.65rem;color:var(--color-text-muted);"></i>
+          </button>
+          <div class="nav-user-dropdown">
+            <a href="pages/my-account.html"><i class="bi bi-grid"></i> Dashboard</a>
+            <a href="pages/my-orders.html"><i class="bi bi-bag"></i> My Orders</a>
+            <a href="pages/wishlist.html"><i class="bi bi-heart"></i> Wishlist</a>
+            <a href="pages/order-tracking.html"><i class="bi bi-geo-alt"></i> Track Order</a>
+            <div class="dropdown-divider"></div>
+            <button id="navLogoutBtn" class="logout-btn"><i class="bi bi-box-arrow-right"></i> Logout</button>
+          </div>
+        </div>
+
+        <!-- Account icon (hidden on desktop when auth buttons visible, shown on mobile) -->
+        <a href="pages/login.html" class="header-action-btn d-lg-none" id="headerAccountLink" aria-label="My Account"
+          title="My Account">
+          <i class="bi bi-person"></i>
+        </a>
+
+        <!-- Wishlist -->
+        <a href="pages/wishlist.html" class="header-action-btn" aria-label="Wishlist" title="Wishlist">
+          <i class="bi bi-heart"></i>
+          <span class="badge wishlist-badge" aria-live="polite">0</span>
+        </a>
+
+        <!-- Cart -->
+        <a href="pages/cart.html" class="header-action-btn cart-action-btn" aria-label="Shopping Bag"
+          title="Shopping Bag">
+          <i class="bi bi-bag"></i>
+          <span class="badge cart-badge" aria-live="polite">0</span>
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Open Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Overlay -->
+  <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile Navigation">
+    <div class="mobile-nav-header">
+      <img src="assets/images/logo/meher-handloom-logo.svg" alt="Meher Handloom" height="42"
+        onerror="this.outerHTML='<span style=\'font-family:var(--font-heading);font-weight:800;color:var(--color-brand-red);font-size:1.1rem;\'>Meher Handloom</span>'">
+      <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close Menu">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <div class="mobile-nav-body">
+      <a href="index.html" class="mobile-nav-link">Home</a>
+
+      <a class="mobile-nav-link" data-toggle="mobileShopMenu" href="#">
+        Shop <i class="bi bi-chevron-right nav-arrow ms-auto"></i>
+      </a>
+      <div class="mobile-nav-submenu" id="mobileShopMenu">
+        <a href="pages/shop.html">All Products</a>
+        <a href="pages/sambalpuri-sarees.html">Sambalpuri Sarees</a>
+        <a href="pages/cotton-sarees.html">Cotton Sarees</a>
+        <a href="pages/silk-sarees.html">Silk Sarees</a>
+        <a href="pages/dress-sets.html">Dress Sets</a>
+        <a href="pages/fabrics.html">Fabrics</a>
+            <a href="pages/fabrics.html">Fabrics</a>
+      </div>
+
+      <a href="pages/store.html" class="mobile-nav-link">Store</a>
+
+      <a href="pages/sarees.html" class="mobile-nav-link">Sarees</a>
+      <a href="pages/dress-sets.html" class="mobile-nav-link">Dress Sets</a>
+      <a href="pages/about-us.html" class="mobile-nav-link">About Us</a>
+      <a href="pages/contact-us.html" class="mobile-nav-link">Contact</a>
+      <a href="pages/suggestion.html" class="mobile-nav-link">Suggestion Box</a>
+
+      <div style="padding: 1.5rem 1.5rem 0.5rem; border-top: 1px solid var(--color-cream); margin-top: 0.5rem;">
+        <a href="pages/login.html" class="btn btn-primary w-full mb-2">
+          <i class="bi bi-person"></i> Sign In
+        </a>
+        <a href="pages/register.html" class="btn btn-outline w-full">
+          <i class="bi bi-person-plus"></i> Create Account
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+     SEARCH OVERLAY
+     ============================================================ -->
+  <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-overlay-inner">
+      <form class="search-overlay-input-wrap" id="searchForm">
+        <i class="bi bi-search" style="font-size:1.3rem;color:var(--color-text-muted);"></i>
+        <input type="search" id="searchOverlayInput" placeholder="Search for sarees, fabrics, collections…"
+          autocomplete="off" aria-label="Search products">
+        <button type="button" id="searchOverlayClose" aria-label="Close search">
+          <i class="bi bi-x-lg" style="font-size:1.2rem;color:var(--color-text-muted);"></i>
+        </button>
+      </form>
+
+      <div id="searchResults" style="max-width:700px;margin:1rem auto 0;"></div>
+
+      <style>
+        .search-result-item {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+          padding: 0.75rem 0;
+          border-bottom: 1px solid var(--color-cream);
+          transition: background var(--transition-fast);
+          border-radius: var(--radius-md);
+          padding: 0.75rem 1rem;
+          color: var(--color-text-primary);
+        }
+
+        .search-result-item:hover {
+          background: var(--color-ivory);
+        }
+
+        .search-result-icon {
+          width: 36px;
+          height: 36px;
+          background: var(--color-cream);
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: var(--color-brand-red);
+          flex-shrink: 0;
+        }
+
+        .search-result-name {
+          font-weight: 600;
+          font-size: 0.9rem;
+        }
+
+        .search-result-name mark {
+          background: rgba(201, 169, 110, 0.3);
+          border-radius: 2px;
+          padding: 0 2px;
+        }
+
+        .search-result-cat {
+          font-size: 0.75rem;
+          color: var(--color-text-muted);
+          margin-top: 1px;
+        }
+
+        .search-result-price {
+          margin-left: auto;
+          font-weight: 700;
+          font-size: 0.9rem;
+          white-space: nowrap;
+        }
+
+        .search-no-results {
+          text-align: center;
+          padding: 2rem;
+          color: var(--color-text-muted);
+        }
+
+        .search-no-results i {
+          font-size: 2rem;
+          display: block;
+          margin-bottom: 0.5rem;
+        }
+      </style>
+    </div>
+  </div>
+
+  <!-- ============================================================
+     HERO SECTION
+     ============================================================ -->
+  <section class="hero-section" aria-label="Featured Collections">
+
+    <!-- Background Slides -->
+    <div class="hero-bg-slider">
+      <div class="hero-slide hero-slide--portrait active">
+        <img src="assets/images/banners/image.jpeg" alt="Beautiful Sambalpuri Saree" loading="eager"
+          fetchpriority="high" width="900" height="1600">
+      </div>
+      <div class="hero-slide">
+        <img src="assets/images/banners/sambalpuri-banner-2.jpg" alt="Traditional Sambalpuri Ikat Saree" loading="lazy"
+          fetchpriority="low">
+      </div>
+      <div class="hero-slide">
+        <img src="assets/images/banners/sambalpuri-banner-3.jpg" alt="Sambalpuri Pasapali Silk Saree Collection"
+          loading="lazy" fetchpriority="low">
+      </div>
+    </div>
+    <div class="hero-overlay"></div>
+
+    <!-- Content -->
+    <div class="container position-relative" style="z-index:2;">
+      <div class="hero-content">
+        <div class="hero-badge hero-animate-badge">
+          <i class="bi bi-stars"></i> New Festive Collection 2026
+        </div>
+
+        <h1 class="hero-title hero-animate-title">
+          Woven with<br>
+          <span class="accent">Heritage,</span><br>
+          Worn with Pride
+        </h1>
+
+        <p class="hero-subtitle hero-animate-subtitle">
+          Authentic handwoven sarees and textiles from the master weavers of Odisha — each thread telling a story of
+          tradition, artistry, and love.
+        </p>
+
+        <div class="hero-actions hero-animate-actions">
+          <a href="pages/shop.html" class="btn btn-primary btn-lg">
+            <i class="bi bi-bag"></i> Shop Now
+          </a>
+          <a href="pages/sambalpuri-sarees.html" class="btn btn-outline-white btn-lg">
+            Explore Collections
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slider Dots -->
+    <div class="hero-dots">
+      <div class="hero-dot active" aria-label="Slide 1"></div>
+      <div class="hero-dot" aria-label="Slide 2"></div>
+      <div class="hero-dot" aria-label="Slide 3"></div>
+    </div>
+
+    <!-- Stats -->
+    <div class="hero-stats hero-animate-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-number" data-counter="2500" data-suffix="+">2500+</div>
+        <div class="hero-stat-label">Happy Customers</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-number" data-counter="150" data-suffix="+">150+</div>
+        <div class="hero-stat-label">Handwoven Designs</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-number" data-counter="20" data-suffix="+">20+</div>
+        <div class="hero-stat-label">Years of Craft</div>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div
+      style="position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:0.5rem;color:rgba(255,255,255,0.5);"
+      class="scroll-indicator d-none d-md-flex">
+      <span style="font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;">Scroll</span>
+      <i class="bi bi-chevron-down"></i>
+    </div>
+  </section>
+
+  <!-- ============================================================
+     TRUST BAR
+     ============================================================ -->
+  <div class="trust-bar">
+    <div class="container">
+      <div class="row g-0">
+        <div class="col-6 col-md-3">
+          <div class="trust-item">
+            <i class="bi bi-truck trust-icon"></i>
+            <div>
+              <div class="trust-title">Free Shipping</div>
+              <div class="trust-desc">On orders above ₹999</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="trust-item">
+            <i class="bi bi-shield-check trust-icon"></i>
+            <div>
+              <div class="trust-title">100% Authentic</div>
+              <div class="trust-desc">Directly from master weavers</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="trust-item">
+            <i class="bi bi-arrow-counterclockwise trust-icon"></i>
+            <div>
+              <div class="trust-title">Easy Returns</div>
+              <div class="trust-desc">7-day return policy</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="trust-item" style="border-right:none;">
+            <i class="bi bi-headset trust-icon"></i>
+            <div>
+              <div class="trust-title">Customer Support</div>
+              <div class="trust-desc">WhatsApp & call support</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+     SHOP BY CATEGORY
+     ============================================================ -->
+  <section class="categories-section section-padding">
+    <div class="container">
+      <div class="section-header" data-reveal="fade-up">
+        <span class="section-label">Our Collections</span>
+        <h2 class="section-title">Shop by Category</h2>
+        <div class="section-divider"><span class="diamond">◆</span></div>
+        <p class="section-subtitle mt-3">From the looms of Odisha — discover each unique weaving tradition</p>
+      </div>
+
+      <div class="row g-4" data-stagger="fade-up">
+
+        <div class="col-6 col-lg-3">
+          <a href="pages/sambalpuri-sarees.html" class="category-card">
+            <img src="assets/images/products/pasapali-sambalpuri.jpg" alt="Sambalpuri Sarees" class="category-card-img"
+              loading="lazy">
+            <div class="category-card-overlay"></div>
+            <div class="category-card-body">
+              <div class="category-card-title">Sambalpuri Sarees</div>
+              <div class="category-card-count">48+ Products</div>
+              <div class="category-card-cta">Shop Now <i class="bi bi-arrow-right"></i></div>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <a href="pages/sambalpuri-sarees.html?fabric=silk" class="category-card">
+            <img src="assets/images/products/sambalpuri-heritage-silk.jpg" alt="Sambalpuri Silk Sarees"
+              class="category-card-img" loading="lazy">
+            <div class="category-card-overlay"></div>
+            <div class="category-card-body">
+              <div class="category-card-title">Sambalpuri Silk Sarees</div>
+              <div class="category-card-count">24+ Products</div>
+              <div class="category-card-cta">Shop Now <i class="bi bi-arrow-right"></i></div>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <a href="pages/sambalpuri-sarees.html?fabric=cotton" class="category-card">
+            <img src="assets/images/products/saktapar-sambalpuri.jpg" alt="Sambalpuri Cotton Sarees"
+              class="category-card-img" loading="lazy">
+            <div class="category-card-overlay"></div>
+            <div class="category-card-body">
+              <div class="category-card-title">Sambalpuri Cotton Sarees</div>
+              <div class="category-card-count">36+ Products</div>
+              <div class="category-card-cta">Shop Now <i class="bi bi-arrow-right"></i></div>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <a href="pages/dress-sets.html" class="category-card">
+            <img src="assets/images/products/bomkai-sambalpuri.jpg" alt="Sambalpuri Dress Sets"
+              class="category-card-img" loading="lazy">
+            <div class="category-card-overlay"></div>
+            <div class="category-card-body">
+              <div class="category-card-title">Sambalpuri Dress Sets</div>
+              <div class="category-card-count">18+ Products</div>
+              <div class="category-card-cta">Shop Now <i class="bi bi-arrow-right"></i></div>
+            </div>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+     FEATURED COLLECTIONS
+     ============================================================ -->
+  <section class="section-padding" style="background:var(--color-ivory);">
+    <div class="container">
+      <div class="d-flex align-items-end justify-content-between mb-4 mb-md-5 flex-wrap gap-4" data-reveal="fade-up">
+        <div>
+          <span class="section-label">Handpicked for You</span>
+          <h2 class="section-title mt-2">Featured Collections</h2>
+        </div>
+        <a href="pages/shop.html" class="btn btn-outline-gold">
+          View All <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+
+      <div class="row g-4" data-stagger="fade-up">
+        <div class="col-12 col-md-6 col-lg-3">
+          <a href="pages/sambalpuri-sarees.html" class="collection-card" style="height:320px;display:block;">
+            <img src="assets/images/products/sambalpuri-ikat-detail.jpg" alt="Odisha Handloom" loading="lazy">
+            <div class="collection-card-overlay"></div>
+            <div class="collection-card-body">
+              <div class="collection-card-title">Odisha Handloom</div>
+              <div class="collection-card-desc">Timeless weaves from master craftsmen</div>
+              <div class="collection-card-link">Explore <i class="bi bi-arrow-right"></i></div>
+            </div>
+          </a>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <a href="pages/sambalpuri-sarees.html" class="collection-card" style="height:320px;display:block;">
+            <img src="assets/images/products/pasapali-sambalpuri.jpg" alt="Sambalpuri Special" loading="lazy">
+            <div class="collection-card-overlay"></div>
+            <div class="collection-card-body">
+              <div class="collection-card-title">Sambalpuri Special</div>
+              <div class="collection-card-desc">Iconic ikat patterns of western Odisha</div>
+              <div class="collection-card-link">Explore <i class="bi bi-arrow-right"></i></div>
+            </div>
+          </a>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <a href="pages/cotton-sarees.html" class="collection-card" style="height:320px;display:block;">
+            <img src="assets/images/products/dongria-sambalpuri.jpg" alt="Traditional Weaves" loading="lazy">
+            <div class="collection-card-overlay"></div>
+            <div class="collection-card-body">
+              <div class="collection-card-title">Traditional Weaves</div>
+              <div class="collection-card-desc">Pure cotton for every occasion</div>
+              <div class="collection-card-link">Explore <i class="bi bi-arrow-right"></i></div>
+            </div>
+          </a>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <a href="pages/silk-sarees.html" class="collection-card" style="height:320px;display:block;">
+            <img src="assets/images/products/tussar-sambalpuri-silk.jpg" alt="Festive Collection" loading="lazy">
+            <div class="collection-card-overlay"></div>
+            <div class="collection-card-body">
+              <div class="collection-card-title">Festive Collection</div>
+              <div class="collection-card-desc">Luxurious silks for celebrations</div>
+              <div class="collection-card-link">Explore <i class="bi bi-arrow-right"></i></div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+     BEST SELLERS
+     ============================================================ -->
+  <section class="section-padding" style="background:white;" data-section-tabs>
+    <div class="container">
+      <div class="d-flex align-items-end justify-content-between mb-4 flex-wrap gap-4" data-reveal="fade-up">
+        <div>
+          <span class="section-label">Customer Favourites</span>
+          <h2 class="section-title mt-2">Best Sellers</h2>
+        </div>
+        <div class="d-flex align-items-center gap-3 flex-wrap">
+          <div class="section-tabs mb-0">
+            <button class="section-tab-btn active" data-tab="all">All</button>
+            <button class="section-tab-btn" data-tab="sambalpuri">Sambalpuri</button>
+            <button class="section-tab-btn" data-tab="cotton">Cotton</button>
+            <button class="section-tab-btn" data-tab="silk">Silk</button>
+          </div>
+          <a href="pages/shop.html" class="btn btn-outline d-none d-md-inline-flex">
+            View All <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- All Products Tab -->
+      <div data-tab-panel="all">
+        <div class="row g-4" id="bestSellersGrid" data-stagger="fade-up">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <div class="text-center mt-8" data-reveal="fade-up">
+        <a href="pages/shop.html" class="btn btn-primary btn-lg">
+          <i class="bi bi-bag"></i> Shop All Products
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+     PROMO BANNER
+     ============================================================ -->
+  <section class="section-padding-sm" style="background:var(--color-cream);">
+    <div class="container" data-reveal="zoom-up">
+      <a href="pages/sambalpuri-sarees.html" class="promo-banner">
+        <img src="assets/images/banners/promo-sambalpuri.jpg" alt="Sambalpuri Special Sale" loading="lazy"
+          style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+        <div class="promo-banner-overlay"></div>
+        <div class="promo-banner-content">
+          <div class="promo-label">Limited Time</div>
+          <div class="promo-title">Sambalpuri Sarees — Up to 20% Off</div>
+          <div class="promo-desc">Celebrate Odisha's weaving heritage with our exclusive Sambalpuri collection</div>
+          <span class="btn btn-gold">
+            Shop Now <i class="bi bi-arrow-right"></i>
+          </span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============================================================
+     NEW ARRIVALS
+     ============================================================ -->
+  <section class="section-padding" style="background:var(--color-ivory);">
+    <div class="container">
+      <div class="d-flex align-items-end justify-content-between mb-8 flex-wrap gap-4" data-reveal="fade-up">
+        <div>
+          <span class="section-label">Fresh from the Loom</span>
+          <h2 class="section-title mt-2">New Arrivals</h2>
+        </div>
+        <a href="pages/shop.html?sort=newest" class="btn btn-outline-gold">
+          View All New <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+
+      <div class="row g-4" id="newArrivalsGrid" data-stagger="fade-up">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+     BRAND STORY
+     ============================================================ -->
+  <section class="brand-story-section section-padding-lg">
+    <div class="container">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-6" data-reveal="fade-right">
+          <div class="position-relative">
+            <img src="assets/images/artisans/weaving-sambalpuri.jpg" alt="Handloom weaving at Meher Handloom"
+              class="brand-story-img"
+              style="width:100%;border-radius:var(--radius-xl);object-fit:cover;aspect-ratio:5/6;" loading="lazy">
+            <!-- Floating badge -->
+            <div
+              style="position:absolute;bottom:2rem;right:-1.5rem;background:var(--color-brand-red);color:white;padding:1.5rem;border-radius:var(--radius-xl);text-align:center;min-width:120px;box-shadow:var(--shadow-xl);"
+              class="d-none d-lg-block">
+              <div style="font-family:var(--font-heading);font-size:2.5rem;font-weight:800;line-height:1;">20+</div>
+              <div
+                style="font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;margin-top:0.25rem;opacity:0.9;">
+                Years of<br>Craft</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6" data-reveal="fade-left">
+          <div class="brand-story-text ps-lg-4">
+            <span class="section-label">Our Heritage</span>
+            <h2 class="section-title mt-3 mb-4">The Meher Handloom Story</h2>
+
+            <p class="brand-story-body">
+              Rooted in the rich textile traditions of Odisha, Meher Handloom was born from a simple belief — that every
+              piece of handwoven cloth carries the soul of the artisan who made it. For over two decades, we have been
+              the bridge between Odisha's most talented weavers and customers who cherish authentic craft.
+            </p>
+
+            <p class="brand-story-body" style="margin-top:-0.5rem;">
+              From the iconic double-ikat Sambalpuri patterns of western Odisha to the delicate Tussar silk weaves —
+              every product in our collection is a testament to generations of weaving knowledge, passed down through
+              families who have made the loom their life.
+            </p>
+
+            <div class="brand-feature-list">
+              <div class="brand-feature-item">
+                <div class="brand-feature-icon"><i class="bi bi-patch-check"></i></div>
+                <div>
+                  <div class="brand-feature-title">100% Authentic</div>
+                  <div class="brand-feature-desc">Every piece is genuinely handwoven by skilled artisans</div>
+                </div>
+              </div>
+              <div class="brand-feature-item">
+                <div class="brand-feature-icon"><i class="bi bi-people"></i></div>
+                <div>
+                  <div class="brand-feature-title">Artisan Direct</div>
+                  <div class="brand-feature-desc">We work directly with weaving families of Odisha</div>
+                </div>
+              </div>
+              <div class="brand-feature-item">
+                <div class="brand-feature-icon"><i class="bi bi-leaf"></i></div>
+                <div>
+                  <div class="brand-feature-title">Natural Fibres</div>
+                  <div class="brand-feature-desc">Cotton, silk, and blends using traditional yarns</div>
+                </div>
+              </div>
+              <div class="brand-feature-item">
+                <div class="brand-feature-icon"><i class="bi bi-globe-asia-australia"></i></div>
+                <div>
+                  <div class="brand-feature-title">Heritage Preserved</div>
+                  <div class="brand-feature-desc">Keeping Odisha's GI-tagged weaving traditions alive</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-8 d-flex gap-3 flex-wrap">
+              <a href="pages/about-us.html" class="btn btn-outline-white btn-lg">
+                Our Story <i class="bi bi-arrow-right"></i>
+              </a>
+              <a href="pages/shop.html" class="btn btn-gold btn-lg">
+                <i class="bi bi-bag"></i> Shop Now
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+     ARTISAN SECTION
+     ============================================================ -->
+  <section class="artisan-section section-padding">
+    <div class="container">
+      <div class="section-header" data-reveal="fade-up">
+        <span class="section-label">The Hands Behind the Craft</span>
+        <h2 class="section-title">Meet Our Artisans</h2>
+        <div class="section-divider"><span class="diamond">◆</span></div>
+        <p class="section-subtitle mt-3">
+          Every thread woven with decades of dedication and inherited wisdom
+        </p>
+      </div>
+
+      <div class="row g-4" data-stagger="zoom-in">
+        <div class="col-6 col-md-3">
+          <a href="pages/about-us.html" class="artisan-card">
+            <img src="assets/images/artisans/loom-bargarh.jpg" alt="Sambalpuri Weaver" loading="lazy">
+            <div class="artisan-info">
+              <div class="artisan-name">Sambalpuri Weavers</div>
+              <div class="artisan-craft">Ikat Double-weave • Bargarh District</div>
+            </div>
+          </a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a href="pages/about-us.html" class="artisan-card">
+            <img src="assets/images/products/bomkai-extra-weft.jpg" alt="Bomkai Sambalpuri artisan" loading="lazy">
+            <div class="artisan-info">
+              <div class="artisan-name">Bomkai Craftsmen</div>
+              <div class="artisan-craft">Extra-weft Weaving • Ganjam District</div>
+            </div>
+          </a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a href="pages/about-us.html" class="artisan-card">
+            <img src="assets/images/products/tussar-sambalpuri-silk.jpg" alt="Sambalpuri Tussar silk weaver"
+              loading="lazy">
+            <div class="artisan-info">
+              <div class="artisan-name">Tussar Silk Weavers</div>
+              <div class="artisan-craft">Raw Silk • Bhagalpur — Mayurbhanj</div>
+            </div>
+          </a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a href="pages/about-us.html" class="artisan-card">
+            <img src="assets/images/artisans/weaving-sambalpuri.jpg" alt="Sambalpuri Cotton weaver" loading="lazy">
+            <div class="artisan-info">
+              <div class="artisan-name">Cotton Handloom Artisans</div>
+              <div class="artisan-craft">Plain & Ikkat Weave • Nuapatna</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+     CUSTOMER TESTIMONIALS
+     ============================================================ -->
+  <section class="testimonials-section section-padding">
+    <div class="container" data-testimonials>
+      <div class="section-header" data-reveal="fade-up">
+        <span class="section-label">What Our Customers Say</span>
+        <h2 class="section-title">Loved by Thousands</h2>
+        <div class="section-divider"><span class="diamond">◆</span></div>
+      </div>
+
+      <div class="position-relative" data-reveal="fade-up">
+        <div style="overflow:hidden;">
+          <div id="testimonialTrack" style="display:flex;gap:1.5rem;transition:transform 0.5s ease;">
+
+            <div class="testimonial-slide" style="flex:0 0 calc(33.333% - 1rem);min-width:260px;">
+              <div class="testimonial-card">
+                <p class="testimonial-text">"The Sambalpuri saree I ordered is absolutely stunning. The quality of the
+                  ikat weave and the vibrancy of the colours exceeded my expectations. This is genuine handloom — you
+                  can feel the difference!"</p>
+                <div class="testimonial-author">
+                  <div
+                    style="width:44px;height:44px;border-radius:50%;background:var(--color-brand-red);color:white;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;">
+                    P</div>
+                  <div>
+                    <div class="testimonial-author-name">Priya Sharma</div>
+                    <div class="testimonial-author-location">Bhubaneswar, Odisha</div>
+                  </div>
+                  <div class="stars ms-auto" style="color:var(--color-gold-dark);">
+                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                      class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="testimonial-slide" style="flex:0 0 calc(33.333% - 1rem);min-width:260px;">
+              <div class="testimonial-card">
+                <p class="testimonial-text">"I have been searching for authentic Bomkai cotton sarees for years. Meher
+                  Handloom is the real deal — the craftsmanship is exceptional. My mother loved her saree and
+                  immediately ordered two more!"</p>
+                <div class="testimonial-author">
+                  <div
+                    style="width:44px;height:44px;border-radius:50%;background:var(--color-gold-dark);color:white;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;">
+                    R</div>
+                  <div>
+                    <div class="testimonial-author-name">Rekha Nayak</div>
+                    <div class="testimonial-author-location">Cuttack, Odisha</div>
+                  </div>
+                  <div class="stars ms-auto" style="color:var(--color-gold-dark);">
+                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                      class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="testimonial-slide" style="flex:0 0 calc(33.333% - 1rem);min-width:260px;">
+              <div class="testimonial-card">
+                <p class="testimonial-text">"Ordered a Tussar silk saree for my sister's wedding. It arrived beautifully
+                  packed, the silk texture is magnificent, and the delivery was on time. Meher Handloom has become my
+                  go-to for authentic handlooms."</p>
+                <div class="testimonial-author">
+                  <div
+                    style="width:44px;height:44px;border-radius:50%;background:var(--color-brand-red-dark);color:white;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;">
+                    S</div>
+                  <div>
+                    <div class="testimonial-author-name">Sunita Mohapatra</div>
+                    <div class="testimonial-author-location">Bangalore, Karnataka</div>
+                  </div>
+                  <div class="stars ms-auto" style="color:var(--color-gold-dark);">
+                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                      class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="testimonial-slide" style="flex:0 0 calc(33.333% - 1rem);min-width:260px;">
+              <div class="testimonial-card">
+                <p class="testimonial-text">"The handloom fabric I purchased for my kurta is incredibly soft and the
+                  ikat pattern is gorgeous. The price is very fair for such high-quality handwoven fabric. Will
+                  definitely order again!"</p>
+                <div class="testimonial-author">
+                  <div
+                    style="width:44px;height:44px;border-radius:50%;background:var(--color-gold-dark);color:white;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;">
+                    A</div>
+                  <div>
+                    <div class="testimonial-author-name">Amit Patel</div>
+                    <div class="testimonial-author-location">Mumbai, Maharashtra</div>
+                  </div>
+                  <div class="stars ms-auto" style="color:var(--color-gold-dark);">
+                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                      class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="testimonial-slide" style="flex:0 0 calc(33.333% - 1rem);min-width:260px;">
+              <div class="testimonial-card">
+                <p class="testimonial-text">"Finally found someone who sells genuine Sambalpuri sarees at honest prices.
+                  The packaging was premium, delivery was quick, and the saree is simply beautiful. Highly recommended!"
+                </p>
+                <div class="testimonial-author">
+                  <div
+                    style="width:44px;height:44px;border-radius:50%;background:var(--color-brand-red);color:white;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;">
+                    D</div>
+                  <div>
+                    <div class="testimonial-author-name">Deepika Rath</div>
+                    <div class="testimonial-author-location">Delhi, India</div>
+                  </div>
+                  <div class="stars ms-auto" style="color:var(--color-gold-dark);">
+                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                      class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Carousel controls -->
+        <div class="carousel-controls mt-6 justify-content-center">
+          <button class="carousel-btn" id="testimonialPrev" aria-label="Previous"><i
+              class="bi bi-arrow-left"></i></button>
+          <button class="carousel-btn" id="testimonialNext" aria-label="Next"><i class="bi bi-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+     INSTAGRAM GALLERY
+     ============================================================ -->
+  <section class="section-padding-sm" style="background:white;">
+    <div class="container">
+      <div class="section-header mb-8" data-reveal="fade-up">
+        <span class="section-label">Follow our Journey</span>
+        <h2 class="section-title">@MeherHandloom</h2>
+        <p class="section-subtitle mt-3">Tag us with <strong>#MeherHandloom</strong> to be featured</p>
+      </div>
+    </div>
+
+    <!-- Full-width grid -->
+    <div class="instagram-grid" data-reveal="fade-up">
+      <a href="#" class="instagram-item" target="_blank" rel="noopener noreferrer">
+        <img src="assets/images/products/pasapali-sambalpuri.jpg" alt="Pasapali Sambalpuri Saree" loading="lazy">
+        <div class="instagram-item-overlay"><i class="bi bi-instagram"></i></div>
+      </a>
+      <a href="#" class="instagram-item" target="_blank" rel="noopener noreferrer">
+        <img src="assets/images/products/bomkai-sambalpuri.jpg" alt="Bomkai Sambalpuri Saree" loading="lazy">
+        <div class="instagram-item-overlay"><i class="bi bi-instagram"></i></div>
+      </a>
+      <a href="#" class="instagram-item" target="_blank" rel="noopener noreferrer">
+        <img src="assets/images/products/sambalpuri-heritage-silk.jpg" alt="Sambalpuri Silk Saree" loading="lazy">
+        <div class="instagram-item-overlay"><i class="bi bi-instagram"></i></div>
+      </a>
+      <a href="#" class="instagram-item" target="_blank" rel="noopener noreferrer">
+        <img src="assets/images/products/sambalpuri-ikat-detail.jpg" alt="Sambalpuri Ikat Detail" loading="lazy">
+        <div class="instagram-item-overlay"><i class="bi bi-instagram"></i></div>
+      </a>
+      <a href="#" class="instagram-item" target="_blank" rel="noopener noreferrer">
+        <img src="assets/images/products/tussar-sambalpuri-silk.jpg" alt="Sambalpuri Tussar Silk Saree" loading="lazy">
+        <div class="instagram-item-overlay"><i class="bi bi-instagram"></i></div>
+      </a>
+      <a href="#" class="instagram-item" target="_blank" rel="noopener noreferrer">
+        <img src="assets/images/products/sambalpuri-loom-weave.jpg" alt="Sambalpuri Handloom Weave" loading="lazy">
+        <div class="instagram-item-overlay"><i class="bi bi-instagram"></i></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============================================================
+     BECOME A MEHER MEMBER
+     ============================================================ -->
+  <section class="section-padding" style="background:var(--color-ivory);">
+    <div class="container">
+      <div class="home-membership-banner" data-reveal="fade-up">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-8">
+            <span class="membership-pill mb-3"><i class="bi bi-award-fill"></i> Free Lifetime Membership</span>
+            <h2 style="font-family:var(--font-heading);font-size:clamp(1.75rem,3vw,2.5rem);font-weight:700;color:#fff;margin-bottom:0.75rem;">
+              Become a <span style="color:var(--color-gold-light,#E8D5AE);font-style:italic;">Meher Member</span>
+            </h2>
+            <p style="color:rgba(255,255,255,0.82);max-width:600px;line-height:1.7;margin-bottom:1rem;">
+              Join our complimentary lifetime handloom circle for exclusive member-only offers, special birthday benefits, early access to new Sambalpuri collections, and festive promotions.
+            </p>
+            <div class="d-flex flex-wrap gap-3" style="font-size:0.85rem;color:rgba(255,255,255,0.85);">
+              <span><i class="bi bi-check2-circle me-1" style="color:var(--color-gold-light,#E8D5AE);"></i>Free Forever</span>
+              <span><i class="bi bi-check2-circle me-1" style="color:var(--color-gold-light,#E8D5AE);"></i>Early Collection Access</span>
+              <span><i class="bi bi-check2-circle me-1" style="color:var(--color-gold-light,#E8D5AE);"></i>Birthday &amp; Festive Perks</span>
+            </div>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <a href="pages/membership.html" class="btn btn-gold btn-lg">
+              <i class="bi bi-award"></i> Join Now
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+     NEWSLETTER
+     ============================================================ -->
+  <section class="newsletter-section section-padding">
+    <div class="container">
+      <div class="newsletter-content" data-reveal="fade-up">
+        <span class="section-label" style="color:rgba(255,255,255,0.8);">Stay Connected</span>
+        <h2 class="newsletter-title mt-3">Get Exclusive Offers & New Collection Alerts</h2>
+        <p class="newsletter-subtitle">Join thousands of handloom lovers and be the first to know about new arrivals and
+          special offers</p>
+
+        <form class="newsletter-form" id="newsletterForm" novalidate>
+          <input type="email" name="email" class="newsletter-input" placeholder="Enter your email address" required
+            aria-label="Email address for newsletter">
+          <button type="submit" class="btn btn-gold">
+            Subscribe <i class="bi bi-arrow-right"></i>
+          </button>
+        </form>
+
+        <p style="font-size:var(--text-xs);color:rgba(255,255,255,0.5);margin-top:1rem;">
+          No spam. Unsubscribe anytime. Your privacy is respected.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+     FOOTER
+     ============================================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-grid">
+
+          <!-- Brand Column -->
+          <div class="footer-col footer-col-brand">
+            <img src="assets/images/logo/meher-handloom-logo.svg" alt="Meher Handloom" class="footer-brand-logo"
+              onerror="this.outerHTML='<div style=\'font-family:var(--font-heading);font-size:1.5rem;font-weight:800;color:var(--color-brand-red);margin-bottom:1.25rem;\'>Meher Handloom</div>'">
+            <p class="footer-brand-desc">
+              Authentic handwoven textiles from the master weavers of Odisha. Connecting you directly with India's
+              finest handloom heritage since 2004.
+            </p>
+            <div class="footer-social">
+              <a href="#" class="footer-social-link" aria-label="Facebook" target="_blank" rel="noopener">
+                <i class="bi bi-facebook"></i>
+              </a>
+              <a href="#" class="footer-social-link" aria-label="Instagram" target="_blank" rel="noopener">
+                <i class="bi bi-instagram"></i>
+              </a>
+              <a href="#" class="footer-social-link" aria-label="WhatsApp" target="_blank" rel="noopener">
+                <i class="bi bi-whatsapp"></i>
+              </a>
+              <a href="#" class="footer-social-link" aria-label="YouTube" target="_blank" rel="noopener">
+                <i class="bi bi-youtube"></i>
+              </a>
+              <a href="#" class="footer-social-link" aria-label="Pinterest" target="_blank" rel="noopener">
+                <i class="bi bi-pinterest"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="footer-col">
+            <h3 class="footer-heading">Shop</h3>
+            <ul class="footer-links">
+              <li><a href="pages/sambalpuri-sarees.html" class="footer-link">Sambalpuri Sarees</a></li>
+              <li><a href="pages/cotton-sarees.html" class="footer-link">Cotton Sarees</a></li>
+              <li><a href="pages/silk-sarees.html" class="footer-link">Silk Sarees</a></li>
+              <li><a href="pages/dress-sets.html" class="footer-link">Dress Sets</a></li>
+              <li><a href="pages/fabrics.html" class="footer-link">Fabrics</a></li>
+              <li><a href="pages/shop.html" class="footer-link">View All</a></li>
+            </ul>
+          </div>
+
+          <!-- Customer Service -->
+          <div class="footer-col">
+            <h3 class="footer-heading">Account</h3>
+            <ul class="footer-links">
+              <li><a href="pages/login.html" class="footer-link">Sign In</a></li>
+              <li><a href="pages/register.html" class="footer-link">Create Account</a></li>
+              <li><a href="pages/my-orders.html" class="footer-link">My Orders</a></li>
+              <li><a href="pages/wishlist.html" class="footer-link">Wishlist</a></li>
+              <li><a href="pages/cart.html" class="footer-link">My Bag</a></li>
+            </ul>
+          </div>
+
+          <!-- Info + Contact -->
+          <div class="footer-col footer-col-info">
+            <h3 class="footer-heading">Information</h3>
+            <ul class="footer-links">
+              <li><a href="pages/about-us.html" class="footer-link">About Meher Handloom</a></li>
+              <li><a href="pages/contact-us.html" class="footer-link">Contact Us</a></li>
+              <li><a href="pages/faq.html" class="footer-link">FAQs</a></li>
+              <li><a href="pages/suggestion.html" class="footer-link">Suggestion Box</a></li>
+              <li><a href="pages/shipping-policy.html" class="footer-link">Shipping Policy</a></li>
+              <li><a href="pages/return-refund-policy.html" class="footer-link">Returns & Refunds</a></li>
+              <li><a href="pages/privacy-policy.html" class="footer-link">Privacy Policy</a></li>
+              <li><a href="pages/terms-conditions.html" class="footer-link">Terms & Conditions</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col footer-col-contact">
+            <h3 class="footer-heading">Contact</h3>
+            <div class="footer-contact-item">
+              <i class="bi bi-geo-alt"></i>
+              <span>Odisha, India<br><small style="opacity:0.7;">(Full address to be updated)</small></span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="bi bi-telephone"></i>
+              <a href="tel:+" style="color:inherit;">+91 XXXXX XXXXX</a>
+            </div>
+            <div class="footer-contact-item">
+              <i class="bi bi-envelope"></i>
+              <a href="mailto:info@meherhandloom.com" style="color:inherit;">info@meherhandloom.com</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <p class="footer-copyright">
+          © 2026 Meher Handloom. All rights reserved. Made with <i class="bi bi-heart-fill"
+            style="color:var(--color-brand-red);font-size:0.7em;"></i> in Odisha, India.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+     CART DRAWER
+     ============================================================ -->
+  <div class="cart-drawer-overlay" id="cartDrawerOverlay"></div>
+  <div class="cart-drawer" id="cartDrawer" aria-label="Shopping Bag" role="dialog">
+    <div class="cart-drawer-header">
+      <h2 class="cart-drawer-title">My Bag <span id="cartDrawerCount"
+          style="font-size:0.9rem;color:var(--color-text-muted);font-weight:400;"></span></h2>
+      <button class="cart-drawer-close" id="cartDrawerClose" aria-label="Close bag">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <div class="cart-drawer-body" id="cartDrawerBody">
+      <!-- Rendered by cart.js?v=20261209 -->
+    </div>
+
+    <div class="cart-drawer-footer" id="cartDrawerFooter">
+      <div class="cart-summary-row">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">₹0</span>
+      </div>
+      <div class="cart-summary-row">
+        <span>Shipping</span>
+        <span id="cartShipping">₹99</span>
+      </div>
+      <div class="cart-total-row">
+        <span>Total</span>
+        <span id="cartTotal">₹0</span>
+      </div>
+      <a href="pages/checkout.html" class="btn btn-primary w-full mb-2">
+        <i class="bi bi-lock"></i> Proceed to Checkout
+      </a>
+      <a href="pages/cart.html" class="btn btn-outline w-full">
+        View Full Cart
+      </a>
+      <p class="secure-notice">
+        <i class="bi bi-shield-check"></i> Secure checkout — your data is protected
+      </p>
+    </div>
+  </div>
+
+  <!-- Quick View Modal -->
+  <div class="modal-overlay" id="quickViewModal" role="dialog" aria-modal="true" aria-label="Quick View">
+    <div class="modal-box">
+      <button class="modal-close" id="quickViewClose" aria-label="Close">
+        <i class="bi bi-x-lg"></i>
+      </button>
+      <div class="modal-body-inner">
+        <!-- Rendered by products.js?v=20261209 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <!-- WhatsApp Float -->
+  <div class="whatsapp-float" id="whatsappFloat">
+    <a href="https://wa.me/91XXXXXXXXXX?text=Hello%20Meher%20Handloom%2C%20I%20need%20help." class="whatsapp-btn"
+      target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+      <i class="bi bi-whatsapp"></i>
+    </a>
+  </div>
+
+  <!-- ============================================================
+     SCRIPTS
+     ============================================================ -->
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Meher Handloom JS -->
+  <script src="assets/js/main.js?v=20261208l"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/navigation.js"></script>
+  <script src="assets/js/wishlist.js"></script>
+  <script src="assets/js/cart.js?v=20261209"></script>
+  <script src="assets/js/products.js?v=20261209"></script>
+  <script src="assets/js/animations.js?v=20261208m"></script>
+  <script src="assets/js/authentication.js?v=20261208c"></script>
+
+  <script>
+    // ---- Inline Suggestion Box (Homepage) ----
+    document.addEventListener('DOMContentLoaded', () => {
+
+      // Character counter
+      document.getElementById('hSugMessage')?.addEventListener('input', function () {
+        document.getElementById('hCharCount').textContent = this.value.length;
+      });
+
+      // Image validation
+      document.getElementById('hSugImage')?.addEventListener('change', function () {
+        const errEl = document.getElementById('hSugImageError');
+        errEl.style.display = 'none';
+        const file = this.files[0];
+        if (!file) return;
+        if (!['image/jpeg', 'image/jpg', 'image/png', 'image/webp'].includes(file.type)) {
+          errEl.textContent = 'Only JPG, PNG or WEBP images allowed.';
+          errEl.style.display = 'block';
+          this.value = '';
+        } else if (file.size > 5 * 1024 * 1024) {
+          errEl.textContent = 'Image must not exceed 5 MB.';
+          errEl.style.display = 'block';
+          this.value = '';
+        }
+      });
+
+      // Form submit
+      let hSubmitting = false;
+      document.getElementById('homeSuggestionForm')?.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        if (hSubmitting) return;
+
+        // Validate
+        let valid = true;
+        const checks = [
+          { el: document.getElementById('hSugName'), label: 'Full Name', min: 2 },
+          { el: document.getElementById('hSugPhone'), label: 'Phone Number', phone: true },
+          { el: document.getElementById('hSugLocation'), label: 'Location', dropdown: true },
+          { el: document.getElementById('hSugMessage'), label: 'Suggestion', min: 10 },
+        ];
+        checks.forEach(({ el, label, min, dropdown, phone }) => {
+          const val = el?.value.trim();
+          const errEl = el?.closest('.col-12, .col-md-6')?.querySelector('.form-error');
+          let err = null;
+          if (!val || (dropdown && el.value === '')) err = `${label} is required.`;
+          else if (phone && !/^[6-9]\d{9}$/.test(val.replace(/[\s\-]/g, ''))) err = 'Enter a valid 10-digit Indian mobile number.';
+          else if (min && val.length < min) err = `${label} must be at least ${min} characters.`;
+          if (errEl) {
+            if (err) { errEl.style.display = 'flex'; errEl.innerHTML = `<i class="bi bi-exclamation-circle"></i> <span>${err}</span>`; el.classList.add('error'); valid = false; }
+            else { errEl.style.display = 'none'; el.classList.remove('error'); }
+          }
+        });
+        if (!valid) return;
+
+        const btn = document.getElementById('hSugSubmitBtn');
+        hSubmitting = true;
+        btn.disabled = true;
+        btn.innerHTML = '<span style="display:inline-block;width:14px;height:14px;border:2px solid rgba(0,0,0,0.2);border-top-color:#1a1209;border-radius:50%;animation:spin 0.8s linear infinite;"></span> Submitting…';
+
+        const formData = new FormData(this);
+        const res = await MeherAPI.suggestions.submit(formData);
+
+        hSubmitting = false;
+        btn.disabled = false;
+        btn.innerHTML = '<i class="bi bi-send"></i> Submit Suggestion';
+
+        if (res.ok && res.data.success) {
+          document.getElementById('homeSugFormWrap').style.display = 'none';
+          document.getElementById('homeSugSuccess').style.display = '';
+        } else {
+          MeherToast.error('Submission Failed', res.data.message || 'Please try again.');
+        }
+      });
+    });
+    document.addEventListener('DOMContentLoaded', async () => {
+      // Load best sellers (Sambalpuri sarees & Sambalpuri-pattern dresses only)
+      const bestSellersGrid = document.getElementById('bestSellersGrid');
+      if (bestSellersGrid) {
+        bestSellersGrid.innerHTML = Array(4).fill(
+          '<div class="col-6 col-md-4 col-lg-3"><div class="skeleton" style="height:340px;border-radius:12px;"></div></div>'
+        ).join('');
+        const allBest = await MeherProductLoader.loadBestSellers();
+        const products = (allBest || []).filter(p => (p.category_slug || '') !== 'fabrics');
+        if (products.length) {
+          bestSellersGrid.innerHTML = products.slice(0, 8).map((p, i) =>
+            `<div class="col-6 col-md-4 col-lg-3">${renderProductCard(p, { animationDelay: i * 60 })}</div>`
+          ).join('');
+          bestSellersGrid.querySelectorAll('[data-reveal]').forEach(el => el.classList.add('revealed'));
+        } else {
+          bestSellersGrid.innerHTML = '<div class="col-12 text-center py-5 text-muted">No best-selling Sambalpuri products found.</div>';
+        }
+      }
+
+      // Load New Arrivals (Sambalpuri sarees & Sambalpuri-pattern dresses only)
+      const newGrid = document.getElementById('newArrivalsGrid');
+      if (newGrid) {
+        const allNew = await MeherProductLoader.loadNewArrivals();
+        const newItems = (allNew || []).filter(p => (p.category_slug || '') !== 'fabrics');
+        if (newItems.length) {
+          newGrid.innerHTML = newItems.slice(0, 4).map((p, i) =>
+            `<div class="col-6 col-md-4 col-lg-3">${renderProductCard(p, { animationDelay: i * 60 })}</div>`
+          ).join('');
+          newGrid.querySelectorAll('[data-reveal]').forEach(el => el.classList.add('revealed'));
+        }
+      }
+
+      // Re-sync wishlist & cart for newly rendered cards
+      setTimeout(() => {
+        MeherWishlist.syncUI();
+        MeherCart.init();
+      }, 100);
+
+      // Newsletter form
+      document.getElementById('newsletterForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = e.target.querySelector('[name="email"]')?.value?.trim();
+        if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          const res = await MeherAPI.newsletter.subscribe({ email, source: 'footer' });
+          MeherToast[res.ok ? 'success' : 'error'](
+            res.ok ? 'Subscribed!' : 'Error',
+            res.data.message || (res.ok ? "Thank you for subscribing!" : "Please try again.")
+          );
+          if (res.ok) e.target.reset();
+        } else {
+          MeherToast.error('Invalid email', 'Please enter a valid email address.');
+        }
+      });
+    });
+  </script>
+
+</body>
+
+</html>

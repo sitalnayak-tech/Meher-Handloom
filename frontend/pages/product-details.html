@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details — Meher Handloom</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261211d">
+  <link rel="stylesheet" href="../assets/css/animations.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css?v=20261208k">
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div id="announcementBar" class="announcement-bar">
+    <div class="container-fluid">
+      <div class="container">
+        <div class="d-flex align-items-center w-100" style="overflow:hidden;">
+          <div class="announcement-ticker" style="display:flex;gap:4rem;white-space:nowrap;animation:marquee 32s linear infinite;">
+            <span>Free shipping on orders above ₹999</span>
+            <span>Authentic Handwoven Odisha Textiles</span>
+            <span>Direct from the Weavers — No Middlemen</span>
+            <span>New Festive Collection Now Available</span>
+            <span>Free shipping on orders above ₹999</span>
+            <span>Authentic Handwoven Odisha Textiles</span>
+            <span>Direct from the Weavers — No Middlemen</span>
+            <span>New Festive Collection Now Available</span>
+          </div>
+        </div>
+        <button id="announcementClose" class="announcement-close ms-3 flex-shrink-0" aria-label="Close announcement">
+          <i class="bi bi-x"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+
+      <!-- Logo -->
+      <a href="../index.html" class="site-logo" aria-label="Meher Handloom Home">
+        <img src="../assets/images/logo/meher-handloom-logo.svg" alt="Meher Handloom" width="180" height="52"
+          onerror="this.outerHTML='<span style=\'font-family:var(--font-heading);font-size:1.3rem;font-weight:800;color:var(--color-brand-red);\'>Meher Handloom</span>'">
+      </a>
+
+      <!-- Primary Navigation -->
+      <nav class="primary-nav" aria-label="Main Navigation">
+        <div class="nav-item">
+          <a href="../index.html" class="nav-link">Home</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="shop.html" class="nav-link">Shop <i class="bi bi-chevron-down nav-arrow"></i></a>
+          <div class="nav-dropdown">
+            <a href="shop.html">All Products</a>
+            <a href="sarees.html">All Sarees</a>
+            <a href="sambalpuri-sarees.html">Sambalpuri Sarees</a>
+            <a href="cotton-sarees.html">Cotton Sarees</a>
+            <a href="silk-sarees.html">Silk Sarees</a>
+            <a href="dress-sets.html">Dress Sets</a>
+            <a href="fabrics.html">Fabrics</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="store.html" class="nav-link">Store</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="sarees.html" class="nav-link">Sarees <i class="bi bi-chevron-down nav-arrow"></i></a>
+          <div class="nav-dropdown">
+            <a href="sambalpuri-sarees.html">Sambalpuri Sarees</a>
+            <a href="cotton-sarees.html">Cotton Sarees</a>
+            <a href="silk-sarees.html">Silk Sarees</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="dress-sets.html" class="nav-link">Dress Sets</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="about-us.html" class="nav-link">About</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="contact-us.html" class="nav-link">Contact</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="suggestion.html" class="nav-link">Suggestion Box</a>
+        </div>
+      </nav>
+
+      <!-- Search + Actions -->
+      <div class="header-actions">
+        <!-- Search Bar (desktop) -->
+        <div class="search-bar-wrapper d-none d-xl-block">
+          <i class="bi bi-search search-icon"></i>
+          <input type="text" placeholder="Search sarees, fabrics…" aria-label="Search" id="headerSearchInput"
+            data-search-open readonly>
+        </div>
+
+        <!-- Search icon (smaller screens) -->
+        <button class="header-action-btn d-xl-none" data-search-open aria-label="Search">
+          <i class="bi bi-search"></i>
+        </button>
+
+        <!-- Login / Register buttons (shown when logged out) -->
+        <div class="nav-auth-buttons" id="navAuthButtons">
+          <a href="login.html" class="btn-nav-login">
+            <i class="bi bi-box-arrow-in-right"></i> Login
+          </a>
+          <a href="register.html" class="btn-nav-register">
+            <i class="bi bi-person-plus"></i> Register
+          </a>
+        </div>
+
+        <!-- User menu pill (shown when logged in) -->
+        <div class="nav-user-menu" id="navUserMenu" hidden>
+          <button class="nav-user-trigger" aria-haspopup="true" aria-expanded="false">
+            <div class="nav-user-avatar" id="navUserInitial">U</div>
+            <span class="nav-user-name" id="navUserName">Account</span>
+            <i class="bi bi-chevron-down" style="font-size:0.65rem;color:var(--color-text-muted);"></i>
+          </button>
+          <div class="nav-user-dropdown">
+            <a href="my-account.html"><i class="bi bi-grid"></i> Dashboard</a>
+            <a href="my-orders.html"><i class="bi bi-bag"></i> My Orders</a>
+            <a href="wishlist.html"><i class="bi bi-heart"></i> Wishlist</a>
+            <a href="order-tracking.html"><i class="bi bi-geo-alt"></i> Track Order</a>
+            <div class="dropdown-divider"></div>
+            <button id="navLogoutBtn" class="logout-btn"><i class="bi bi-box-arrow-right"></i> Logout</button>
+          </div>
+        </div>
+
+        <!-- Account icon (hidden on desktop when auth buttons visible, shown on mobile) -->
+        <a href="login.html" class="header-action-btn d-lg-none" id="headerAccountLink" aria-label="My Account"
+          title="My Account">
+          <i class="bi bi-person"></i>
+        </a>
+
+        <!-- Wishlist -->
+        <a href="wishlist.html" class="header-action-btn" aria-label="Wishlist" title="Wishlist">
+          <i class="bi bi-heart"></i>
+          <span class="badge wishlist-badge" aria-live="polite">0</span>
+        </a>
+
+        <!-- Cart -->
+        <a href="cart.html" class="header-action-btn cart-action-btn" aria-label="Shopping Bag" title="Shopping Bag">
+          <i class="bi bi-bag"></i>
+          <span class="badge cart-badge" aria-live="polite">0</span>
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Open Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Overlay -->
+  <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile Navigation">
+    <div class="mobile-nav-header">
+      <img src="../assets/images/logo/meher-handloom-logo.svg" alt="Meher Handloom" height="42"
+        onerror="this.outerHTML='<span style=\'font-family:var(--font-heading);font-weight:800;color:var(--color-brand-red);font-size:1.1rem;\'>Meher Handloom</span>'">
+      <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close Menu">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <div class="mobile-nav-body">
+      <a href="../index.html" class="mobile-nav-link">Home</a>
+
+      <a class="mobile-nav-link" data-toggle="mobileShopMenu" href="#">
+        Shop <i class="bi bi-chevron-right nav-arrow ms-auto"></i>
+      </a>
+      <div class="mobile-nav-submenu" id="mobileShopMenu">
+        <a href="shop.html">All Products</a>
+        <a href="sambalpuri-sarees.html">Sambalpuri Sarees</a>
+        <a href="cotton-sarees.html">Cotton Sarees</a>
+        <a href="silk-sarees.html">Silk Sarees</a>
+        <a href="dress-sets.html">Dress Sets</a>
+        <a href="fabrics.html">Fabrics</a>
+            <a href="fabrics.html">Fabrics</a>
+      </div>
+
+      <a href="store.html" class="mobile-nav-link">Store</a>
+
+      <a href="sarees.html" class="mobile-nav-link">Sarees</a>
+      <a href="dress-sets.html" class="mobile-nav-link">Dress Sets</a>
+      <a href="about-us.html" class="mobile-nav-link">About Us</a>
+      <a href="contact-us.html" class="mobile-nav-link">Contact</a>
+      <a href="suggestion.html" class="mobile-nav-link">Suggestion Box</a>
+
+      <div style="padding: 1.5rem 1.5rem 0.5rem; border-top: 1px solid var(--color-cream); margin-top: 0.5rem;">
+        <a href="login.html" class="btn btn-primary w-full mb-2">
+          <i class="bi bi-person"></i> Sign In
+        </a>
+        <a href="register.html" class="btn btn-outline w-full">
+          <i class="bi bi-person-plus"></i> Create Account
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Search Overlay -->
+  <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-overlay-inner">
+      <form class="search-overlay-input-wrap" id="searchForm">
+        <i class="bi bi-search" style="font-size:1.3rem;color:var(--color-text-muted);"></i>
+        <input type="search" id="searchOverlayInput" placeholder="Search for sarees, fabrics, collections…"
+          autocomplete="off" aria-label="Search products">
+        <button type="button" id="searchOverlayClose" aria-label="Close search">
+          <i class="bi bi-x-lg" style="font-size:1.2rem;color:var(--color-text-muted);"></i>
+        </button>
+      </form>
+      <div id="searchResults" style="max-width:700px;margin:1rem auto 0;"></div>
+    </div>
+  </div>
+
+    <!-- Product Tabs (full width below) -->
+    <div class="col-12 mt-5" data-tabs-container id="productTabsContainer">
+      <div class="product-tabs">
+        <button class="product-tab-btn active" data-tab="tab-desc">Description</button>
+        <button class="product-tab-btn" data-tab="tab-details">Product Details</button>
+        <button class="product-tab-btn" data-tab="tab-care">Care Instructions</button>
+        <button class="product-tab-btn" data-tab="tab-reviews">Reviews (${product.reviews})</button>
+      </div>
+
+      <div class="product-tab-panel active" id="tab-desc">
+        <div style="max-width:720px;">
+          <p style="font-size:1rem;color:var(--color-text-secondary);line-height:1.85;margin-bottom:1rem;">${product.description}</p>
+          <p style="font-size:1rem;color:var(--color-text-secondary);line-height:1.85;">
+            Meher Handloom works directly with weaving cooperatives and individual artisan families to bring you authentic handwoven textiles at honest prices. Each piece is unique — slight variations in pattern and colour are natural characteristics of handloom weaving.
+          </p>
+        </div>
+      </div>
+
+      <div class="product-tab-panel" id="tab-details">
+        <table class="product-attrs" style="max-width:500px;">
+          <tr><td>Product Type</td><td>Handwoven Saree</td></tr>
+          <tr><td>Fabric</td><td>${product.fabric}</td></tr>
+          <tr><td>Weave Type</td><td>${product.weave}</td></tr>
+          <tr><td>Colour</td><td>${product.color}</td></tr>
+          <tr><td>Blouse Piece</td><td>Included (0.8 metres)</td></tr>
+          <tr><td>Saree Length</td><td>5.5 metres (approx.)</td></tr>
+          <tr><td>Care</td><td>Dry clean / gentle hand wash</td></tr>
+          <tr><td>Origin</td><td>Odisha, India</td></tr>
+          <tr><td>GI Status</td><td>Geographical Indication Tagged</td></tr>
+        </table>
+      </div>
+
+      <div class="product-tab-panel" id="tab-care">
+        <ul style="max-width:600px;">
+          <li style="padding:0.5rem 0;border-bottom:1px solid var(--color-cream);font-size:0.95rem;color:var(--color-text-secondary);">
+            <i class="bi bi-check2 text-brand me-2"></i> Dry cleaning is recommended to maintain the fabric's colour and texture.
+          </li>
+          <li style="padding:0.5rem 0;border-bottom:1px solid var(--color-cream);font-size:0.95rem;color:var(--color-text-secondary);">
+            <i class="bi bi-check2 text-brand me-2"></i> If hand washing, use cold water and mild detergent. Do not soak for more than 15 minutes.
+          </li>
+          <li style="padding:0.5rem 0;border-bottom:1px solid var(--color-cream);font-size:0.95rem;color:var(--color-text-secondary);">
+            <i class="bi bi-check2 text-brand me-2"></i> Do not wring or twist the fabric.
+          </li>
+          <li style="padding:0.5rem 0;border-bottom:1px solid var(--color-cream);font-size:0.95rem;color:var(--color-text-secondary);">
+            <i class="bi bi-check2 text-brand me-2"></i> Dry in shade, never in direct sunlight to prevent colour fading.
+          </li>
+          <li style="padding:0.5rem 0;border-bottom:1px solid var(--color-cream);font-size:0.95rem;color:var(--color-text-secondary);">
+            <i class="bi bi-check2 text-brand me-2"></i> Iron on medium heat from the reverse side.
+          </li>
+          <li style="padding:0.5rem 0;font-size:0.95rem;color:var(--color-text-secondary);">
+            <i class="bi bi-check2 text-brand me-2"></i> Store wrapped in soft cotton cloth in a dry, cool place.
+          </li>
+        </ul>
+      </div>
+
+      <div class="product-tab-panel" id="tab-reviews" id="reviewsSection">
+        <!-- Review Summary -->
+        <div class="review-summary mb-6">
+          <div class="review-score-big">
+            <div class="score-number">${product.rating}</div>
+            <div class="score-stars mt-1">${MeherUtils.renderStars(product.rating)}</div>
+            <div class="score-count">${product.reviews} Reviews</div>
+          </div>
+          <div class="review-bars w-full">
+            <div class="review-bar-row">
+              <span class="review-bar-label">5</span>
+              <div class="review-bar-track"><div class="review-bar-fill" style="width:72%;"></div></div>
+              <span class="review-bar-count">72%</span>
+            </div>
+            <div class="review-bar-row">
+              <span class="review-bar-label">4</span>
+              <div class="review-bar-track"><div class="review-bar-fill" style="width:18%;"></div></div>
+              <span class="review-bar-count">18%</span>
+            </div>
+            <div class="review-bar-row">
+              <span class="review-bar-label">3</span>
+              <div class="review-bar-track"><div class="review-bar-fill" style="width:7%;"></div></div>
+              <span class="review-bar-count">7%</span>
+            </div>
+            <div class="review-bar-row">
+              <span class="review-bar-label">2</span>
+              <div class="review-bar-track"><div class="review-bar-fill" style="width:2%;"></div></div>
+              <span class="review-bar-count">2%</span>
+            </div>
+            <div class="review-bar-row">
+              <span class="review-bar-label">1</span>
+              <div class="review-bar-track"><div class="review-bar-fill" style="width:1%;"></div></div>
+              <span class="review-bar-count">1%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sample Reviews -->
+        <div class="review-card">
+          <div class="review-card-header">
+            <div class="reviewer-info">
+              <div class="reviewer-avatar">P</div>
+              <div>
+                <div class="reviewer-name">Priya S.</div>
+                <div class="review-date">November 2026</div>
+                <div class="review-verified"><i class="bi bi-patch-check-fill"></i> Verified Purchase</div>
+              </div>
+            </div>
+            <div class="stars" style="color:var(--color-gold-dark);">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+            </div>
+          </div>
+          <p class="review-text">The quality is exceptional. The ikat pattern is incredibly intricate and the colours are vivid. Fast delivery and beautifully packaged. Highly recommend!</p>
+        </div>
+
+        <div class="review-card">
+          <div class="review-card-header">
+            <div class="reviewer-info">
+              <div class="reviewer-avatar" style="background:var(--color-gold-dark);">R</div>
+              <div>
+                <div class="reviewer-name">Rekha M.</div>
+                <div class="review-date">October 2026</div>
+                <div class="review-verified"><i class="bi bi-patch-check-fill"></i> Verified Purchase</div>
+              </div>
+            </div>
+            <div class="stars" style="color:var(--color-gold-dark);">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+            </div>
+          </div>
+          <p class="review-text">Beautiful saree! Exactly as shown in the photos. The fabric is soft and the weave is tight and even. Worth every rupee. The blouse piece is also good quality.</p>
+        </div>
+
+        <!-- Write Review CTA -->
+        <div class="mt-6 p-5" style="background:var(--color-ivory);border-radius:var(--radius-xl);text-align:center;">
+          <h3 style="font-family:var(--font-heading);font-size:1.3rem;margin-bottom:0.5rem;">Share Your Experience</h3>
+          <p style="color:var(--color-text-muted);font-size:0.9rem;margin-bottom:1.5rem;">
+            Did you purchase this product? Help other shoppers by writing a review.
+          </p>
+          <a href="login.html" class="btn btn-primary">
+            <i class="bi bi-pencil"></i> Write a Review
+          </a>
+          <p class="demo-notice mt-3" style="display:inline-flex;">
+            <i class="bi bi-info-circle"></i> Review submission requires backend integration
+          </p>
+        </div>
+      </div>
+    </div>
+  `;
+
+  // Quantity logic
+  let qty = 1;
+  document.getElementById('qtyDecrement')?.addEventListener('click', () => {
+    qty = Math.max(1, qty - 1);
+    document.getElementById('qtyValue').textContent = qty;
+  });
+  document.getElementById('qtyIncrement')?.addEventListener('click', () => {
+    qty = Math.min(10, qty + 1);
+    document.getElementById('qtyValue').textContent = qty;
+  });
+
+  // Add to cart
+  document.getElementById('addToCartBtn')?.addEventListener('click', () => {
+    MeherCart.add({ id: product.id, name: product.name, price: product.price, image: product.image, qty });
+    MeherCart.openDrawer();
+  });
+
+  // Buy Now
+  document.getElementById('buyNowBtn')?.addEventListener('click', () => {
+    MeherCart.add({ id: product.id, name: product.name, price: product.price, image: product.image, qty });
+    window.location.href = 'checkout.html';
+  });
+
+  // PIN code check
+  document.getElementById('checkPincodeBtn')?.addEventListener('click', () => {
+    const pin = document.getElementById('pincodeInput').value.trim();
+    const result = document.getElementById('pincodeResult');
+    if (!/^\d{6}$/.test(pin)) {
+      result.style.display = 'flex';
+      result.innerHTML = '<span style="color:var(--color-error);"><i class="bi bi-exclamation-circle me-1"></i>Please enter a valid 6-digit PIN code.</span>';
+      return;
+    }
+    result.style.display = 'flex';
+    result.innerHTML = '<i class="bi bi-check-circle-fill me-1"></i> Delivery available in 4–6 business days. Free shipping!';
+  });
+
+  // Related products
+  const related = MEHER_PRODUCTS.filter(p => p.id !== product.id && p.category === product.category).slice(0, 4);
+  const relGrid = document.getElementById('relatedProductsGrid');
+  if (relGrid) {
+    relGrid.innerHTML = related.map((p, i) =>
+      `<div class="col-6 col-md-3">${renderProductCard(p, { animationDelay: i * 60 })}</div>`
+    ).join('');
+    setTimeout(() => {
+      MeherWishlist.syncUI();
+      MeherCart.init();
+    }, 100);
+  }
+
+  // Product tabs
+  document.querySelectorAll('.product-tab-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const tabId = this.dataset.tab;
+      document.querySelectorAll('.product-tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.product-tab-panel').forEach(p => p.classList.remove('active'));
+      this.classList.add('active');
+      document.getElementById(tabId)?.classList.add('active');
+    });
+  });
+
+  MeherWishlist.syncUI();
+});
+</script>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-grid">
+
+          <!-- Brand Column -->
+          <div class="footer-col footer-col-brand">
+            <img src="../assets/images/logo/meher-handloom-logo.svg" alt="Meher Handloom" class="footer-brand-logo"
+              onerror="this.outerHTML='<div style=\'font-family:var(--font-heading);font-size:1.5rem;font-weight:800;color:var(--color-brand-red);margin-bottom:1.25rem;\'>Meher Handloom</div>'">
+            <p class="footer-brand-desc">
+              Authentic handwoven textiles from the master weavers of Odisha. Connecting you directly with India's
+              finest handloom heritage since 2004.
+            </p>
+            <div class="footer-social">
+              <a href="#" class="footer-social-link" aria-label="Facebook" target="_blank" rel="noopener">
+                <i class="bi bi-facebook"></i>
+              </a>
+              <a href="#" class="footer-social-link" aria-label="Instagram" target="_blank" rel="noopener">
+                <i class="bi bi-instagram"></i>
+              </a>
+              <a href="#" class="footer-social-link" aria-label="WhatsApp" target="_blank" rel="noopener">
+                <i class="bi bi-whatsapp"></i>
+              </a>
+              <a href="#" class="footer-social-link" aria-label="YouTube" target="_blank" rel="noopener">
+                <i class="bi bi-youtube"></i>
+              </a>
+              <a href="#" class="footer-social-link" aria-label="Pinterest" target="_blank" rel="noopener">
+                <i class="bi bi-pinterest"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="footer-col">
+            <h3 class="footer-heading">Shop</h3>
+            <ul class="footer-links">
+              <li><a href="sambalpuri-sarees.html" class="footer-link">Sambalpuri Sarees</a></li>
+              <li><a href="cotton-sarees.html" class="footer-link">Cotton Sarees</a></li>
+              <li><a href="silk-sarees.html" class="footer-link">Silk Sarees</a></li>
+              <li><a href="dress-sets.html" class="footer-link">Dress Sets</a></li>
+              <li><a href="fabrics.html" class="footer-link">Fabrics</a></li>
+              <li><a href="shop.html" class="footer-link">View All</a></li>
+            </ul>
+          </div>
+
+          <!-- Customer Service -->
+          <div class="footer-col">
+            <h3 class="footer-heading">Account</h3>
+            <ul class="footer-links">
+              <li><a href="login.html" class="footer-link">Sign In</a></li>
+              <li><a href="register.html" class="footer-link">Create Account</a></li>
+              <li><a href="my-orders.html" class="footer-link">My Orders</a></li>
+              <li><a href="wishlist.html" class="footer-link">Wishlist</a></li>
+              <li><a href="cart.html" class="footer-link">My Bag</a></li>
+            </ul>
+          </div>
+
+          <!-- Info + Contact -->
+          <div class="footer-col footer-col-info">
+            <h3 class="footer-heading">Information</h3>
+            <ul class="footer-links">
+              <li><a href="about-us.html" class="footer-link">About Meher Handloom</a></li>
+              <li><a href="contact-us.html" class="footer-link">Contact Us</a></li>
+              <li><a href="faq.html" class="footer-link">FAQs</a></li>
+              <li><a href="suggestion.html" class="footer-link">Suggestion Box</a></li>
+              <li><a href="shipping-policy.html" class="footer-link">Shipping Policy</a></li>
+              <li><a href="return-refund-policy.html" class="footer-link">Returns &amp; Refunds</a></li>
+              <li><a href="privacy-policy.html" class="footer-link">Privacy Policy</a></li>
+              <li><a href="terms-conditions.html" class="footer-link">Terms &amp; Conditions</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col footer-col-contact">
+            <h3 class="footer-heading">Contact</h3>
+            <div class="footer-contact-item">
+              <i class="bi bi-geo-alt"></i>
+              <span>Odisha, India<br><small style="opacity:0.7;">(Full address to be updated)</small></span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="bi bi-telephone"></i>
+              <a href="tel:+" style="color:inherit;">+91 XXXXX XXXXX</a>
+            </div>
+            <div class="footer-contact-item">
+              <i class="bi bi-envelope"></i>
+              <a href="mailto:info@meherhandloom.com" style="color:inherit;">info@meherhandloom.com</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <p class="footer-copyright">
+          © 2026 Meher Handloom. All rights reserved. Made with <i class="bi bi-heart-fill"
+            style="color:var(--color-brand-red);font-size:0.7em;"></i> in Odisha, India.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+  <!-- WhatsApp Float -->
+  <div class="whatsapp-float" id="whatsappFloat">
+    <a href="https://wa.me/91XXXXXXXXXX?text=Hello%20Meher%20Handloom%2C%20I%20need%20help." class="whatsapp-btn"
+      target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+      <i class="bi bi-whatsapp"></i>
+    </a>
+  </div>
+</body>
+</html>

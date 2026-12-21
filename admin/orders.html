@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders Management — Meher Handloom Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#17243A',
+        'on-primary-navy': '#FFFFFF',
+        'navy-hover': '#243147',
+        'navy-border': '#2A3952',
+        'navy-muted': '#9FABC7',
+        'main-background': '#F4F6FA',
+        'card-background': '#FFFFFF',
+        'surface-subtle': '#F9FAFB',
+        'primary-blue': '#3B82F6',
+        'primary-action': '#2563EB',
+        'on-primary-action': '#FFFFFF',
+        'accent-teal': '#16A085',
+        'main-text': '#1F2937',
+        'secondary-text': '#6B7280',
+        'muted-text': '#9CA3AF',
+        'border': '#E5E7EB',
+        'border-strong': '#D1D5DB',
+        'info-bg': '#EFF6FF',
+        'on-info-bg': '#1E40AF',
+        'success-bg': '#ECFDF5',
+        'on-success-bg': '#065F46',
+        'warning-bg': '#FFFBEB',
+        'on-warning-bg': '#92400E',
+        'error-bg': '#FEF2F2',
+        'on-error-bg': '#991B1B',
+        'neutral-bg': '#F3F4F6',
+        'on-neutral-bg': '#374151',
+        'chart-indigo': '#6366F1',
+        'chart-amber': '#F59E0B',
+        'chart-rose': '#EF4444',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'metric': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'metric-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'caption-xs': ['11px', { lineHeight: '16px', letterSpacing: '0.04em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '320ms',
+        'chart-draw': '500ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'chart-draw': '80ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'chart-draw': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes modalPop {
+      from {
+        transform: scale(0.98) translateY(6px);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+      }
+    }
+    @keyframes shimmer {
+      0% { background-position: -400px 0; }
+      100% { background-position: 400px 0; }
+    }
+    .animate-section {
+      animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .delay-1 { animation-delay: 0.03s; }
+    .delay-2 { animation-delay: 0.07s; }
+    .delay-3 { animation-delay: 0.11s; }
+    .modal-panel-enter {
+      animation: modalPop 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .skeleton-shimmer {
+      background: linear-gradient(90deg, #F3F4F6 25%, #E5E7EB 50%, #F3F4F6 75%);
+      background-size: 800px 100%;
+      animation: shimmer 1.4s infinite linear;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-section,
+      .modal-panel-enter,
+      .skeleton-shimmer {
+        animation: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-main-background text-main-text font-body">
+
+  <div class="min-h-screen flex bg-main-background">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-primary-navy/50 z-40 lg:hidden hidden transition-opacity" aria-hidden="true"></div>
+
+    <!-- Fixed Left Sidebar -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 min-h-screen bg-primary-navy text-on-primary-navy flex flex-col justify-between border-r border-navy-border transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
+      <div>
+        <!-- Brand Header with Exact Original Logo -->
+        <div class="px-xl py-lg border-b border-navy-border flex items-center justify-between gap-md">
+          <div class="flex flex-col items-start gap-xs">
+            <a href="index.html" class="inline-flex items-center bg-white/95 px-md py-xs rounded-lg shadow-sm">
+              <img src="../frontend/assets/images/logo/meher-handloom-logo.svg" alt="Meher Handloom" class="h-8 w-auto object-contain">
+            </a>
+            <span data-design-text-token="caption-xs" class="font-caption text-caption-xs uppercase text-navy-muted tracking-wider pl-xs">Admin Panel</span>
+          </div>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden p-xs rounded text-navy-muted hover:text-on-primary-navy hover:bg-navy-hover transition-colors">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary Sidebar" class="px-md py-lg flex flex-col gap-xs">
+          <a href="index.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Dashboard</span>
+          </a>
+
+          <a href="products.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="package" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Products</span>
+          </a>
+
+          <a href="orders.html" aria-current="page" class="relative flex items-center gap-md px-md py-sm rounded bg-navy-hover text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <span class="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r bg-primary-blue" aria-hidden="true"></span>
+            <i data-lucide="shopping-bag" class="w-4 h-4 text-primary-blue shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Orders</span>
+          </a>
+
+          <a href="customers.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="users" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Customers</span>
+          </a>
+
+          <a href="memberships.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="award" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Membership</span>
+          </a>
+
+          <a href="suggestions.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="message-square" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Suggestions</span>
+          </a>
+
+          <a href="banners.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="image" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Banners</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Account Actions -->
+      <div class="px-md py-lg border-t border-navy-border flex flex-col gap-xs">
+        <a href="profile.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+          <i data-lucide="user-cog" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span data-design-text-token="label-md">Admin Profile</span>
+        </a>
+        <button type="button" data-logout-btn class="w-full flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change text-left">
+          <i data-lucide="log-out" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span data-design-text-token="label-md">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 lg:pl-64 flex flex-col min-w-0">
+      <!-- Top Navigation Bar -->
+      <header class="sticky top-0 z-30 bg-card-background border-b border-border px-lg sm:px-2xl py-md">
+        <div class="flex flex-wrap items-center justify-between gap-lg">
+          <div class="flex items-center gap-md">
+            <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border text-main-text hover:bg-surface-subtle transition-colors">
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+            <div>
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-main-text">Orders Management</h1>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Monitor and manage customer orders.</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-md">
+            <!-- Global Search -->
+            <div class="relative hidden md:block w-64 xl:w-72">
+              <i data-lucide="search" class="w-4 h-4 text-secondary-text absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+              <input id="global-search" type="search" aria-label="Search orders" placeholder="Search orders, customer, phone..." class="w-full pl-9 pr-md py-sm rounded bg-surface-subtle border border-border text-body-sm font-body text-main-text placeholder:text-secondary-text focus:outline-none focus:bg-card-background focus:border-primary-blue focus:ring-1 focus:ring-primary-blue transition-colors">
+            </div>
+
+            <!-- Notification Bell -->
+            <div class="relative">
+              <button id="notif-btn" type="button" aria-label="Notifications" aria-expanded="false" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-card-background text-secondary-text border border-border hover:bg-surface-subtle hover:text-main-text transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+                <i data-lucide="bell" class="w-4 h-4"></i>
+                <span id="notif-dot" hidden class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary-blue ring-2 ring-card-background"></span>
+              </button>
+
+              <div id="notif-menu" hidden class="absolute right-0 mt-sm w-80 bg-card-background border border-border rounded-lg shadow-lg z-40 py-sm">
+                <div class="px-lg py-sm border-b border-border flex items-center justify-between">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-main-text">Order Alerts</span>
+                  <span id="notif-count-label" data-design-text-token="label-sm" class="font-label text-label-sm text-primary-action">0 pending</span>
+                </div>
+                <div id="notif-list" class="divide-y divide-border max-h-72 overflow-y-auto">
+                  <div class="px-lg py-md text-body-sm text-secondary-text">Loading alerts...</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Admin Profile Dropdown -->
+            <div class="relative">
+              <button id="profile-btn" type="button" aria-expanded="false" class="flex items-center gap-sm pl-xs pr-sm py-xs rounded border border-transparent hover:bg-surface-subtle hover:border-border transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+                <span id="admin-avatar-initials" class="w-8 h-8 rounded-full bg-primary-navy text-on-primary-navy font-label text-label-sm inline-flex items-center justify-center border border-border shrink-0">MH</span>
+                <div class="hidden sm:flex flex-col items-start text-left">
+                  <span id="admin-display-name" data-design-text-token="label-md" class="font-label text-label-md text-main-text leading-tight">Admin</span>
+                  <span id="admin-display-role" data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text leading-tight">Store Manager</span>
+                </div>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-secondary-text hidden sm:block" aria-hidden="true"></i>
+              </button>
+
+              <div id="profile-menu" hidden class="absolute right-0 mt-sm w-48 bg-card-background border border-border rounded-lg shadow-lg z-40 py-xs">
+                <a href="profile.html" class="flex items-center gap-sm px-lg py-sm text-body-sm font-body text-main-text hover:bg-surface-subtle transition-colors">
+                  <i data-lucide="user-cog" class="w-4 h-4 text-secondary-text" aria-hidden="true"></i>
+                  <span data-design-text-token="body-sm">Admin Profile</span>
+                </a>
+                <div class="my-xs border-t border-border"></div>
+                <button type="button" data-logout-btn class="w-full flex items-center gap-sm px-lg py-sm text-body-sm font-body text-on-error-bg hover:bg-error-bg transition-colors text-left">
+                  <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+                  <span data-design-text-token="body-sm">Logout</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-lg sm:p-2xl flex flex-col gap-xl max-w-[1440px] w-full mx-auto">
+
+        <!-- Page Action Bar -->
+        <section aria-label="Order Actions" class="animate-section delay-1 flex flex-wrap items-center justify-between gap-md">
+          <div class="flex flex-wrap items-center gap-sm">
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded bg-card-background border border-border font-label text-label-sm text-secondary-text tabular-nums">
+              <i data-lucide="truck" class="w-3.5 h-3.5 text-primary-blue" aria-hidden="true"></i>
+              <span id="live-queue-label" data-design-text-token="label-sm">Order Fulfillment • Syncing...</span>
+            </span>
+          </div>
+          <div class="flex flex-wrap items-center gap-sm">
+            <button id="refresh-btn" type="button" class="inline-flex items-center justify-center gap-sm px-md py-sm rounded bg-card-background text-main-text border border-border font-label text-label-md hover:bg-surface-subtle hover:border-border-strong active:scale-[0.99] transition-all duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue whitespace-nowrap">
+              <i id="refresh-icon" data-lucide="refresh-cw" class="w-4 h-4 text-secondary-text" aria-hidden="true"></i>
+              <span data-design-text-token="label-md">Refresh</span>
+            </button>
+
+            <button id="export-btn" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-primary-action text-on-primary-action font-label text-label-md hover:opacity-90 active:scale-[0.99] transition-all duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue focus-visible:ring-offset-2 whitespace-nowrap">
+              <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+              <span data-design-text-token="label-md">Export Orders</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Order Summary KPI Cards -->
+        <section aria-label="Order Summary" class="animate-section delay-2 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-lg items-stretch">
+          <!-- KPI 1: Total Orders -->
+          <article class="h-full bg-card-background border border-border rounded-lg p-lg shadow-sm hover:border-border-strong hover:shadow-md transition-all duration-state-change ease-state-change flex flex-col justify-between gap-md">
+            <div class="flex items-center justify-between gap-md">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-secondary-text">Total Orders</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-info-bg text-primary-action shrink-0">
+                <i data-lucide="shopping-bag" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </div>
+            <div class="flex items-end justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <p id="kpi-total-orders" class="font-metric text-metric-lg text-main-text tabular-nums">0</p>
+                <div class="flex items-center gap-xs flex-wrap">
+                  <span id="kpi-total-badge" class="inline-flex items-center gap-xs px-xs py-0.5 rounded bg-info-bg text-on-info-bg font-label text-label-sm tabular-nums whitespace-nowrap">
+                    <span id="kpi-total-sub">₹0 total</span>
+                  </span>
+                </div>
+              </div>
+              <svg viewBox="0 0 64 28" class="w-14 h-7 shrink-0" aria-hidden="true">
+                <path d="M2 22 L14 19 L26 20 L38 13 L50 10 L62 5" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </article>
+
+          <!-- KPI 2: Pending Orders -->
+          <article class="h-full bg-card-background border border-border rounded-lg p-lg shadow-sm hover:border-border-strong hover:shadow-md transition-all duration-state-change ease-state-change flex flex-col justify-between gap-md">
+            <div class="flex items-center justify-between gap-md">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-secondary-text">Pending Orders</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-warning-bg text-on-warning-bg shrink-0">
+                <i data-lucide="clock" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </div>
+            <div class="flex items-end justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <p id="kpi-pending-orders" class="font-metric text-metric-lg text-main-text tabular-nums">0</p>
+                <div class="flex items-center gap-xs flex-wrap">
+                  <span id="kpi-pending-badge" class="inline-flex items-center gap-xs px-xs py-0.5 rounded bg-warning-bg text-on-warning-bg font-label text-label-sm tabular-nums whitespace-nowrap">
+                    <span>Placed / Confirmed</span>
+                  </span>
+                </div>
+              </div>
+              <svg viewBox="0 0 64 28" class="w-14 h-7 shrink-0" aria-hidden="true">
+                <path d="M2 16 L14 14 L26 18 L38 13 L50 15 L62 11" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </article>
+
+          <!-- KPI 3: Processing Orders -->
+          <article class="h-full bg-card-background border border-border rounded-lg p-lg shadow-sm hover:border-border-strong hover:shadow-md transition-all duration-state-change ease-state-change flex flex-col justify-between gap-md">
+            <div class="flex items-center justify-between gap-md">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-secondary-text">Processing Orders</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-info-bg text-on-info-bg shrink-0">
+                <i data-lucide="package-check" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </div>
+            <div class="flex items-end justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <p id="kpi-processing-orders" class="font-metric text-metric-lg text-main-text tabular-nums">0</p>
+                <div class="flex items-center gap-xs flex-wrap">
+                  <span class="inline-flex items-center gap-xs px-xs py-0.5 rounded bg-info-bg text-on-info-bg font-label text-label-sm tabular-nums whitespace-nowrap">
+                    <span id="kpi-processing-pct">0%</span>
+                  </span>
+                  <span class="font-label text-label-sm text-secondary-text">packed &amp; transit</span>
+                </div>
+              </div>
+              <svg viewBox="0 0 64 28" class="w-14 h-7 shrink-0" aria-hidden="true">
+                <path d="M2 18 L14 15 L26 14 L38 11 L50 12 L62 9" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </article>
+
+          <!-- KPI 4: Delivered Orders -->
+          <article class="h-full bg-card-background border border-border rounded-lg p-lg shadow-sm hover:border-border-strong hover:shadow-md transition-all duration-state-change ease-state-change flex flex-col justify-between gap-md">
+            <div class="flex items-center justify-between gap-md">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-secondary-text">Delivered Orders</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-success-bg text-on-success-bg shrink-0">
+                <i data-lucide="check-circle-2" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+            </div>
+            <div class="flex items-end justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <p id="kpi-delivered-orders" class="font-metric text-metric-lg text-main-text tabular-nums">0</p>
+                <div class="flex items-center gap-xs flex-wrap">
+                  <span class="inline-flex items-center gap-xs px-xs py-0.5 rounded bg-success-bg text-on-success-bg font-label text-label-sm tabular-nums whitespace-nowrap">
+                    <i data-lucide="trending-up" class="w-3 h-3" aria-hidden="true"></i>
+                    <span id="kpi-delivered-pct">0%</span>
+                  </span>
+                  <span class="font-label text-label-sm text-secondary-text">fulfilled rate</span>
+                </div>
+              </div>
+              <svg viewBox="0 0 64 28" class="w-14 h-7 shrink-0" aria-hidden="true">
+                <path d="M2 22 L14 19 L26 16 L38 12 L50 8 L62 4" fill="none" stroke="#16A085" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </article>
+        </section>
+
+        <!-- Orders Table & Filters Container -->
+        <section aria-label="Customer Orders" class="animate-section delay-3 bg-card-background border border-border rounded-lg shadow-sm flex flex-col">
+
+          <!-- Filters Toolbar -->
+          <div class="p-lg border-b border-border flex flex-col gap-md">
+            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-md">
+              <!-- Search by Order ID or Customer Name -->
+              <div class="relative flex-1 max-w-md">
+                <i data-lucide="search" class="w-4 h-4 text-secondary-text absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+                <input id="order-search" type="search" aria-label="Search by Order ID or Customer Name" placeholder="Search by Order ID, customer name, phone..." class="w-full pl-9 pr-md py-sm rounded bg-surface-subtle border border-border text-body-sm font-body text-main-text placeholder:text-secondary-text focus:outline-none focus:bg-card-background focus:border-primary-blue focus:ring-1 focus:ring-primary-blue transition-colors">
+              </div>
+
+              <!-- Filter Dropdowns -->
+              <div class="flex flex-wrap items-center gap-sm">
+                <select id="filter-date" aria-label="Filter by order date" class="pl-md pr-2xl py-sm rounded bg-card-background border border-border font-label text-label-sm text-main-text focus:outline-none focus:border-primary-blue focus-visible:ring-2 focus-visible:ring-primary-blue transition-colors">
+                  <option value="all">Date: All</option>
+                  <option value="today">Today</option>
+                  <option value="7days">Last 7 Days</option>
+                  <option value="month">This Month</option>
+                </select>
+
+                <select id="filter-order-status" aria-label="Filter by order status" class="pl-md pr-2xl py-sm rounded bg-card-background border border-border font-label text-label-sm text-main-text focus:outline-none focus:border-primary-blue focus-visible:ring-2 focus-visible:ring-primary-blue transition-colors">
+                  <option value="all">Order Status: All</option>
+                  <option value="placed">Placed</option>
+                  <option value="confirmed">Confirmed</option>
+                  <option value="processing">Processing</option>
+                  <option value="shipped">Shipped</option>
+                  <option value="out_for_delivery">Out for Delivery</option>
+                  <option value="delivered">Delivered</option>
+                  <option value="cancelled">Cancelled</option>
+                  <option value="returned">Returned</option>
+                </select>
+
+                <select id="filter-payment-status" aria-label="Filter by payment status" class="pl-md pr-2xl py-sm rounded bg-card-background border border-border font-label text-label-sm text-main-text focus:outline-none focus:border-primary-blue focus-visible:ring-2 focus-visible:ring-primary-blue transition-colors">
+                  <option value="all">Payment: All</option>
+                  <option value="paid">Paid</option>
+                  <option value="cod_pending">COD Pending</option>
+                  <option value="pending">Pending</option>
+                  <option value="refunded">Refunded</option>
+                  <option value="failed">Failed</option>
+                </select>
+
+                <select id="filter-payment-method" aria-label="Filter by payment method" class="pl-md pr-2xl py-sm rounded bg-card-background border border-border font-label text-label-sm text-main-text focus:outline-none focus:border-primary-blue focus-visible:ring-2 focus-visible:ring-primary-blue transition-colors">
+                  <option value="all">Method: All</option>
+                  <option value="upi">UPI</option>
+                  <option value="card">Card</option>
+                  <option value="cod">Cash on Delivery</option>
+                  <option value="netbanking">Net Banking</option>
+                  <option value="razorpay">Razorpay</option>
+                </select>
+
+                <select id="sort-orders" aria-label="Sort orders" class="pl-md pr-2xl py-sm rounded bg-card-background border border-border font-label text-label-sm text-main-text focus:outline-none focus:border-primary-blue focus-visible:ring-2 focus-visible:ring-primary-blue transition-colors">
+                  <option value="latest">Sort: Latest</option>
+                  <option value="oldest">Oldest</option>
+                  <option value="amount-desc">Highest Amount</option>
+                  <option value="amount-asc">Lowest Amount</option>
+                </select>
+
+                <button id="clear-filters-btn" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded bg-surface-subtle border border-border font-label text-label-sm text-secondary-text hover:text-main-text hover:border-border-strong transition-colors whitespace-nowrap">
+                  <i data-lucide="rotate-ccw" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  <span>Clear Filters</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Bulk Selection Bar -->
+            <div id="bulk-bar" hidden class="px-md py-sm rounded bg-info-bg border border-primary-blue/30 flex flex-wrap items-center justify-between gap-md">
+              <div class="flex items-center gap-sm">
+                <span id="bulk-count" class="font-label text-label-md text-on-info-bg tabular-nums">0 orders selected</span>
+                <button id="clear-selection-btn" type="button" class="font-label text-label-sm text-primary-action hover:underline">Clear</button>
+              </div>
+              <div class="flex flex-wrap items-center gap-sm">
+                <button id="bulk-process-btn" type="button" class="inline-flex items-center gap-xs px-md py-xs rounded bg-card-background border border-border text-main-text font-label text-label-sm hover:bg-surface-subtle transition-colors whitespace-nowrap">
+                  <i data-lucide="package-check" class="w-3.5 h-3.5 text-primary-action" aria-hidden="true"></i>
+                  <span>Mark Processing</span>
+                </button>
+                <button id="bulk-ship-btn" type="button" class="inline-flex items-center gap-xs px-md py-xs rounded bg-card-background border border-border text-main-text font-label text-label-sm hover:bg-surface-subtle transition-colors whitespace-nowrap">
+                  <i data-lucide="truck" class="w-3.5 h-3.5 text-on-success-bg" aria-hidden="true"></i>
+                  <span>Mark Shipped</span>
+                </button>
+                <button id="bulk-export-btn" type="button" class="inline-flex items-center gap-xs px-md py-xs rounded bg-card-background border border-border text-main-text font-label text-label-sm hover:bg-surface-subtle transition-colors whitespace-nowrap">
+                  <i data-lucide="download" class="w-3.5 h-3.5 text-secondary-text" aria-hidden="true"></i>
+                  <span>Export Selected</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Loading Skeletons -->
+          <div id="loading-skeleton" class="p-lg flex flex-col gap-md" aria-busy="true" aria-label="Loading orders">
+            <div class="flex items-center gap-lg py-sm border-b border-border">
+              <div class="w-4 h-4 rounded skeleton-shimmer"></div>
+              <div class="h-4 w-24 rounded skeleton-shimmer"></div>
+              <div class="flex-1 h-4 rounded skeleton-shimmer"></div>
+              <div class="h-4 w-24 rounded skeleton-shimmer hidden sm:block"></div>
+              <div class="h-4 w-20 rounded skeleton-shimmer"></div>
+              <div class="h-6 w-20 rounded-full skeleton-shimmer"></div>
+            </div>
+            <div class="flex items-center gap-lg py-sm border-b border-border">
+              <div class="w-4 h-4 rounded skeleton-shimmer"></div>
+              <div class="h-4 w-24 rounded skeleton-shimmer"></div>
+              <div class="flex-1 h-4 rounded skeleton-shimmer"></div>
+              <div class="h-4 w-24 rounded skeleton-shimmer hidden sm:block"></div>
+              <div class="h-4 w-20 rounded skeleton-shimmer"></div>
+              <div class="h-6 w-20 rounded-full skeleton-shimmer"></div>
+            </div>
+            <div class="flex items-center gap-lg py-sm">
+              <div class="w-4 h-4 rounded skeleton-shimmer"></div>
+              <div class="h-4 w-24 rounded skeleton-shimmer"></div>
+              <div class="flex-1 h-4 rounded skeleton-shimmer"></div>
+              <div class="h-4 w-24 rounded skeleton-shimmer hidden sm:block"></div>
+              <div class="h-4 w-20 rounded skeleton-shimmer"></div>
+              <div class="h-6 w-20 rounded-full skeleton-shimmer"></div>
+            </div>
+          </div>
+
+          <!-- Empty State -->
+          <div id="empty-state" hidden class="p-3xl flex flex-col items-center justify-center text-center gap-md">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-subtle border border-border text-secondary-text">
+              <i data-lucide="search-x" class="w-6 h-6" aria-hidden="true"></i>
+            </span>
+            <div class="flex flex-col gap-xs max-w-sm">
+              <h2 class="font-title text-title-md text-main-text">No orders found</h2>
+              <p id="empty-state-desc" class="font-body text-body-sm text-secondary-text">Adjust your search query, date range, or status filters to see customer orders.</p>
+            </div>
+            <button id="empty-reset-btn" type="button" class="inline-flex items-center gap-sm px-lg py-sm rounded bg-primary-action text-on-primary-action font-label text-label-md hover:opacity-90 transition-opacity">
+              <i data-lucide="rotate-ccw" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Clear Filters</span>
+            </button>
+          </div>
+
+          <!-- Error State -->
+          <div id="error-state" hidden class="p-3xl flex flex-col items-center justify-center text-center gap-md">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-error-bg text-on-error-bg">
+              <i data-lucide="alert-triangle" class="w-6 h-6" aria-hidden="true"></i>
+            </span>
+            <div class="flex flex-col gap-xs max-w-sm">
+              <h2 class="font-title text-title-md text-main-text">Unable to load orders</h2>
+              <p id="error-state-msg" class="font-body text-body-sm text-secondary-text">A temporary connection issue interrupted the order sync. Please retry.</p>
+            </div>
+            <button id="retry-btn" type="button" class="inline-flex items-center gap-sm px-lg py-sm rounded bg-primary-action text-on-primary-action font-label text-label-md hover:opacity-90 transition-opacity">
+              <i data-lucide="refresh-cw" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Retry Sync</span>
+            </button>
+          </div>
+
+          <!-- Orders Table -->
+          <div id="table-container" hidden class="w-full overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-subtle border-b border-border">
+                  <th scope="col" class="pl-lg pr-sm py-md w-10">
+                    <input id="select-all-checkbox" type="checkbox" aria-label="Select all visible orders" class="w-4 h-4 rounded border-border-strong text-primary-action focus:ring-primary-blue">
+                  </th>
+                  <th scope="col" class="px-md py-md font-caption text-caption-xs uppercase text-secondary-text">Order ID</th>
+                  <th scope="col" class="px-md py-md font-caption text-caption-xs uppercase text-secondary-text">Customer Name</th>
+                  <th scope="col" class="px-md py-md font-caption text-caption-xs uppercase text-secondary-text">Order Date</th>
+                  <th scope="col" class="px-md py-md font-caption text-caption-xs uppercase text-secondary-text">Items</th>
+                  <th scope="col" class="px-md py-md font-caption text-caption-xs uppercase text-secondary-text text-right">Total Amount</th>
+                  <th scope="col" class="px-md py-md font-caption text-caption-xs uppercase text-secondary-text">Payment Method</th>
+                  <th scope="col" class="px-md py-md font-caption text-caption-xs uppercase text-secondary-text">Payment Status</th>
+                  <th scope="col" class="px-md py-md font-caption text-caption-xs uppercase text-secondary-text">Order Status</th>
+                  <th scope="col" class="pl-md pr-lg py-md font-caption text-caption-xs uppercase text-secondary-text text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="orders-tbody" class="divide-y divide-border"></tbody>
+            </table>
+          </div>
+
+          <!-- Pagination Footer -->
+          <div id="pagination-bar" hidden class="px-lg py-md border-t border-border flex flex-wrap items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <span id="pagination-summary" class="font-body text-body-sm text-secondary-text tabular-nums">Showing 0 of 0 orders</span>
+              <div class="flex items-center gap-xs">
+                <label for="items-per-page" class="font-body text-body-sm text-secondary-text">Rows:</label>
+                <select id="items-per-page" class="pl-sm pr-xl py-xs rounded bg-card-background border border-border font-label text-label-sm text-main-text tabular-nums focus:outline-none focus:border-primary-blue focus-visible:ring-2 focus-visible:ring-primary-blue">
+                  <option value="8" selected>8</option>
+                  <option value="12">12</option>
+                  <option value="24">24</option>
+                </select>
+              </div>
+            </div>
+
+            <nav id="pagination-nav" aria-label="Pagination" class="flex items-center gap-xs"></nav>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Order Details Modal -->
+  <div id="order-details-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-lg bg-primary-navy/50" role="dialog" aria-modal="true" aria-labelledby="detail-order-title">
+    <div class="modal-panel-enter bg-card-background border border-border rounded-lg shadow-xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden">
+      <!-- Header -->
+      <div class="px-xl py-lg border-b border-border flex items-center justify-between gap-md">
+        <div class="flex flex-wrap items-center gap-md">
+          <h2 id="detail-order-title" class="font-headline text-headline-md text-main-text tabular-nums">Order —</h2>
+          <span id="detail-order-status" class="inline-flex items-center px-sm py-0.5 rounded-full bg-warning-bg text-on-warning-bg font-label text-label-sm">—</span>
+          <span id="detail-order-date" class="font-body text-body-sm text-secondary-text tabular-nums">—</span>
+        </div>
+        <button id="close-detail-btn" type="button" aria-label="Close order details" class="inline-flex items-center justify-center w-8 h-8 rounded text-secondary-text hover:bg-surface-subtle hover:text-main-text transition-colors">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div id="detail-body" class="p-xl overflow-y-auto flex flex-col gap-xl">
+        <!-- Customer & Shipping + Payment Info -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+          <div class="p-lg rounded-lg bg-surface-subtle border border-border flex flex-col gap-xs">
+            <span class="font-caption text-caption-xs uppercase text-secondary-text">Customer &amp; Delivery Address</span>
+            <p id="detail-customer-name" class="font-title text-title-md text-main-text">—</p>
+            <p id="detail-customer-contact" class="font-body text-body-sm text-secondary-text">—</p>
+            <p id="detail-address" class="font-body text-body-sm text-main-text">—</p>
+          </div>
+
+          <div class="p-lg rounded-lg bg-surface-subtle border border-border flex flex-col gap-xs">
+            <span class="font-caption text-caption-xs uppercase text-secondary-text">Payment &amp; Fulfillment</span>
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-sm text-secondary-text">Method</span>
+              <span id="detail-payment-method" class="font-label text-label-md text-main-text">—</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-sm text-secondary-text">Payment Status</span>
+              <span id="detail-payment-status" class="font-label text-label-md text-main-text">—</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-sm text-secondary-text">Courier / Tracking</span>
+              <span id="detail-courier-summary" class="font-label text-label-sm text-secondary-text tabular-nums">—</span>
+            </div>
+            <div id="detail-coupon-row" hidden class="flex items-center justify-between">
+              <span class="font-body text-body-sm text-secondary-text">Coupon Applied</span>
+              <span id="detail-coupon-code" class="font-label text-label-sm text-on-success-bg tabular-nums">—</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ordered Products -->
+        <div class="border border-border rounded-lg overflow-hidden">
+          <div class="px-lg py-sm bg-surface-subtle border-b border-border">
+            <span class="font-caption text-caption-xs uppercase text-secondary-text">Ordered Handloom Products</span>
+          </div>
+          <div id="detail-items-list" class="divide-y divide-border"></div>
+
+          <!-- Totals Breakdown -->
+          <div class="px-lg py-md bg-surface-subtle border-t border-border flex flex-col gap-xs">
+            <div class="flex items-center justify-between text-body-sm font-body text-secondary-text">
+              <span>Subtotal</span>
+              <span id="detail-subtotal" class="tabular-nums">₹0</span>
+            </div>
+            <div class="flex items-center justify-between text-body-sm font-body text-secondary-text">
+              <span>Shipping</span>
+              <span id="detail-shipping" class="tabular-nums">₹0</span>
+            </div>
+            <div class="flex items-center justify-between text-body-sm font-body text-on-success-bg">
+              <span>Discount</span>
+              <span id="detail-discount" class="tabular-nums">-₹0</span>
+            </div>
+            <div class="pt-xs border-t border-border flex items-center justify-between">
+              <span class="font-title text-title-md text-main-text">Final Total</span>
+              <span id="detail-final-total" class="font-title text-title-md text-main-text tabular-nums">₹0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order Status Timeline & Update Controls -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+          <div class="p-lg rounded-lg border border-border flex flex-col gap-md">
+            <span class="font-caption text-caption-xs uppercase text-secondary-text">Order Status Timeline</span>
+            <ol id="detail-timeline" class="flex flex-col gap-md"></ol>
+            <div class="pt-sm border-t border-border flex flex-col gap-xs">
+              <span class="font-caption text-caption-xs uppercase text-secondary-text">Customer Notes</span>
+              <p id="detail-notes" class="font-body text-body-sm text-main-text">—</p>
+            </div>
+          </div>
+
+          <div class="p-lg rounded-lg border border-border flex flex-col gap-md">
+            <span class="font-caption text-caption-xs uppercase text-secondary-text">Update Order &amp; Dispatch</span>
+            <div class="flex flex-col gap-xs">
+              <label for="detail-status-select" class="font-label text-label-sm text-secondary-text">Order Status</label>
+              <select id="detail-status-select" class="px-md py-sm rounded bg-card-background border border-border font-body text-body-sm text-main-text focus:outline-none focus:border-primary-blue focus-visible:ring-2 focus-visible:ring-primary-blue"></select>
+              <p id="detail-status-hint" class="font-body text-label-sm text-secondary-text"></p>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="detail-payment-status-select" class="font-label text-label-sm text-secondary-text">Payment Status</label>
+              <select id="detail-payment-status-select" class="px-md py-sm rounded bg-card-background border border-border font-body text-body-sm text-main-text focus:outline-none focus:border-primary-blue focus-visible:ring-2 focus-visible:ring-primary-blue">
+                <option value="pending">Pending</option>
+                <option value="cod_pending">COD Pending</option>
+                <option value="paid">Paid</option>
+                <option value="refunded">Refunded</option>
+                <option value="failed">Failed</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+              <div class="flex flex-col gap-xs">
+                <label for="detail-courier-input" class="font-label text-label-sm text-secondary-text">Courier Partner</label>
+                <input id="detail-courier-input" type="text" placeholder="e.g. Delhivery, BlueDart" class="px-md py-sm rounded bg-card-background border border-border font-body text-body-sm text-main-text focus:outline-none focus:border-primary-blue focus-visible:ring-2 focus-visible:ring-primary-blue">
+              </div>
+              <div class="flex flex-col gap-xs">
+                <label for="detail-tracking-input" class="font-label text-label-sm text-secondary-text">Tracking Number</label>
+                <input id="detail-tracking-input" type="text" placeholder="e.g. AWB123456" class="px-md py-sm rounded bg-card-background border border-border font-body text-body-sm text-main-text focus:outline-none focus:border-primary-blue focus-visible:ring-2 focus-visible:ring-primary-blue">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="px-xl py-md border-t border-border bg-surface-subtle flex flex-wrap items-center justify-between gap-md">
+        <button id="detail-cancel-order-btn" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded border border-border bg-card-background text-on-error-bg font-label text-label-md hover:bg-error-bg transition-colors">
+          <i data-lucide="x-circle" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Cancel Order</span>
+        </button>
+        <div class="flex items-center gap-sm">
+          <button id="detail-print-btn" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded border border-border bg-card-background text-main-text font-label text-label-md hover:bg-surface-subtle transition-colors">
+            <i data-lucide="printer" class="w-4 h-4 text-secondary-text" aria-hidden="true"></i>
+            <span>Print Invoice</span>
+          </button>
+          <button id="detail-save-status-btn" type="button" class="inline-flex items-center gap-xs px-lg py-sm rounded bg-primary-action text-on-primary-action font-label text-label-md hover:opacity-90 transition-opacity disabled:opacity-50">
+            <i data-lucide="check" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Save Changes</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cancel Order Confirmation Modal -->
+  <div id="cancel-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-lg bg-primary-navy/50" role="dialog" aria-modal="true" aria-labelledby="cancel-modal-title">
+    <div class="modal-panel-enter bg-card-background border border-border rounded-lg shadow-xl w-full max-w-md overflow-hidden">
+      <div class="p-xl flex flex-col gap-md">
+        <div class="flex items-start gap-md">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-error-bg text-on-error-bg shrink-0">
+            <i data-lucide="alert-triangle" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+          <div class="flex flex-col gap-xs">
+            <h2 id="cancel-modal-title" class="font-title text-title-md text-main-text">Cancel Order <span id="cancel-order-id" class="tabular-nums">—</span>?</h2>
+            <p class="font-body text-body-sm text-secondary-text">This will mark the order as Cancelled in the database. This action cannot be undone from the dashboard.</p>
+          </div>
+        </div>
+      </div>
+      <div class="px-xl py-md border-t border-border bg-surface-subtle flex items-center justify-end gap-sm">
+        <button id="keep-order-btn" type="button" class="px-lg py-sm rounded bg-card-background border border-border text-main-text font-label text-label-md hover:bg-surface-subtle transition-colors">
+          <span>Keep Order</span>
+        </button>
+        <button id="confirm-cancel-btn" type="button" class="px-lg py-sm rounded bg-on-error-bg text-on-primary-action font-label text-label-md hover:opacity-90 transition-opacity disabled:opacity-50">
+          <span>Confirm Cancellation</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Action Toast -->
+  <div id="toast" hidden class="fixed bottom-6 right-6 z-50 px-lg py-md rounded-lg bg-primary-navy text-on-primary-navy shadow-lg border border-navy-border flex items-center gap-sm">
+    <i id="toast-icon" data-lucide="check-circle-2" class="w-4 h-4 text-accent-teal shrink-0" aria-hidden="true"></i>
+    <span id="toast-message" class="font-label text-label-md">Order updated</span>
+  </div>
+
+  <script src="assets/js/admin-api.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const renderIcons = () => {
+        if (window.lucide) lucide.createIcons();
+      };
+      renderIcons();
+
+      // ─── Helpers ─────────────────────────────────────────────────────────────
+      const esc = (str) => String(str ?? '').replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+
+      const formatINR = (num) => '₹' + Number(num || 0).toLocaleString('en-IN', {
+        maximumFractionDigits: 2,
+      });
+
+      const formatDate = (iso) => {
+        if (!iso) return '—';
+        const d = new Date(iso.replace(' ', 'T'));
+        if (Number.isNaN(d.getTime())) return iso;
+        return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+      };
+
+      const formatDateTime = (iso) => {
+        if (!iso) return '—';
+        const d = new Date(iso.replace(' ', 'T'));
+        if (Number.isNaN(d.getTime())) return iso;
+        return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) +
+          ' • ' + d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+      };
+
+      const resolveImage = (path) => {
+        if (!path) return '../frontend/assets/images/logo/meher-handloom-logo.svg';
+        if (/^https?:\/\//i.test(path) || path.startsWith('data:') || path.startsWith('/')) return path;
+        if (path.startsWith('../')) return path;
+        return '../' + path.replace(/^\/+/, '');
+      };
+
+      const ORDER_STATUS_META = {
+        placed:           { label: 'Placed',           cls: 'bg-warning-bg text-on-warning-bg' },
+        confirmed:        { label: 'Confirmed',        cls: 'bg-info-bg text-on-info-bg' },
+        processing:       { label: 'Processing',       cls: 'bg-info-bg text-on-info-bg' },
+        shipped:          { label: 'Shipped',          cls: 'bg-info-bg text-on-info-bg' },
+        out_for_delivery: { label: 'Out for Delivery', cls: 'bg-info-bg text-on-info-bg' },
+        delivered:        { label: 'Delivered',        cls: 'bg-success-bg text-on-success-bg' },
+        cancelled:        { label: 'Cancelled',        cls: 'bg-error-bg text-on-error-bg' },
+        returned:         { label: 'Returned',         cls: 'bg-neutral-bg text-on-neutral-bg' },
+      };
+
+      const PAYMENT_STATUS_META = {
+        paid:        { label: 'Paid',        cls: 'bg-success-bg text-on-success-bg' },
+        cod_pending: { label: 'COD Pending', cls: 'bg-warning-bg text-on-warning-bg' },
+        pending:     { label: 'Pending',     cls: 'bg-warning-bg text-on-warning-bg' },
+        refunded:    { label: 'Refunded',    cls: 'bg-neutral-bg text-on-neutral-bg' },
+        failed:      { label: 'Failed',      cls: 'bg-error-bg text-on-error-bg' },
+      };
+
+      const PAYMENT_METHOD_LABELS = {
+        upi: 'UPI',
+        card: 'Card',
+        cod: 'Cash on Delivery',
+        netbanking: 'Net Banking',
+        razorpay: 'Razorpay',
+      };
+
+      // Valid next transitions per current order_status
+      const VALID_TRANSITIONS = {
+        placed:           ['placed', 'confirmed', 'processing', 'cancelled'],
+        confirmed:        ['confirmed', 'processing', 'shipped', 'cancelled'],
+        processing:       ['processing', 'shipped', 'out_for_delivery', 'cancelled'],
+        shipped:          ['shipped', 'out_for_delivery', 'delivered'],
+        out_for_delivery: ['out_for_delivery', 'delivered', 'returned'],
+        delivered:        ['delivered', 'returned'],
+        cancelled:        ['cancelled'],
+        returned:         ['returned'],
+      };
+
+      const canCancelStatus = (st) => ['placed', 'confirmed', 'processing'].includes(st);
+
+      // ─── Auth Guard & Profile ────────────────────────────────────────────────
+      try {
+        const meRes = await MeherAdminAPI.auth.me();
+        const admin = (meRes.ok && meRes.data?.success) ? meRes.data.data?.admin : null;
+        if (!admin) {
+          window.location.href = 'login.html';
+          return;
+        }
+        const name = admin.name || admin.email || 'Admin';
+        const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') || 'MH';
+        document.getElementById('admin-display-name').textContent = name;
+        document.getElementById('admin-display-role').textContent = admin.role ? admin.role.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) : 'Administrator';
+        document.getElementById('admin-avatar-initials').textContent = initials;
+      } catch (e) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      document.querySelectorAll('[data-logout-btn]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          try { await MeherAdminAPI.auth.logout(); } catch (_) {}
+          window.location.href = 'login.html';
+        });
+      });
+
+      // ─── Toast ───────────────────────────────────────────────────────────────
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      const toastIcon = document.getElementById('toast-icon');
+      let toastTimer;
+      const showToast = (msg, isError = false) => {
+        if (!toast || !toastMsg) return;
+        toastMsg.textContent = msg;
+        if (toastIcon) {
+          toastIcon.setAttribute('data-lucide', isError ? 'alert-circle' : 'check-circle-2');
+          toastIcon.className = `w-4 h-4 shrink-0 ${isError ? 'text-chart-rose' : 'text-accent-teal'}`;
+          renderIcons();
+        }
+        toast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toast.hidden = true; }, 2800);
+      };
+
+      // ─── Sidebar & Header Dropdowns ──────────────────────────────────────────
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openSidebarBtn = document.getElementById('open-sidebar-btn');
+      const closeSidebarBtn = document.getElementById('close-sidebar-btn');
+
+      const toggleSidebar = (open) => {
+        if (!sidebar || !backdrop) return;
+        sidebar.classList.toggle('-translate-x-full', !open);
+        backdrop.classList.toggle('hidden', !open);
+      };
+      if (openSidebarBtn) openSidebarBtn.addEventListener('click', () => toggleSidebar(true));
+      if (closeSidebarBtn) closeSidebarBtn.addEventListener('click', () => toggleSidebar(false));
+      if (backdrop) backdrop.addEventListener('click', () => toggleSidebar(false));
+
+      const notifBtn = document.getElementById('notif-btn');
+      const notifMenu = document.getElementById('notif-menu');
+      const profileBtn = document.getElementById('profile-btn');
+      const profileMenu = document.getElementById('profile-menu');
+
+      const closeHeaderMenus = () => {
+        if (notifMenu) notifMenu.hidden = true;
+        if (notifBtn) notifBtn.setAttribute('aria-expanded', 'false');
+        if (profileMenu) profileMenu.hidden = true;
+        if (profileBtn) profileBtn.setAttribute('aria-expanded', 'false');
+      };
+      const closeAllRowMenus = () => document.querySelectorAll('.row-menu').forEach((m) => { m.hidden = true; });
+
+      if (notifBtn && notifMenu) {
+        notifBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const willOpen = notifMenu.hidden;
+          closeHeaderMenus();
+          closeAllRowMenus();
+          notifMenu.hidden = !willOpen;
+          notifBtn.setAttribute('aria-expanded', String(willOpen));
+        });
+      }
+      if (profileBtn && profileMenu) {
+        profileBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const willOpen = profileMenu.hidden;
+          closeHeaderMenus();
+          closeAllRowMenus();
+          profileMenu.hidden = !willOpen;
+          profileBtn.setAttribute('aria-expanded', String(willOpen));
+        });
+      }
+      document.addEventListener('click', () => {
+        closeHeaderMenus();
+        closeAllRowMenus();
+      });
+
+      // ─── State & Elements ────────────────────────────────────────────────────
+      let allOrders = [];
+      let filteredOrders = [];
+      let currentPage = 1;
+      let rowsPerPage = 8;
+      const selectedIds = new Set();
+      let activeOrder = null;
+
+      const globalSearch = document.getElementById('global-search');
+      const searchInput = document.getElementById('order-search');
+      const dateFilter = document.getElementById('filter-date');
+      const orderStatusFilter = document.getElementById('filter-order-status');
+      const paymentStatusFilter = document.getElementById('filter-payment-status');
+      const paymentMethodFilter = document.getElementById('filter-payment-method');
+      const sortSelect = document.getElementById('sort-orders');
+      const itemsPerPageSelect = document.getElementById('items-per-page');
+      const clearFiltersBtn = document.getElementById('clear-filters-btn');
+      const emptyResetBtn = document.getElementById('empty-reset-btn');
+      const retryBtn = document.getElementById('retry-btn');
+      const refreshBtn = document.getElementById('refresh-btn');
+      const exportBtn = document.getElementById('export-btn');
+
+      const loadingSkeleton = document.getElementById('loading-skeleton');
+      const emptyState = document.getElementById('empty-state');
+      const errorState = document.getElementById('error-state');
+      const tableContainer = document.getElementById('table-container');
+      const tbody = document.getElementById('orders-tbody');
+      const paginationBar = document.getElementById('pagination-bar');
+      const paginationSummary = document.getElementById('pagination-summary');
+      const paginationNav = document.getElementById('pagination-nav');
+
+      const selectAllCheckbox = document.getElementById('select-all-checkbox');
+      const bulkBar = document.getElementById('bulk-bar');
+      const bulkCount = document.getElementById('bulk-count');
+      const clearSelectionBtn = document.getElementById('clear-selection-btn');
+      const bulkProcessBtn = document.getElementById('bulk-process-btn');
+      const bulkShipBtn = document.getElementById('bulk-ship-btn');
+      const bulkExportBtn = document.getElementById('bulk-export-btn');
+
+      // ─── Animated Counter ────────────────────────────────────────────────────
+      const animateCount = (el, target) => {
+        if (!el) return;
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced) {
+          el.textContent = Number(target).toLocaleString('en-IN');
+          return;
+        }
+        const start = Number(el.dataset.val || 0);
+        const duration = 350;
+        const t0 = performance.now();
+        const step = (now) => {
+          const p = Math.min(1, (now - t0) / duration);
+          const eased = 1 - Math.pow(1 - p, 3);
+          const cur = Math.round(start + (target - start) * eased);
+          el.textContent = cur.toLocaleString('en-IN');
+          if (p < 1) requestAnimationFrame(step);
+          else el.dataset.val = String(target);
+        };
+        requestAnimationFrame(step);
+      };
+
+      // ─── Update KPIs & Notifications ─────────────────────────────────────────
+      const updateKPIsAndAlerts = () => {
+        const total = allOrders.length;
+        const pending = allOrders.filter(o => o.order_status === 'placed' || o.order_status === 'confirmed').length;
+        const processing = allOrders.filter(o => ['processing', 'shipped', 'out_for_delivery'].includes(o.order_status)).length;
+        const delivered = allOrders.filter(o => o.order_status === 'delivered').length;
+        const totalRevenue = allOrders
+          .filter(o => o.order_status !== 'cancelled' && o.order_status !== 'returned')
+          .reduce((sum, o) => sum + Number(o.total || 0), 0);
+
+        animateCount(document.getElementById('kpi-total-orders'), total);
+        document.getElementById('kpi-total-sub').textContent = `${formatINR(totalRevenue)} value`;
+
+        animateCount(document.getElementById('kpi-pending-orders'), pending);
+        const pendingBadge = document.getElementById('kpi-pending-badge');
+        if (pendingBadge) {
+          pendingBadge.innerHTML = pending > 0 ? '<span>Action needed</span>' : '<span>All caught up</span>';
+          pendingBadge.className = `inline-flex items-center gap-xs px-xs py-0.5 rounded font-label text-label-sm tabular-nums whitespace-nowrap ${
+            pending > 0 ? 'bg-warning-bg text-on-warning-bg' : 'bg-success-bg text-on-success-bg'
+          }`;
+        }
+
+        animateCount(document.getElementById('kpi-processing-orders'), processing);
+        document.getElementById('kpi-processing-pct').textContent = total ? `${((processing / total) * 100).toFixed(1)}%` : '0%';
+
+        animateCount(document.getElementById('kpi-delivered-orders'), delivered);
+        document.getElementById('kpi-delivered-pct').textContent = total ? `${((delivered / total) * 100).toFixed(1)}%` : '0%';
+
+        const queueLabel = document.getElementById('live-queue-label');
+        if (queueLabel) {
+          queueLabel.textContent = `Order Fulfillment • ${pending} Pending, ${processing} Active`;
+        }
+
+        // Notifications
+        const notifDot = document.getElementById('notif-dot');
+        const notifCountLabel = document.getElementById('notif-count-label');
+        const notifList = document.getElementById('notif-list');
+        const alertOrders = allOrders.filter(o => o.order_status === 'placed' || o.order_status === 'confirmed').slice(0, 5);
+        if (notifDot) notifDot.hidden = alertOrders.length === 0;
+        if (notifCountLabel) notifCountLabel.textContent = `${pending} pending`;
+        if (notifList) {
+          if (alertOrders.length === 0) {
+            notifList.innerHTML = `<div class="px-lg py-md text-body-sm text-secondary-text">No pending orders requiring action.</div>`;
+          } else {
+            notifList.innerHTML = alertOrders.map(o => `
+              <button type="button" data-notif-order-id="${o.id}" class="w-full text-left block px-lg py-md hover:bg-surface-subtle transition-colors">
+                <p class="font-label text-label-md text-main-text">Order #${esc(o.order_number)} (${esc(ORDER_STATUS_META[o.order_status]?.label || o.order_status)})</p>
+                <p class="font-body text-body-sm text-secondary-text">${esc(o.customer_name)} • ${formatINR(o.total)} • ${formatDate(o.created_at)}</p>
+              </button>
+            `).join('');
+            notifList.querySelectorAll('[data-notif-order-id]').forEach(btn => {
+              btn.addEventListener('click', () => {
+                closeHeaderMenus();
+                openOrderDetails(Number(btn.dataset.notifOrderId));
+              });
+            });
+          }
+        }
+      };
+
+      // ─── Filter, Sort & Render ───────────────────────────────────────────────
+      const updateBulkBar = () => {
+        const count = selectedIds.size;
+        if (bulkBar) bulkBar.hidden = count === 0;
+        if (bulkCount) bulkCount.textContent = `${count} order${count === 1 ? '' : 's'} selected`;
+        const pageRows = getCurrentPageRows();
+        if (selectAllCheckbox) {
+          selectAllCheckbox.checked = pageRows.length > 0 && pageRows.every(o => selectedIds.has(Number(o.id)));
+        }
+      };
+
+      const getCurrentPageRows = () => {
+        const start = (currentPage - 1) * rowsPerPage;
+        return filteredOrders.slice(start, start + rowsPerPage);
+      };
+
+      const applyFiltersAndRender = (resetPage = false) => {
+        if (resetPage) currentPage = 1;
+
+        const q = (searchInput?.value || '').trim().toLowerCase();
+        const dt = dateFilter?.value || 'all';
+        const os = orderStatusFilter?.value || 'all';
+        const ps = paymentStatusFilter?.value || 'all';
+        const pm = paymentMethodFilter?.value || 'all';
+        const sort = sortSelect?.value || 'latest';
+
+        const now = new Date();
+        const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+        const sevenDaysAgo = startOfToday - 6 * 86400000;
+        const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+
+        filteredOrders = allOrders.filter((o) => {
+          const matchQ = !q ||
+            String(o.order_number || '').toLowerCase().includes(q) ||
+            String(o.customer_name || '').toLowerCase().includes(q) ||
+            String(o.customer_email || '').toLowerCase().includes(q) ||
+            String(o.customer_phone || '').toLowerCase().includes(q);
+
+          let matchDt = true;
+          if (dt !== 'all' && o.created_at) {
+            const t = new Date(o.created_at.replace(' ', 'T')).getTime();
+            if (!Number.isNaN(t)) {
+              if (dt === 'today') matchDt = t >= startOfToday;
+              else if (dt === '7days') matchDt = t >= sevenDaysAgo;
+              else if (dt === 'month') matchDt = t >= startOfMonth;
+            }
+          }
+
+          const matchOs = os === 'all' || o.order_status === os;
+          const matchPs = ps === 'all' || o.payment_status === ps;
+          const matchPm = pm === 'all' || o.payment_method === pm;
+          return matchQ && matchDt && matchOs && matchPs && matchPm;
+        });
+
+        filteredOrders.sort((a, b) => {
+          if (sort === 'oldest') return String(a.created_at || '').localeCompare(String(b.created_at || ''));
+          if (sort === 'amount-desc') return Number(b.total || 0) - Number(a.total || 0);
+          if (sort === 'amount-asc') return Number(a.total || 0) - Number(b.total || 0);
+          return String(b.created_at || '').localeCompare(String(a.created_at || ''));
+        });
+
+        const totalPages = Math.max(1, Math.ceil(filteredOrders.length / rowsPerPage));
+        if (currentPage > totalPages) currentPage = totalPages;
+
+        renderTable();
+        renderPagination(totalPages);
+        updateBulkBar();
+      };
+
+      const renderTable = () => {
+        loadingSkeleton.hidden = true;
+        errorState.hidden = true;
+
+        if (filteredOrders.length === 0) {
+          emptyState.hidden = false;
+          tableContainer.hidden = true;
+          paginationBar.hidden = true;
+          document.getElementById('empty-state-desc').textContent = allOrders.length === 0
+            ? 'No customer orders have been placed yet.'
+            : 'Adjust your search query, date range, or status filters to see customer orders.';
+          return;
+        }
+
+        emptyState.hidden = true;
+        tableContainer.hidden = false;
+        paginationBar.hidden = false;
+
+        const pageRows = getCurrentPageRows();
+        tbody.innerHTML = pageRows.map((o) => {
+          const osMeta = ORDER_STATUS_META[o.order_status] || { label: o.order_status, cls: 'bg-neutral-bg text-on-neutral-bg' };
+          const psMeta = PAYMENT_STATUS_META[o.payment_status] || { label: o.payment_status, cls: 'bg-neutral-bg text-on-neutral-bg' };
+          const pmLabel = PAYMENT_METHOD_LABELS[o.payment_method] || o.payment_method || '—';
+          const itemCount = Number(o.item_count || 0);
+          const location = [o.shipping_city, o.shipping_state].filter(Boolean).join(', ') || (o.customer_phone || '—');
+          const checked = selectedIds.has(Number(o.id)) ? 'checked' : '';
+          const allowUpdate = (VALID_TRANSITIONS[o.order_status] || []).length > 1;
+          const allowCancel = canCancelStatus(o.order_status);
+
+          return `
+            <tr class="order-row hover:bg-surface-subtle transition-colors duration-state-change" data-order-id="${o.id}">
+              <td class="pl-lg pr-sm py-md">
+                <input type="checkbox" ${checked} data-select-id="${o.id}" aria-label="Select order #${esc(o.order_number)}" class="row-checkbox w-4 h-4 rounded border-border-strong text-primary-action focus:ring-primary-blue">
+              </td>
+              <td class="px-md py-md whitespace-nowrap">
+                <button type="button" class="open-order-btn font-label text-label-md text-primary-action hover:underline tabular-nums" data-id="${o.id}">
+                  #${esc(o.order_number)}
+                </button>
+              </td>
+              <td class="px-md py-md">
+                <p class="font-label text-label-md text-main-text">${esc(o.customer_name)}</p>
+                <p class="font-body text-body-sm text-secondary-text">${esc(location)}</p>
+              </td>
+              <td class="px-md py-md font-body text-body-sm text-secondary-text tabular-nums whitespace-nowrap">
+                ${esc(formatDate(o.created_at))}
+              </td>
+              <td class="px-md py-md font-body text-body-sm text-main-text tabular-nums whitespace-nowrap">
+                ${itemCount} ${itemCount === 1 ? 'item' : 'items'}
+              </td>
+              <td class="px-md py-md text-right font-label text-label-md text-main-text tabular-nums whitespace-nowrap">
+                ${esc(formatINR(o.total))}
+              </td>
+              <td class="px-md py-md font-body text-body-sm text-secondary-text whitespace-nowrap">
+                ${esc(pmLabel)}
+              </td>
+              <td class="px-md py-md whitespace-nowrap">
+                <span class="inline-flex items-center px-sm py-0.5 rounded-full ${psMeta.cls} font-label text-label-sm whitespace-nowrap transition-colors">
+                  ${esc(psMeta.label)}
+                </span>
+              </td>
+              <td class="px-md py-md whitespace-nowrap">
+                <span class="order-status-badge inline-flex items-center px-sm py-0.5 rounded-full ${osMeta.cls} font-label text-label-sm whitespace-nowrap transition-colors">
+                  ${esc(osMeta.label)}
+                </span>
+              </td>
+              <td class="pl-md pr-lg py-md text-right relative">
+                <button type="button" aria-label="Actions for order #${esc(o.order_number)}" class="row-menu-btn inline-flex items-center justify-center w-8 h-8 rounded border border-transparent text-secondary-text hover:bg-card-background hover:border-border hover:text-main-text transition-colors">
+                  <i data-lucide="more-vertical" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+                <div hidden class="row-menu absolute right-6 top-12 w-44 bg-card-background border border-border rounded-lg shadow-lg z-30 py-xs text-left">
+                  <button type="button" data-action="view" data-id="${o.id}" class="w-full flex items-center gap-sm px-md py-xs text-body-sm font-body text-main-text hover:bg-surface-subtle transition-colors">
+                    <i data-lucide="eye" class="w-3.5 h-3.5 text-secondary-text" aria-hidden="true"></i>
+                    <span>View Order</span>
+                  </button>
+                  ${allowUpdate ? `
+                  <button type="button" data-action="update" data-id="${o.id}" class="w-full flex items-center gap-sm px-md py-xs text-body-sm font-body text-main-text hover:bg-surface-subtle transition-colors">
+                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-primary-action" aria-hidden="true"></i>
+                    <span>Update Status</span>
+                  </button>` : ''}
+                  <button type="button" data-action="print" data-id="${o.id}" class="w-full flex items-center gap-sm px-md py-xs text-body-sm font-body text-main-text hover:bg-surface-subtle transition-colors">
+                    <i data-lucide="printer" class="w-3.5 h-3.5 text-secondary-text" aria-hidden="true"></i>
+                    <span>Print Invoice</span>
+                  </button>
+                  ${allowCancel ? `
+                  <button type="button" data-action="cancel" data-id="${o.id}" class="w-full flex items-center gap-sm px-md py-xs text-body-sm font-body text-on-error-bg hover:bg-error-bg transition-colors">
+                    <i data-lucide="x-circle" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    <span>Cancel Order</span>
+                  </button>` : ''}
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        renderIcons();
+        bindRowEvents();
+      };
+
+      const renderPagination = (totalPages) => {
+        const total = filteredOrders.length;
+        const startIdx = (currentPage - 1) * rowsPerPage + 1;
+        const endIdx = Math.min(total, currentPage * rowsPerPage);
+        paginationSummary.textContent = `Showing ${startIdx}–${endIdx} of ${total} order${total === 1 ? '' : 's'}`;
+
+        let html = `
+          <button type="button" data-page="${currentPage - 1}" ${currentPage <= 1 ? 'disabled' : ''} aria-label="Previous page" class="inline-flex items-center justify-center px-sm py-xs rounded border border-border bg-card-background text-secondary-text hover:bg-surface-subtle hover:text-main-text font-label text-label-sm transition-colors disabled:opacity-40 disabled:pointer-events-none">
+            <i data-lucide="chevron-left" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="hidden sm:inline">Previous</span>
+          </button>
+        `;
+        for (let p = 1; p <= totalPages; p++) {
+          const isCurrent = p === currentPage;
+          html += `
+            <button type="button" data-page="${p}" ${isCurrent ? 'aria-current="page"' : ''} class="inline-flex items-center justify-center w-8 h-8 rounded font-label text-label-sm tabular-nums transition-colors ${
+              isCurrent
+                ? 'bg-primary-action text-on-primary-action'
+                : 'border border-border bg-card-background text-main-text hover:bg-surface-subtle'
+            }">${p}</button>
+          `;
+        }
+        html += `
+          <button type="button" data-page="${currentPage + 1}" ${currentPage >= totalPages ? 'disabled' : ''} aria-label="Next page" class="inline-flex items-center justify-center px-sm py-xs rounded border border-border bg-card-background text-main-text hover:bg-surface-subtle font-label text-label-sm transition-colors disabled:opacity-40 disabled:pointer-events-none">
+            <span class="hidden sm:inline">Next</span>
+            <i data-lucide="chevron-right" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        `;
+        paginationNav.innerHTML = html;
+        renderIcons();
+        paginationNav.querySelectorAll('button[data-page]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const p = Number(btn.dataset.page);
+            if (p >= 1 && p <= totalPages && p !== currentPage) {
+              currentPage = p;
+              renderTable();
+              renderPagination(totalPages);
+              updateBulkBar();
+            }
+          });
+        });
+      };
+
+      const bindRowEvents = () => {
+        tbody.querySelectorAll('.row-checkbox').forEach((cb) => {
+          cb.addEventListener('change', () => {
+            const id = Number(cb.dataset.selectId);
+            if (cb.checked) selectedIds.add(id);
+            else selectedIds.delete(id);
+            updateBulkBar();
+          });
+        });
+
+        tbody.querySelectorAll('.open-order-btn').forEach((btn) => {
+          btn.addEventListener('click', () => openOrderDetails(Number(btn.dataset.id)));
+        });
+
+        tbody.querySelectorAll('.row-menu-btn').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const menu = btn.nextElementSibling;
+            const willOpen = menu.hidden;
+            closeAllRowMenus();
+            closeHeaderMenus();
+            menu.hidden = !willOpen;
+          });
+        });
+
+        tbody.querySelectorAll('[data-action]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            closeAllRowMenus();
+            const id = Number(btn.dataset.id);
+            const action = btn.dataset.action;
+            if (action === 'view' || action === 'update') openOrderDetails(id);
+            else if (action === 'print') printOrderInvoice(id);
+            else if (action === 'cancel') openCancelModal(id);
+          });
+        });
+      };
+
+      // ─── Load Orders from API ────────────────────────────────────────────────
+      const loadOrders = async (showSkeleton = true) => {
+        if (showSkeleton) {
+          loadingSkeleton.hidden = false;
+          tableContainer.hidden = true;
+          emptyState.hidden = true;
+          errorState.hidden = true;
+          paginationBar.hidden = true;
+        }
+        try {
+          const res = await MeherAdminAPI.orders.list('limit=250');
+          const data = (res.ok && res.data?.success) ? res.data.data : null;
+          if (!data || !Array.isArray(data.orders)) {
+            throw new Error(res.data?.message || 'Failed to fetch orders');
+          }
+          allOrders = data.orders;
+          updateKPIsAndAlerts();
+          applyFiltersAndRender(false);
+        } catch (err) {
+          loadingSkeleton.hidden = true;
+          tableContainer.hidden = true;
+          emptyState.hidden = true;
+          paginationBar.hidden = true;
+          errorState.hidden = false;
+          document.getElementById('error-state-msg').textContent = err.message || 'Unable to load orders from server.';
+        }
+      };
+
+      // ─── Filter Listeners ────────────────────────────────────────────────────
+      if (globalSearch && searchInput) {
+        globalSearch.addEventListener('input', () => {
+          searchInput.value = globalSearch.value;
+          applyFiltersAndRender(true);
+        });
+        searchInput.addEventListener('input', () => {
+          globalSearch.value = searchInput.value;
+          applyFiltersAndRender(true);
+        });
+      }
+      [dateFilter, orderStatusFilter, paymentStatusFilter, paymentMethodFilter, sortSelect].forEach((el) => {
+        if (el) el.addEventListener('change', () => applyFiltersAndRender(true));
+      });
+      if (itemsPerPageSelect) {
+        itemsPerPageSelect.addEventListener('change', () => {
+          rowsPerPage = Number(itemsPerPageSelect.value) || 8;
+          applyFiltersAndRender(true);
+        });
+      }
+
+      const resetFilters = () => {
+        if (searchInput) searchInput.value = '';
+        if (globalSearch) globalSearch.value = '';
+        if (dateFilter) dateFilter.value = 'all';
+        if (orderStatusFilter) orderStatusFilter.value = 'all';
+        if (paymentStatusFilter) paymentStatusFilter.value = 'all';
+        if (paymentMethodFilter) paymentMethodFilter.value = 'all';
+        if (sortSelect) sortSelect.value = 'latest';
+        applyFiltersAndRender(true);
+      };
+      if (clearFiltersBtn) clearFiltersBtn.addEventListener('click', resetFilters);
+      if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetFilters);
+      if (retryBtn) retryBtn.addEventListener('click', () => loadOrders(true));
+      if (refreshBtn) {
+        refreshBtn.addEventListener('click', async () => {
+          await loadOrders(true);
+          showToast('Orders synced with database');
+        });
+      }
+
+      // ─── Bulk Selection & Actions ────────────────────────────────────────────
+      if (selectAllCheckbox) {
+        selectAllCheckbox.addEventListener('change', () => {
+          const pageRows = getCurrentPageRows();
+          pageRows.forEach((o) => {
+            if (selectAllCheckbox.checked) selectedIds.add(Number(o.id));
+            else selectedIds.delete(Number(o.id));
+          });
+          tbody.querySelectorAll('.row-checkbox').forEach((cb) => {
+            cb.checked = selectAllCheckbox.checked;
+          });
+          updateBulkBar();
+        });
+      }
+      if (clearSelectionBtn) {
+        clearSelectionBtn.addEventListener('click', () => {
+          selectedIds.clear();
+          tbody.querySelectorAll('.row-checkbox').forEach((cb) => { cb.checked = false; });
+          updateBulkBar();
+        });
+      }
+
+      const runBulkStatus = async (targetStatus) => {
+        const ids = Array.from(selectedIds);
+        if (!ids.length) return;
+        let updated = 0;
+        let skipped = 0;
+        for (const id of ids) {
+          const ord = allOrders.find(o => Number(o.id) === id);
+          if (!ord) continue;
+          const allowed = VALID_TRANSITIONS[ord.order_status] || [];
+          if (!allowed.includes(targetStatus) || ord.order_status === targetStatus) {
+            skipped++;
+            continue;
+          }
+          const res = await MeherAdminAPI.orders.update(id, { order_status: targetStatus });
+          if (res.ok && res.data?.success) updated++;
+          else skipped++;
+        }
+        selectedIds.clear();
+        await loadOrders(false);
+        const label = ORDER_STATUS_META[targetStatus]?.label || targetStatus;
+        showToast(`${updated} order${updated === 1 ? '' : 's'} marked ${label}${skipped ? ` (${skipped} skipped)` : ''}`);
+      };
+
+      if (bulkProcessBtn) bulkProcessBtn.addEventListener('click', () => runBulkStatus('processing'));
+      if (bulkShipBtn) bulkShipBtn.addEventListener('click', () => runBulkStatus('shipped'));
+
+      // ─── CSV Export ──────────────────────────────────────────────────────────
+      const exportOrdersCSV = (ordersToExport, filenamePrefix) => {
+        if (!ordersToExport.length) {
+          showToast('No orders to export', true);
+          return;
+        }
+        const headers = [
+          'Order Number', 'Customer Name', 'Email', 'Phone', 'City', 'State',
+          'Order Date', 'Items', 'Subtotal', 'Shipping', 'Discount', 'Total',
+          'Payment Method', 'Payment Status', 'Order Status', 'Courier', 'Tracking Number'
+        ];
+        const csvCell = (val) => '"' + String(val ?? '').replace(/"/g, '""') + '"';
+        const lines = [headers.map(csvCell).join(',')];
+        ordersToExport.forEach((o) => {
+          lines.push([
+            o.order_number,
+            o.customer_name,
+            o.customer_email || '',
+            o.customer_phone || '',
+            o.shipping_city || '',
+            o.shipping_state || '',
+            o.created_at || '',
+            o.item_count || 0,
+            o.subtotal || 0,
+            o.shipping_charge || 0,
+            o.discount || 0,
+            o.total || 0,
+            PAYMENT_METHOD_LABELS[o.payment_method] || o.payment_method || '',
+            PAYMENT_STATUS_META[o.payment_status]?.label || o.payment_status || '',
+            ORDER_STATUS_META[o.order_status]?.label || o.order_status || '',
+            o.courier || '',
+            o.tracking_number || '',
+          ].map(csvCell).join(','));
+        });
+        const blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${filenamePrefix}-${new Date().toISOString().slice(0, 10)}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast(`Exported ${ordersToExport.length} order${ordersToExport.length === 1 ? '' : 's'} to CSV`);
+      };
+
+      if (exportBtn) exportBtn.addEventListener('click', () => exportOrdersCSV(filteredOrders, 'meher-orders'));
+      if (bulkExportBtn) {
+        bulkExportBtn.addEventListener('click', () => {
+          const subset = allOrders.filter(o => selectedIds.has(Number(o.id)));
+          exportOrdersCSV(subset, 'meher-orders-selected');
+        });
+      }
+
+      // ─── Order Details Modal ─────────────────────────────────────────────────
+      const detailsModal = document.getElementById('order-details-modal');
+      const closeDetailBtn = document.getElementById('close-detail-btn');
+      const detailStatusSelect = document.getElementById('detail-status-select');
+      const detailPaymentStatusSelect = document.getElementById('detail-payment-status-select');
+      const detailCourierInput = document.getElementById('detail-courier-input');
+      const detailTrackingInput = document.getElementById('detail-tracking-input');
+      const detailSaveStatusBtn = document.getElementById('detail-save-status-btn');
+      const detailPrintBtn = document.getElementById('detail-print-btn');
+      const detailCancelOrderBtn = document.getElementById('detail-cancel-order-btn');
+
+      const openOrderDetails = async (orderId) => {
+        try {
+          const res = await MeherAdminAPI.orders.show(orderId);
+          const order = (res.ok && res.data?.success) ? res.data.data?.order : null;
+          if (!order) {
+            showToast(res.data?.message || 'Unable to load order details', true);
+            return;
+          }
+          activeOrder = order;
+          const osMeta = ORDER_STATUS_META[order.order_status] || { label: order.order_status, cls: 'bg-neutral-bg text-on-neutral-bg' };
+          const psMeta = PAYMENT_STATUS_META[order.payment_status] || { label: order.payment_status, cls: 'text-main-text' };
+
+          document.getElementById('detail-order-title').textContent = `Order #${order.order_number}`;
+          const statusEl = document.getElementById('detail-order-status');
+          statusEl.textContent = osMeta.label;
+          statusEl.className = `inline-flex items-center px-sm py-0.5 rounded-full ${osMeta.cls} font-label text-label-sm`;
+          document.getElementById('detail-order-date').textContent = formatDateTime(order.created_at);
+
+          document.getElementById('detail-customer-name').textContent = order.shipping_name || order.customer_name || '—';
+          document.getElementById('detail-customer-contact').textContent = [order.customer_phone, order.customer_email].filter(Boolean).join(' • ') || '—';
+          document.getElementById('detail-address').textContent = [
+            order.shipping_addr1,
+            order.shipping_addr2,
+            order.shipping_city,
+            order.shipping_state,
+            order.shipping_pin
+          ].filter(Boolean).join(', ') || '—';
+
+          document.getElementById('detail-payment-method').textContent = PAYMENT_METHOD_LABELS[order.payment_method] || order.payment_method || '—';
+          const payStatusEl = document.getElementById('detail-payment-status');
+          payStatusEl.textContent = psMeta.label;
+          payStatusEl.className = `inline-flex items-center px-sm py-0.5 rounded-full font-label text-label-sm ${psMeta.cls}`;
+
+          const courierSummary = [order.courier, order.tracking_number].filter(Boolean).join(' • ') || 'Not assigned';
+          document.getElementById('detail-courier-summary').textContent = courierSummary;
+
+          const couponRow = document.getElementById('detail-coupon-row');
+          if (order.coupon_code) {
+            couponRow.hidden = false;
+            document.getElementById('detail-coupon-code').textContent = `${order.coupon_code} (-${formatINR(order.coupon_discount)})`;
+          } else {
+            couponRow.hidden = true;
+          }
+
+          // Items
+          const items = Array.isArray(order.items) ? order.items : [];
+          const itemsListEl = document.getElementById('detail-items-list');
+          if (items.length === 0) {
+            itemsListEl.innerHTML = `<div class="p-lg text-body-sm text-secondary-text">No line items recorded for this order.</div>`;
+          } else {
+            itemsListEl.innerHTML = items.map(it => `
+              <div class="p-lg flex items-center justify-between gap-md">
+                <div class="flex items-center gap-md">
+                  <img src="${esc(resolveImage(it.product_image))}" alt="${esc(it.product_name)}" onerror="this.src='../frontend/assets/images/logo/meher-handloom-logo.svg'" class="w-12 h-12 rounded object-cover border border-border shrink-0 bg-surface-subtle">
+                  <div>
+                    <p class="font-label text-label-md text-main-text">${esc(it.product_name)}</p>
+                    <p class="font-body text-body-sm text-secondary-text tabular-nums">${it.product_sku ? `SKU: ${esc(it.product_sku)} • ` : ''}Qty: ${Number(it.qty)} × ${esc(formatINR(it.price))}</p>
+                  </div>
+                </div>
+                <span class="font-label text-label-md text-main-text tabular-nums">${esc(formatINR(it.total))}</span>
+              </div>
+            `).join('');
+          }
+
+          const totalDiscount = Number(order.discount || 0) + Number(order.coupon_discount || 0);
+          document.getElementById('detail-subtotal').textContent = formatINR(order.subtotal);
+          document.getElementById('detail-shipping').textContent = Number(order.shipping_charge || 0) === 0 ? '₹0 (Free)' : formatINR(order.shipping_charge);
+          document.getElementById('detail-discount').textContent = '-' + formatINR(totalDiscount);
+          document.getElementById('detail-final-total').textContent = formatINR(order.total);
+
+          // Timeline from real timestamps
+          const timelineSteps = [
+            { dot: 'bg-accent-teal', title: 'Order Placed', time: formatDateTime(order.created_at) },
+          ];
+          if (order.payment_status === 'paid') {
+            timelineSteps.push({ dot: 'bg-primary-blue', title: 'Payment Verified', time: PAYMENT_METHOD_LABELS[order.payment_method] || order.payment_method });
+          } else if (order.payment_status === 'refunded') {
+            timelineSteps.push({ dot: 'bg-chart-amber', title: 'Payment Refunded', time: 'Refund processed' });
+          } else {
+            timelineSteps.push({ dot: 'bg-border-strong', title: `Payment: ${psMeta.label}`, time: PAYMENT_METHOD_LABELS[order.payment_method] || '' });
+          }
+          if (order.order_status === 'cancelled') {
+            timelineSteps.push({ dot: 'bg-chart-rose', title: 'Order Cancelled', time: order.cancelled_at ? formatDateTime(order.cancelled_at) : 'Cancelled by admin/customer' });
+          } else if (order.order_status === 'delivered') {
+            timelineSteps.push({ dot: 'bg-accent-teal', title: 'Order Delivered', time: order.delivered_at ? formatDateTime(order.delivered_at) : 'Delivered' });
+          } else if (order.order_status !== 'placed') {
+            timelineSteps.push({ dot: 'bg-primary-blue', title: `Current Status: ${osMeta.label}`, time: order.updated_at ? formatDateTime(order.updated_at) : '' });
+          }
+          document.getElementById('detail-timeline').innerHTML = timelineSteps.map(s => `
+            <li class="flex items-start gap-sm">
+              <span class="w-2.5 h-2.5 mt-1.5 rounded-full ${s.dot} shrink-0"></span>
+              <div>
+                <p class="font-label text-label-md text-main-text">${esc(s.title)}</p>
+                <p class="font-body text-body-sm text-secondary-text tabular-nums">${esc(s.time)}</p>
+              </div>
+            </li>
+          `).join('');
+
+          document.getElementById('detail-notes').textContent = order.notes ? order.notes : 'No special instructions provided.';
+
+          // Valid transitions only
+          const allowed = VALID_TRANSITIONS[order.order_status] || [order.order_status];
+          detailStatusSelect.innerHTML = allowed.map(st => {
+            const label = ORDER_STATUS_META[st]?.label || st;
+            return `<option value="${esc(st)}" ${st === order.order_status ? 'selected' : ''}>${esc(label)}</option>`;
+          }).join('');
+          detailStatusSelect.disabled = allowed.length <= 1;
+          document.getElementById('detail-status-hint').textContent = allowed.length <= 1
+            ? 'Final status reached; no further status transitions allowed.'
+            : 'Only valid next transitions are shown.';
+
+          detailPaymentStatusSelect.value = order.payment_status || 'pending';
+          detailCourierInput.value = order.courier || '';
+          detailTrackingInput.value = order.tracking_number || '';
+
+          detailCancelOrderBtn.hidden = !canCancelStatus(order.order_status);
+
+          detailsModal.hidden = false;
+          renderIcons();
+        } catch (err) {
+          showToast('Error loading order details', true);
+        }
+      };
+
+      if (closeDetailBtn) closeDetailBtn.addEventListener('click', () => { detailsModal.hidden = true; });
+
+      if (detailSaveStatusBtn) {
+        detailSaveStatusBtn.addEventListener('click', async () => {
+          if (!activeOrder) return;
+          detailSaveStatusBtn.disabled = true;
+          try {
+            const payload = {
+              order_status: detailStatusSelect.value,
+              payment_status: detailPaymentStatusSelect.value,
+              courier: detailCourierInput.value.trim(),
+              tracking_number: detailTrackingInput.value.trim(),
+            };
+            const res = await MeherAdminAPI.orders.update(activeOrder.id, payload);
+            if (!res.ok || !res.data?.success) {
+              showToast(res.data?.message || 'Failed to update order', true);
+            } else {
+              detailsModal.hidden = true;
+              await loadOrders(false);
+              showToast(`Order #${activeOrder.order_number} updated`);
+            }
+          } catch (err) {
+            showToast('Network error while updating order', true);
+          } finally {
+            detailSaveStatusBtn.disabled = false;
+          }
+        });
+      }
+
+      // ─── Cancel Order Modal ──────────────────────────────────────────────────
+      const cancelModal = document.getElementById('cancel-modal');
+      const cancelOrderIdEl = document.getElementById('cancel-order-id');
+      const keepOrderBtn = document.getElementById('keep-order-btn');
+      const confirmCancelBtn = document.getElementById('confirm-cancel-btn');
+      let cancelTargetOrder = null;
+
+      const openCancelModal = (orderId) => {
+        const ord = allOrders.find(o => Number(o.id) === Number(orderId)) || activeOrder;
+        if (!ord || !canCancelStatus(ord.order_status)) {
+          showToast('This order cannot be cancelled in its current status', true);
+          return;
+        }
+        cancelTargetOrder = ord;
+        cancelOrderIdEl.textContent = `#${ord.order_number}`;
+        cancelModal.hidden = false;
+      };
+
+      if (detailCancelOrderBtn) {
+        detailCancelOrderBtn.addEventListener('click', () => {
+          if (!activeOrder) return;
+          detailsModal.hidden = true;
+          openCancelModal(activeOrder.id);
+        });
+      }
+      if (keepOrderBtn) keepOrderBtn.addEventListener('click', () => { cancelModal.hidden = true; });
+
+      if (confirmCancelBtn) {
+        confirmCancelBtn.addEventListener('click', async () => {
+          if (!cancelTargetOrder) return;
+          confirmCancelBtn.disabled = true;
+          try {
+            const res = await MeherAdminAPI.orders.update(cancelTargetOrder.id, { order_status: 'cancelled' });
+            if (!res.ok || !res.data?.success) {
+              showToast(res.data?.message || 'Failed to cancel order', true);
+            } else {
+              cancelModal.hidden = true;
+              await loadOrders(false);
+              showToast(`Order #${cancelTargetOrder.order_number} cancelled`);
+            }
+          } catch (err) {
+            showToast('Network error while cancelling order', true);
+          } finally {
+            confirmCancelBtn.disabled = false;
+          }
+        });
+      }
+
+      // ─── Print Invoice ───────────────────────────────────────────────────────
+      const printOrderInvoice = async (orderId) => {
+        let order = activeOrder && Number(activeOrder.id) === Number(orderId) && Array.isArray(activeOrder.items)
+          ? activeOrder
+          : null;
+        if (!order) {
+          const res = await MeherAdminAPI.orders.show(orderId);
+          order = (res.ok && res.data?.success) ? res.data.data?.order : null;
+        }
+        if (!order) {
+          showToast('Unable to load invoice details', true);
+          return;
+        }
+        const items = Array.isArray(order.items) ? order.items : [];
+        const totalDiscount = Number(order.discount || 0) + Number(order.coupon_discount || 0);
+        const addr = [order.shipping_addr1, order.shipping_addr2, order.shipping_city, order.shipping_state, order.shipping_pin].filter(Boolean).join(', ');
+        const win = window.open('', '_blank', 'width=840,height=900');
+        if (!win) {
+          showToast('Allow pop-ups to print the invoice', true);
+          return;
+        }
+        win.document.write(`<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Invoice #${esc(order.order_number)} — Meher Handloom</title>
+  <style>
+    body { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; color: #1F2937; margin: 32px; }
+    .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #17243A; padding-bottom: 16px; margin-bottom: 24px; }
+    .brand { font-size: 22px; font-weight: 700; color: #17243A; }
+    .muted { color: #6B7280; font-size: 13px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+    .box { background: #F9FAFB; border: 1px solid #E5E7EB; border-radius: 8px; padding: 14px; font-size: 13px; line-height: 1.6; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 13px; }
+    th { background: #F3F4F6; text-align: left; padding: 10px; border-bottom: 1px solid #D1D5DB; font-size: 11px; text-transform: uppercase; color: #6B7280; }
+    td { padding: 10px; border-bottom: 1px solid #E5E7EB; }
+    .right { text-align: right; }
+    .totals { width: 300px; margin-left: auto; font-size: 13px; }
+    .totals-row { display: flex; justify-content: space-between; padding: 5px 0; }
+    .totals-final { border-top: 2px solid #17243A; margin-top: 6px; padding-top: 8px; font-weight: 700; font-size: 15px; }
+    @media print { body { margin: 16px; } }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <div class="brand">Meher Handloom</div>
+      <div class="muted">Authentic Sambalpuri Handloom Sarees &amp; Dress Sets</div>
+    </div>
+    <div style="text-align:right">
+      <div style="font-size:18px;font-weight:700;">TAX INVOICE</div>
+      <div class="muted">Order #${esc(order.order_number)}</div>
+      <div class="muted">${esc(formatDateTime(order.created_at))}</div>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="box">
+      <strong>Billed &amp; Shipped To:</strong><br>
+      ${esc(order.shipping_name || order.customer_name)}<br>
+      ${esc(addr)}<br>
+      ${order.customer_phone ? `Phone: ${esc(order.customer_phone)}<br>` : ''}
+      ${order.customer_email ? `Email: ${esc(order.customer_email)}` : ''}
+    </div>
+    <div class="box">
+      <strong>Payment &amp; Fulfillment:</strong><br>
+      Method: ${esc(PAYMENT_METHOD_LABELS[order.payment_method] || order.payment_method)}<br>
+      Payment Status: ${esc(PAYMENT_STATUS_META[order.payment_status]?.label || order.payment_status)}<br>
+      Order Status: ${esc(ORDER_STATUS_META[order.order_status]?.label || order.order_status)}<br>
+      ${order.courier ? `Courier: ${esc(order.courier)} ${order.tracking_number ? `(${esc(order.tracking_number)})` : ''}` : ''}
+    </div>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>SKU</th>
+        <th class="right">Qty</th>
+        <th class="right">Unit Price</th>
+        <th class="right">Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${items.map(it => `
+        <tr>
+          <td>${esc(it.product_name)}</td>
+          <td>${esc(it.product_sku || '—')}</td>
+          <td class="right">${Number(it.qty)}</td>
+          <td class="right">${esc(formatINR(it.price))}</td>
+          <td class="right">${esc(formatINR(it.total))}</td>
+        </tr>
+      `).join('')}
+    </tbody>
+  </table>
+  <div class="totals">
+    <div class="totals-row"><span>Subtotal</span><span>${esc(formatINR(order.subtotal))}</span></div>
+    <div class="totals-row"><span>Shipping</span><span>${Number(order.shipping_charge || 0) === 0 ? 'Free' : esc(formatINR(order.shipping_charge))}</span></div>
+    <div class="totals-row"><span>Discount</span><span>-${esc(formatINR(totalDiscount))}</span></div>
+    <div class="totals-row totals-final"><span>Grand Total</span><span>${esc(formatINR(order.total))}</span></div>
+  </div>
+  <p class="muted" style="margin-top:32px;text-align:center;">Thank you for supporting authentic Sambalpuri weavers with Meher Handloom.</p>
+  <script>window.onload = () => { window.print(); };<\/script>
+</body>
+</html>`);
+        win.document.close();
+      };
+
+      if (detailPrintBtn) {
+        detailPrintBtn.addEventListener('click', () => {
+          if (activeOrder) printOrderInvoice(activeOrder.id);
+        });
+      }
+
+      // Close modals on Escape
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (detailsModal && !detailsModal.hidden) detailsModal.hidden = true;
+          if (cancelModal && !cancelModal.hidden) cancelModal.hidden = true;
+        }
+      });
+
+      // Initial load
+      await loadOrders(true);
+    });
+  </script>
+</body>
+</html>

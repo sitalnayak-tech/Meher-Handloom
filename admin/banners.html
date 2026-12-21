@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Banners Management — Meher Handloom Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary-navy': '#17243A',
+            'on-primary-navy': '#FFFFFF',
+            'navy-hover': '#243147',
+            'navy-border': '#2A3952',
+            'navy-muted': '#9FABC7',
+            'main-background': '#F4F6FA',
+            'card-background': '#FFFFFF',
+            'surface-subtle': '#F9FAFB',
+            'primary-blue': '#3B82F6',
+            'primary-action': '#2563EB',
+            'on-primary-action': '#FFFFFF',
+            'accent-teal': '#16A085',
+            'main-text': '#1F2937',
+            'secondary-text': '#6B7280',
+            'muted-text': '#9CA3AF',
+            'border': '#E5E7EB',
+            'border-strong': '#D1D5DB',
+            'info-bg': '#EFF6FF',
+            'on-info-bg': '#1E40AF',
+            'success-bg': '#ECFDF5',
+            'on-success-bg': '#065F46',
+            'warning-bg': '#FFFBEB',
+            'on-warning-bg': '#92400E',
+            'error-bg': '#FEF2F2',
+            'on-error-bg': '#991B1B',
+            'neutral-bg': '#F3F4F6',
+            'on-neutral-bg': '#374151',
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '8px',
+            'md': '10px',
+            'lg': '12px',
+            'full': '9999px',
+          },
+          spacing: {
+            'xs': '4px',
+            'sm': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '20px',
+            '2xl': '24px',
+            '3xl': '32px',
+          },
+          fontFamily: {
+            'headline': ['"Inter"', 'sans-serif'],
+            'title': ['"Inter"', 'sans-serif'],
+            'metric': ['"Inter"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+            'caption': ['"Inter"', 'sans-serif'],
+          },
+          fontSize: {
+            'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.02em', fontWeight: '700' }],
+            'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.015em', fontWeight: '600' }],
+            'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.01em', fontWeight: '600' }],
+            'metric-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.025em', fontWeight: '700' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+            'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+            'caption-xs': ['11px', { lineHeight: '16px', letterSpacing: '0.04em', fontWeight: '600' }],
+          },
+          transitionDuration: {
+            'state-change': '150ms',
+            'surface-enter': '320ms',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideInRight {
+      from { transform: translateX(24px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes modalPop {
+      from { transform: scale(0.98) translateY(6px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    @keyframes shimmer {
+      0% { background-position: -400px 0; }
+      100% { background-position: 400px 0; }
+    }
+    .animate-section {
+      animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .delay-1 { animation-delay: 0.03s; }
+    .delay-2 { animation-delay: 0.07s; }
+    .delay-3 { animation-delay: 0.11s; }
+    .drawer-enter {
+      animation: slideInRight 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .modal-panel-enter {
+      animation: modalPop 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .skeleton-shimmer {
+      background: linear-gradient(90deg, #F3F4F6 25%, #E5E7EB 50%, #F3F4F6 75%);
+      background-size: 800px 100%;
+      animation: shimmer 1.4s infinite linear;
+    }
+    .kpi-card, .banner-card {
+      transition: transform 0.2s ease-out, box-shadow 0.2s ease-out, border-color 0.2s ease-out;
+    }
+    .kpi-card:hover, .banner-card:hover {
+      transform: translateY(-2px);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-section,
+      .drawer-enter,
+      .modal-panel-enter,
+      .skeleton-shimmer,
+      .kpi-card,
+      .banner-card {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-main-background text-main-text font-body">
+
+  <div class="min-h-screen flex bg-main-background">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-primary-navy/50 z-40 lg:hidden hidden transition-opacity" aria-hidden="true"></div>
+
+    <!-- Fixed Left Sidebar -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 min-h-screen bg-primary-navy text-on-primary-navy flex flex-col justify-between border-r border-navy-border transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
+      <div>
+        <!-- Brand Header with Exact Original Logo -->
+        <div class="px-xl py-lg border-b border-navy-border flex items-center justify-between gap-md">
+          <div class="flex flex-col items-start gap-xs">
+            <a href="index.html" class="inline-flex items-center bg-white/95 px-md py-xs rounded-lg shadow-sm">
+              <img src="../frontend/assets/images/logo/meher-handloom-logo.svg" alt="Meher Handloom" class="h-8 w-auto object-contain">
+            </a>
+            <span class="font-caption text-caption-xs uppercase text-navy-muted tracking-wider">Admin Console</span>
+          </div>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation" class="lg:hidden p-xs rounded text-navy-muted hover:text-on-primary-navy hover:bg-navy-hover transition-colors">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Admin Navigation" class="px-md py-lg flex flex-col gap-xs">
+          <a href="index.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="products.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="package" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Products</span>
+          </a>
+
+          <a href="orders.html" class="flex items-center justify-between px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <span class="flex items-center gap-md">
+              <i data-lucide="shopping-bag" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span>Orders</span>
+            </span>
+            <span id="sidebar-pending-orders" class="hidden px-sm py-0.5 rounded-full bg-primary-action text-on-primary-action font-caption text-caption-xs tabular-nums">0</span>
+          </a>
+
+          <a href="customers.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="users" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Customers</span>
+          </a>
+
+          <a href="memberships.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="award" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Membership</span>
+          </a>
+
+          <a href="suggestions.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="message-square" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Suggestions</span>
+          </a>
+
+          <a href="banners.html" aria-current="page" class="relative flex items-center gap-md px-md py-sm rounded bg-navy-hover text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+            <span class="absolute left-0 top-1.5 bottom-1.5 w-1 rounded-r bg-primary-blue" aria-hidden="true"></span>
+            <i data-lucide="image" class="w-4 h-4 text-primary-blue shrink-0" aria-hidden="true"></i>
+            <span>Banners</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Account Actions -->
+      <div class="px-md py-lg border-t border-navy-border flex flex-col gap-xs">
+        <a href="profile.html" class="flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change">
+          <i data-lucide="user-cog" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span>Admin Profile</span>
+        </a>
+        <button type="button" data-logout-btn class="w-full flex items-center gap-md px-md py-sm rounded text-navy-muted hover:bg-navy-hover hover:text-on-primary-navy font-label text-label-md transition-colors duration-state-change text-left">
+          <i data-lucide="log-out" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 lg:pl-64 flex flex-col min-w-0">
+      <!-- Top Navigation Bar -->
+      <header class="sticky top-0 z-30 bg-card-background border-b border-border px-lg sm:px-2xl py-md">
+        <div class="flex flex-wrap items-center justify-between gap-lg">
+          <div class="flex items-center gap-md">
+            <button id="open-sidebar-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border text-main-text hover:bg-surface-subtle transition-colors">
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+            <div>
+              <h1 class="font-headline text-headline-lg text-main-text">Banners Management</h1>
+              <p class="font-body text-body-sm text-secondary-text">Manage storefront hero visuals, promotional banners and display order.</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-md">
+            <!-- Global Search -->
+            <div class="relative hidden md:block w-64 xl:w-72">
+              <i data-lucide="search" class="w-4 h-4 text-secondary-text absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+              <input id="header-search" type="search" aria-label="Search banners" placeholder="Search banners by title..." class="w-full pl-9 pr-md py-sm rounded bg-surface-subtle border border-border text-body-sm font-body text-main-text placeholder:text-secondary-text focus:outline-none focus:bg-card-background focus:border-primary-blue focus:ring-1 focus:ring-primary-blue transition-colors">
+            </div>
+
+            <!-- Notification Bell -->
+            <div class="relative">
+              <button id="notif-btn" type="button" aria-label="Notifications" aria-expanded="false" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-card-background text-secondary-text border border-border hover:bg-surface-subtle hover:text-main-text transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+                <i data-lucide="bell" class="w-4 h-4"></i>
+                <span id="notif-dot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary-blue ring-2 ring-card-background"></span>
+              </button>
+
+              <div id="notif-menu" hidden class="absolute right-0 mt-sm w-80 bg-card-background border border-border rounded-lg shadow-lg z-40 py-sm">
+                <div class="px-lg py-sm border-b border-border flex items-center justify-between">
+                  <span class="font-title text-title-md text-main-text">Notifications</span>
+                  <span id="notif-count-label" class="font-label text-label-sm text-primary-action">0 alerts</span>
+                </div>
+                <div id="notif-list" class="divide-y divide-border max-h-72 overflow-y-auto">
+                  <div class="px-lg py-md text-body-sm text-secondary-text">Loading alerts...</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Admin Profile Dropdown -->
+            <div class="relative">
+              <button id="profile-btn" type="button" aria-expanded="false" class="flex items-center gap-sm pl-xs pr-sm py-xs rounded border border-transparent hover:bg-surface-subtle hover:border-border transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+                <div id="admin-avatar-initials" class="w-8 h-8 rounded-full bg-primary-navy text-on-primary-navy flex items-center justify-center font-label text-label-sm font-semibold border border-border">A</div>
+                <div class="hidden sm:flex flex-col items-start text-left">
+                  <span id="admin-display-name" class="font-label text-label-md text-main-text leading-tight">Admin</span>
+                  <span id="admin-display-role" class="font-label text-label-sm text-secondary-text leading-tight">Administrator</span>
+                </div>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-secondary-text hidden sm:block" aria-hidden="true"></i>
+              </button>
+
+              <div id="profile-menu" hidden class="absolute right-0 mt-sm w-48 bg-card-background border border-border rounded-lg shadow-lg z-40 py-xs">
+                <a href="profile.html" class="flex items-center gap-sm px-lg py-sm text-body-sm font-body text-main-text hover:bg-surface-subtle transition-colors">
+                  <i data-lucide="user-cog" class="w-4 h-4 text-secondary-text" aria-hidden="true"></i>
+                  <span>Admin Profile</span>
+                </a>
+                <div class="my-xs border-t border-border"></div>
+                <button type="button" data-logout-btn class="w-full flex items-center gap-sm px-lg py-sm text-body-sm font-body text-on-error-bg hover:bg-error-bg transition-colors text-left">
+                  <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+                  <span>Logout</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-lg sm:p-2xl flex flex-col gap-xl max-w-[1440px] w-full mx-auto">
+
+        <!-- Page Action Bar -->
+        <section aria-label="Banners Actions" class="animate-section delay-1 flex flex-wrap items-center justify-between gap-md">
+          <div class="flex flex-wrap items-center gap-sm">
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded bg-card-background border border-border font-label text-label-sm text-secondary-text tabular-nums">
+              <i data-lucide="monitor-smartphone" class="w-3.5 h-3.5 text-primary-blue" aria-hidden="true"></i>
+              <span>Storefront Visuals • 16:9 Recommended</span>
+            </span>
+            <span id="last-synced-badge" class="inline-flex items-center gap-xs px-sm py-xs rounded bg-surface-subtle border border-border font-label text-label-sm text-secondary-text">
+              <span class="w-2 h-2 rounded-full bg-on-success-bg" aria-hidden="true"></span>
+              <span>Synced with MySQL</span>
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-sm">
+            <button id="refresh-banners-btn" type="button" class="inline-flex items-center gap-sm px-md py-sm rounded bg-card-background text-main-text border border-border font-label text-label-md hover:bg-surface-subtle transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+              <i data-lucide="refresh-cw" class="w-4 h-4 text-secondary-text" aria-hidden="true"></i>
+              <span>Refresh</span>
+            </button>
+
+            <button id="add-banner-btn" type="button" class="inline-flex items-center gap-sm px-lg py-sm rounded bg-primary-action text-on-primary-action font-label text-label-md hover:bg-primary-blue transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue shadow-xs">
+              <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Add New Banner</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 3 KPI Summary Cards (Matched to actual DB schema) -->
+        <section aria-label="Banner Summary Metrics" class="animate-section delay-1 grid grid-cols-1 sm:grid-cols-3 gap-lg">
+          <div class="kpi-card bg-card-background border border-border rounded-lg p-lg flex items-start justify-between gap-md hover:border-border-strong">
+            <div class="flex flex-col gap-xs min-w-0">
+              <span class="font-label text-label-sm text-secondary-text">Total Banners</span>
+              <span id="kpi-total" class="font-metric text-metric-lg text-main-text tabular-nums">0</span>
+              <span class="font-body text-body-sm text-secondary-text">Across all storefront slots</span>
+            </div>
+            <div class="w-10 h-10 rounded-lg bg-info-bg text-on-info-bg flex items-center justify-center shrink-0">
+              <i data-lucide="layers" class="w-5 h-5" aria-hidden="true"></i>
+            </div>
+          </div>
+
+          <div class="kpi-card bg-card-background border border-border rounded-lg p-lg flex items-start justify-between gap-md hover:border-border-strong">
+            <div class="flex flex-col gap-xs min-w-0">
+              <span class="font-label text-label-sm text-secondary-text">Active Banners</span>
+              <span id="kpi-active" class="font-metric text-metric-lg text-main-text tabular-nums">0</span>
+              <span class="font-body text-body-sm text-on-success-bg font-medium">Currently live on website</span>
+            </div>
+            <div class="w-10 h-10 rounded-lg bg-success-bg text-on-success-bg flex items-center justify-center shrink-0">
+              <i data-lucide="check-circle-2" class="w-5 h-5" aria-hidden="true"></i>
+            </div>
+          </div>
+
+          <div class="kpi-card bg-card-background border border-border rounded-lg p-lg flex items-start justify-between gap-md hover:border-border-strong">
+            <div class="flex flex-col gap-xs min-w-0">
+              <span class="font-label text-label-sm text-secondary-text">Inactive Banners</span>
+              <span id="kpi-inactive" class="font-metric text-metric-lg text-main-text tabular-nums">0</span>
+              <span class="font-body text-body-sm text-secondary-text">Paused or hidden</span>
+            </div>
+            <div class="w-10 h-10 rounded-lg bg-neutral-bg text-on-neutral-bg flex items-center justify-center shrink-0">
+              <i data-lucide="pause-circle" class="w-5 h-5" aria-hidden="true"></i>
+            </div>
+          </div>
+        </section>
+
+        <!-- Search & Filters Toolbar -->
+        <section aria-label="Banner Filters" class="animate-section delay-2 bg-card-background border border-border rounded-lg p-lg flex flex-col gap-md">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-md">
+            <!-- Search Input -->
+            <div class="relative flex-1 min-w-[220px]">
+              <i data-lucide="search" class="w-4 h-4 text-secondary-text absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+              <input id="banner-search" type="search" aria-label="Search banners by title" placeholder="Search by banner title, subtitle, or badge..." class="w-full pl-9 pr-md py-sm rounded bg-surface-subtle border border-border text-body-sm font-body text-main-text placeholder:text-secondary-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue focus:bg-card-background focus:border-primary-blue transition-colors">
+            </div>
+
+            <!-- Filter Selects -->
+            <div class="flex flex-wrap items-center gap-sm">
+              <div class="flex items-center gap-xs">
+                <label for="status-filter" class="sr-only">Filter by status</label>
+                <select id="status-filter" aria-label="Status filter" class="pl-md pr-8 py-sm rounded bg-surface-subtle border border-border text-body-sm font-body text-main-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue focus:bg-card-background focus:border-primary-blue transition-colors">
+                  <option value="all">Status: All</option>
+                  <option value="1">Active</option>
+                  <option value="0">Inactive</option>
+                </select>
+              </div>
+
+              <div class="flex items-center gap-xs">
+                <label for="location-filter" class="sr-only">Filter by display location</label>
+                <select id="location-filter" aria-label="Display location filter" class="pl-md pr-8 py-sm rounded bg-surface-subtle border border-border text-body-sm font-body text-main-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue focus:bg-card-background focus:border-primary-blue transition-colors">
+                  <option value="all">Location: All Slots</option>
+                  <option value="hero">Homepage Hero</option>
+                  <option value="promo">Homepage Promo</option>
+                  <option value="store_hero">Store Hero</option>
+                </select>
+              </div>
+
+              <div class="flex items-center gap-xs">
+                <label for="sort-filter" class="sr-only">Sort banners</label>
+                <select id="sort-filter" aria-label="Sort banners" class="pl-md pr-8 py-sm rounded bg-surface-subtle border border-border text-body-sm font-body text-main-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue focus:bg-card-background focus:border-primary-blue transition-colors">
+                  <option value="order">Sort: Display Order</option>
+                  <option value="newest">Sort: Newest First</option>
+                  <option value="oldest">Sort: Oldest First</option>
+                </select>
+              </div>
+
+              <button id="clear-filters-btn" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded border border-border bg-card-background text-secondary-text hover:text-main-text hover:bg-surface-subtle font-label text-label-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                <span>Clear Filters</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-sm pt-sm border-t border-border">
+            <p id="results-count" class="font-body text-body-sm text-secondary-text tabular-nums">Loading banners...</p>
+          </div>
+        </section>
+
+        <!-- Loading Skeletons State -->
+        <section id="banners-loading" aria-label="Loading banners" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-lg">
+          <div class="bg-card-background border border-border rounded-lg overflow-hidden p-lg flex flex-col gap-md">
+            <div class="aspect-video rounded skeleton-shimmer"></div>
+            <div class="h-5 w-3/4 rounded skeleton-shimmer"></div>
+            <div class="h-4 w-full rounded skeleton-shimmer"></div>
+            <div class="h-4 w-2/3 rounded skeleton-shimmer"></div>
+            <div class="h-9 w-full rounded skeleton-shimmer mt-sm"></div>
+          </div>
+          <div class="bg-card-background border border-border rounded-lg overflow-hidden p-lg flex flex-col gap-md">
+            <div class="aspect-video rounded skeleton-shimmer"></div>
+            <div class="h-5 w-3/4 rounded skeleton-shimmer"></div>
+            <div class="h-4 w-full rounded skeleton-shimmer"></div>
+            <div class="h-4 w-2/3 rounded skeleton-shimmer"></div>
+            <div class="h-9 w-full rounded skeleton-shimmer mt-sm"></div>
+          </div>
+          <div class="bg-card-background border border-border rounded-lg overflow-hidden p-lg flex flex-col gap-md hidden xl:flex">
+            <div class="aspect-video rounded skeleton-shimmer"></div>
+            <div class="h-5 w-3/4 rounded skeleton-shimmer"></div>
+            <div class="h-4 w-full rounded skeleton-shimmer"></div>
+            <div class="h-4 w-2/3 rounded skeleton-shimmer"></div>
+            <div class="h-9 w-full rounded skeleton-shimmer mt-sm"></div>
+          </div>
+        </section>
+
+        <!-- Error State -->
+        <section id="banners-error" hidden aria-label="Error loading banners" class="bg-card-background border border-border rounded-lg p-2xl text-center flex flex-col items-center justify-center gap-md">
+          <div class="w-12 h-12 rounded-full bg-error-bg text-on-error-bg flex items-center justify-center">
+            <i data-lucide="alert-triangle" class="w-6 h-6" aria-hidden="true"></i>
+          </div>
+          <div class="max-w-md flex flex-col gap-xs">
+            <h2 class="font-headline text-headline-md text-main-text">Unable to load promotional banners</h2>
+            <p id="banners-error-msg" class="font-body text-body-sm text-secondary-text">There was a temporary issue syncing storefront banner records. Please retry.</p>
+          </div>
+          <button id="retry-banners-btn" type="button" class="inline-flex items-center gap-sm px-lg py-sm rounded bg-primary-action text-on-primary-action font-label text-label-md hover:bg-primary-blue transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+            <i data-lucide="refresh-cw" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Retry Sync</span>
+          </button>
+        </section>
+
+        <!-- Empty State -->
+        <section id="banners-empty" hidden aria-label="No banners found" class="bg-card-background border border-border rounded-lg p-2xl text-center flex flex-col items-center justify-center gap-md">
+          <div class="w-12 h-12 rounded-full bg-info-bg text-on-info-bg flex items-center justify-center">
+            <i data-lucide="image-off" class="w-6 h-6" aria-hidden="true"></i>
+          </div>
+          <div class="max-w-md flex flex-col gap-xs">
+            <h2 class="font-headline text-headline-md text-main-text">No matching banners found</h2>
+            <p class="font-body text-body-sm text-secondary-text">Try adjusting your search query or status filters, or create a new promotional banner for the Meher Handloom storefront.</p>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-sm">
+            <button id="empty-clear-btn" type="button" class="inline-flex items-center gap-sm px-md py-sm rounded border border-border bg-card-background text-main-text font-label text-label-md hover:bg-surface-subtle transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+              <span>Clear Filters</span>
+            </button>
+            <button id="empty-add-btn" type="button" class="inline-flex items-center gap-sm px-lg py-sm rounded bg-primary-action text-on-primary-action font-label text-label-md hover:bg-primary-blue transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+              <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Add New Banner</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Banner Display Grid -->
+        <section id="banners-grid" hidden aria-label="Promotional Banners Grid" class="animate-section delay-3 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-lg">
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Banner Slide-Over Drawer -->
+  <div id="banner-drawer-overlay" hidden class="fixed inset-0 z-50 flex justify-end bg-primary-navy/50 backdrop-blur-[1px]" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="w-full max-w-xl bg-card-background h-full shadow-2xl border-l border-border flex flex-col drawer-enter">
+      <!-- Drawer Header -->
+      <div class="px-xl py-lg border-b border-border flex items-center justify-between gap-md">
+        <div>
+          <h2 id="drawer-title" class="font-headline text-headline-md text-main-text">Add New Banner</h2>
+          <p class="font-body text-body-sm text-secondary-text">Configure promotional imagery, copy, and storefront placement.</p>
+        </div>
+        <button id="close-drawer-btn" type="button" aria-label="Close banner editor" class="p-sm rounded border border-border text-secondary-text hover:text-main-text hover:bg-surface-subtle transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Drawer Form Body -->
+      <form id="banner-form" class="flex-1 overflow-y-auto px-xl py-lg flex flex-col gap-lg" novalidate>
+        <input type="hidden" id="form-banner-id" value="">
+
+        <!-- Live 16:9 Image Preview -->
+        <div class="flex flex-col gap-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-main-text">Live Banner Preview (16:9)</span>
+            <span class="font-label text-label-sm text-secondary-text">Updates as you type</span>
+          </div>
+          <div class="relative aspect-video rounded-lg overflow-hidden border border-border bg-primary-navy">
+            <img id="form-live-img" src="../frontend/assets/images/banners/sambalpuri-banner-2.jpg" alt="Banner live preview" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-primary-navy/85 via-primary-navy/45 to-transparent flex flex-col justify-center px-xl py-lg gap-xs">
+              <span id="form-live-badge" class="inline-flex self-start px-sm py-0.5 rounded bg-card-background/95 text-main-text font-caption text-caption-xs uppercase tracking-wider">Homepage Hero</span>
+              <h3 id="form-live-title" class="font-headline text-headline-md text-on-primary-navy max-w-xs leading-snug">Banner Headline</h3>
+              <p id="form-live-desc" class="font-body text-body-sm text-on-primary-navy/85 max-w-xs line-clamp-2">Promotional description will appear here.</p>
+              <span id="form-live-cta" class="inline-flex self-start items-center gap-xs px-md py-1.5 rounded bg-card-background text-main-text font-label text-label-sm mt-xs">Explore Collection</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Banner Image Upload & Quick Presets -->
+        <div class="flex flex-col gap-sm">
+          <label for="form-image-upload" class="font-label text-label-md text-main-text">Banner Image <span class="text-on-error-bg">*</span></label>
+          <div class="flex flex-wrap items-center gap-sm">
+            <label for="form-image-upload" class="inline-flex items-center gap-sm px-md py-sm rounded border border-border bg-surface-subtle hover:bg-neutral-bg text-main-text font-label text-label-sm cursor-pointer transition-colors focus-within:ring-2 focus-within:ring-primary-blue">
+              <i data-lucide="upload" class="w-4 h-4 text-primary-blue" aria-hidden="true"></i>
+              <span id="upload-btn-label">Upload Image (JPG, PNG, WEBP)</span>
+              <input id="form-image-upload" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only">
+            </label>
+            <span id="form-image-filename" class="font-body text-body-sm text-secondary-text truncate max-w-[220px]">sambalpuri-banner-2.jpg</span>
+          </div>
+
+          <!-- Image Path Input (preserves existing path or stores uploaded path) -->
+          <div class="flex flex-col gap-xs">
+            <label for="form-image-url" class="font-label text-label-sm text-secondary-text">Image Path / URL</label>
+            <input id="form-image-url" type="text" required placeholder="assets/images/banners/sambalpuri-banner-2.jpg" class="w-full px-md py-sm rounded bg-surface-subtle border border-border text-body-sm font-body text-main-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue focus:bg-card-background focus:border-primary-blue">
+            <p id="err-image" hidden class="font-label text-label-sm text-on-error-bg">Please upload or select a banner image.</p>
+          </div>
+
+          <!-- Quick Select Existing Banner Assets -->
+          <div class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-secondary-text">Or choose from existing storefront assets:</span>
+            <div class="grid grid-cols-4 gap-sm">
+              <button type="button" data-preset-img="assets/images/banners/sambalpuri-banner-2.jpg" title="Sambalpuri Hero" class="preset-thumb aspect-video rounded overflow-hidden border-2 border-primary-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+                <img src="../frontend/assets/images/banners/sambalpuri-banner-2.jpg" alt="Sambalpuri Hero" class="w-full h-full object-cover">
+              </button>
+              <button type="button" data-preset-img="assets/images/banners/promo-sambalpuri.jpg" title="Festive Promo" class="preset-thumb aspect-video rounded overflow-hidden border border-border hover:border-primary-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+                <img src="../frontend/assets/images/banners/promo-sambalpuri.jpg" alt="Festive Promo" class="w-full h-full object-cover">
+              </button>
+              <button type="button" data-preset-img="assets/images/banners/sambalpuri-banner-3.jpg" title="Store Hero" class="preset-thumb aspect-video rounded overflow-hidden border border-border hover:border-primary-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+                <img src="../frontend/assets/images/banners/sambalpuri-banner-3.jpg" alt="Store Hero" class="w-full h-full object-cover">
+              </button>
+              <button type="button" data-preset-img="assets/images/banners/image.jpeg" title="Handloom Craft" class="preset-thumb aspect-video rounded overflow-hidden border border-border hover:border-primary-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+                <img src="../frontend/assets/images/banners/image.jpeg" alt="Handloom Craft" class="w-full h-full object-cover">
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Banner Title & Badge -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+          <div class="flex flex-col gap-xs sm:col-span-2">
+            <label for="form-title" class="font-label text-label-md text-main-text">Banner Title <span class="text-on-error-bg">*</span></label>
+            <input id="form-title" type="text" required placeholder="e.g. Woven by Master Artisans of Sambalpur" class="w-full px-md py-sm rounded bg-card-background border border-border text-body-sm font-body text-main-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue focus:border-primary-blue">
+            <p id="err-title" hidden class="font-label text-label-sm text-on-error-bg">Please enter a banner title.</p>
+          </div>
+          <div class="flex flex-col gap-xs sm:col-span-2">
+            <label for="form-badge" class="font-label text-label-md text-main-text">Badge Text</label>
+            <input id="form-badge" type="text" placeholder="e.g. Heritage Odisha Handloom" class="w-full px-md py-sm rounded bg-card-background border border-border text-body-sm font-body text-main-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue focus:border-primary-blue">
+          </div>
+        </div>
+
+        <!-- Banner Subtitle / Description -->
+        <div class="flex flex-col gap-xs">
+          <label for="form-description" class="font-label text-label-md text-main-text">Banner Description / Subtitle</label>
+          <textarea id="form-description" rows="2" placeholder="Short promotional message displayed on the storefront..." class="w-full px-md py-sm rounded bg-card-background border border-border text-body-sm font-body text-main-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue focus:border-primary-blue"></textarea>
+        </div>
+
+        <!-- CTA Text & Redirect URL -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+          <div class="flex flex-col gap-xs">
+            <label for="form-cta" class="font-label text-label-md text-main-text">Button Text</label>
+            <input id="form-cta" type="text" placeholder="e.g. Shop Collections" class="w-full px-md py-sm rounded bg-card-background border border-border text-body-sm font-body text-main-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue focus:border-primary-blue">
+          </div>
+          <div class="flex flex-col gap-xs">
+            <label for="form-url" class="font-label text-label-md text-main-text">Redirect URL / Link</label>
+            <input id="form-url" type="text" placeholder="e.g. pages/shop.html" class="w-full px-md py-sm rounded bg-card-background border border-border text-body-sm font-body text-main-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue focus:border-primary-blue">
+          </div>
+        </div>
+
+        <!-- Display Location, Order & Status -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-md">
+          <div class="flex flex-col gap-xs">
+            <label for="form-location" class="font-label text-label-md text-main-text">Display Location</label>
+            <select id="form-location" class="w-full px-md py-sm rounded bg-card-background border border-border text-body-sm font-body text-main-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue focus:border-primary-blue">
+              <option value="hero">Homepage Hero</option>
+              <option value="promo">Homepage Promo</option>
+              <option value="store_hero">Store Hero</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <label for="form-order" class="font-label text-label-md text-main-text">Display Order</label>
+            <input id="form-order" type="number" min="0" value="1" class="w-full px-md py-sm rounded bg-card-background border border-border text-body-sm font-body text-main-text tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue focus:border-primary-blue">
+          </div>
+          <div class="flex flex-col gap-xs">
+            <label for="form-status" class="font-label text-label-md text-main-text">Banner Status</label>
+            <select id="form-status" class="w-full px-md py-sm rounded bg-card-background border border-border text-body-sm font-body text-main-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue focus:border-primary-blue">
+              <option value="1">Active</option>
+              <option value="0">Inactive</option>
+            </select>
+          </div>
+        </div>
+      </form>
+
+      <!-- Drawer Footer -->
+      <div class="px-xl py-md border-t border-border bg-surface-subtle flex items-center justify-end gap-sm">
+        <button id="cancel-drawer-btn" type="button" class="px-lg py-sm rounded border border-border bg-card-background text-main-text font-label text-label-md hover:bg-surface-subtle transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+          Cancel
+        </button>
+        <button id="save-banner-btn" type="submit" form="banner-form" class="inline-flex items-center gap-sm px-lg py-sm rounded bg-primary-action text-on-primary-action font-label text-label-md hover:bg-primary-blue transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue disabled:opacity-60">
+          <i data-lucide="check" class="w-4 h-4" aria-hidden="true"></i>
+          <span id="save-banner-label">Save Banner</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Website-Style Banner Preview Modal -->
+  <div id="preview-modal-overlay" hidden class="fixed inset-0 z-50 flex items-center justify-center p-md sm:p-xl bg-primary-navy/60 backdrop-blur-[1px]" role="dialog" aria-modal="true" aria-labelledby="preview-modal-title">
+    <div class="w-full max-w-4xl bg-card-background rounded-xl border border-border shadow-2xl overflow-hidden modal-panel-enter flex flex-col max-h-[90vh]">
+      <!-- Modal Header -->
+      <div class="px-xl py-md border-b border-border flex flex-wrap items-center justify-between gap-md bg-card-background">
+        <div class="flex items-center gap-sm">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-info-bg text-on-info-bg">
+            <i data-lucide="eye" class="w-4 h-4" aria-hidden="true"></i>
+          </span>
+          <div>
+            <h2 id="preview-modal-title" class="font-title text-title-md text-main-text">Website Storefront Preview</h2>
+            <p id="preview-modal-subtitle" class="font-body text-body-sm text-secondary-text">Homepage Hero • Live customer-facing appearance</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-sm">
+          <div class="inline-flex rounded border border-border bg-surface-subtle p-0.5">
+            <button id="preview-desktop-btn" type="button" class="px-sm py-1 rounded bg-card-background text-main-text shadow-xs font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">Desktop</button>
+            <button id="preview-mobile-btn" type="button" class="px-sm py-1 rounded text-secondary-text hover:text-main-text font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">Mobile</button>
+          </div>
+          <button id="close-preview-btn" type="button" aria-label="Close storefront preview" class="p-sm rounded border border-border text-secondary-text hover:text-main-text hover:bg-surface-subtle transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Realistic Storefront Frame -->
+      <div class="p-lg sm:p-xl bg-main-background overflow-y-auto flex justify-center">
+        <div id="storefront-frame" class="w-full bg-card-background rounded-lg border border-border shadow-sm overflow-hidden transition-all duration-200">
+          <!-- Storefront Navbar with Exact Original Logo -->
+          <div class="px-lg py-sm border-b border-border flex items-center justify-between gap-md bg-card-background">
+            <div class="flex items-center gap-sm">
+              <img src="../frontend/assets/images/logo/meher-handloom-logo.svg" alt="Meher Handloom" class="h-7 w-auto object-contain">
+            </div>
+            <div class="hidden sm:flex items-center gap-lg font-label text-label-sm text-secondary-text">
+              <span>Sambalpuri Sarees</span>
+              <span>Cotton Sarees</span>
+              <span>Silk Sarees</span>
+              <span>Dress Sets</span>
+            </div>
+            <div class="flex items-center gap-sm text-secondary-text">
+              <i data-lucide="search" class="w-4 h-4" aria-hidden="true"></i>
+              <i data-lucide="shopping-bag" class="w-4 h-4" aria-hidden="true"></i>
+            </div>
+          </div>
+
+          <!-- Storefront Banner Hero Render -->
+          <div class="relative aspect-video bg-primary-navy overflow-hidden">
+            <img id="preview-img" src="../frontend/assets/images/banners/sambalpuri-banner-2.jpg" alt="Storefront banner preview" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-primary-navy/85 via-primary-navy/45 to-transparent flex flex-col justify-center px-xl sm:px-2xl py-lg gap-sm">
+              <span id="preview-location-pill" class="inline-flex self-start px-sm py-0.5 rounded bg-card-background/95 text-main-text font-caption text-caption-xs uppercase tracking-wider">Homepage Hero</span>
+              <h3 id="preview-title" class="font-headline text-headline-lg sm:text-metric-lg text-on-primary-navy max-w-md leading-tight">Banner Title</h3>
+              <p id="preview-desc" class="font-body text-body-sm sm:text-body-md text-on-primary-navy/90 max-w-md">Banner subtitle</p>
+              <div class="pt-xs flex flex-wrap items-center gap-sm">
+                <span id="preview-cta" class="inline-flex items-center gap-xs px-lg py-sm rounded bg-card-background text-main-text font-label text-label-md shadow-sm">
+                  <span>Explore Collection</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+                </span>
+                <span id="preview-url" class="font-label text-label-sm text-on-primary-navy/80">pages/shop.html</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Storefront Footer Strip -->
+          <div class="px-lg py-md bg-surface-subtle border-t border-border flex flex-wrap items-center justify-between gap-sm">
+            <span id="preview-placement-note" class="font-body text-body-sm text-secondary-text">Placement: Homepage Hero</span>
+            <span id="preview-status-note" class="font-label text-label-sm text-on-success-bg">Active on Meher Handloom Storefront</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog (Toggle Status / Delete) -->
+  <div id="confirm-modal-overlay" hidden class="fixed inset-0 z-50 flex items-center justify-center p-md bg-primary-navy/50 backdrop-blur-[1px]" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="w-full max-w-md bg-card-background rounded-xl border border-border shadow-xl p-xl flex flex-col gap-md modal-panel-enter">
+      <div class="flex items-start gap-md">
+        <div id="confirm-icon-wrap" class="w-10 h-10 rounded-full bg-warning-bg text-on-warning-bg flex items-center justify-center shrink-0">
+          <i id="confirm-icon" data-lucide="alert-circle" class="w-5 h-5" aria-hidden="true"></i>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <h2 id="confirm-title" class="font-title text-title-md text-main-text">Confirm Action</h2>
+          <p id="confirm-message" class="font-body text-body-sm text-secondary-text">Are you sure you want to proceed?</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-sm pt-sm">
+        <button id="confirm-cancel-btn" type="button" class="px-md py-sm rounded border border-border bg-card-background text-main-text font-label text-label-md hover:bg-surface-subtle transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">Cancel</button>
+        <button id="confirm-proceed-btn" type="button" class="px-lg py-sm rounded bg-primary-action text-on-primary-action font-label text-label-md hover:bg-primary-blue transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" hidden role="status" aria-live="polite" class="fixed bottom-lg right-lg z-50 flex items-center gap-sm px-lg py-md rounded-lg bg-primary-navy text-on-primary-navy shadow-lg border border-navy-border font-label text-label-md">
+    <i id="toast-icon" data-lucide="check-circle-2" class="w-4 h-4 text-primary-blue shrink-0" aria-hidden="true"></i>
+    <span id="toast-message">Banner updated</span>
+  </div>
+
+  <script src="assets/js/admin-api.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const PLACEMENT_LABELS = {
+        hero: 'Homepage Hero',
+        promo: 'Homepage Promo',
+        store_hero: 'Store Hero',
+      };
+
+      let banners = [];
+      let pendingConfirmAction = null;
+      let toastTimer = null;
+      let isUploadingImage = false;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // DOM elements
+      const gridEl = document.getElementById('banners-grid');
+      const loadingEl = document.getElementById('banners-loading');
+      const emptyEl = document.getElementById('banners-empty');
+      const errorEl = document.getElementById('banners-error');
+      const errorMsgEl = document.getElementById('banners-error-msg');
+      const resultsCountEl = document.getElementById('results-count');
+
+      const searchInput = document.getElementById('banner-search');
+      const headerSearchInput = document.getElementById('header-search');
+      const statusFilter = document.getElementById('status-filter');
+      const locationFilter = document.getElementById('location-filter');
+      const sortFilter = document.getElementById('sort-filter');
+      const clearFiltersBtn = document.getElementById('clear-filters-btn');
+
+      // KPIs
+      const kpiTotal = document.getElementById('kpi-total');
+      const kpiActive = document.getElementById('kpi-active');
+      const kpiInactive = document.getElementById('kpi-inactive');
+
+      // Drawer
+      const drawerOverlay = document.getElementById('banner-drawer-overlay');
+      const drawerTitle = document.getElementById('drawer-title');
+      const bannerForm = document.getElementById('banner-form');
+      const formId = document.getElementById('form-banner-id');
+      const formTitle = document.getElementById('form-title');
+      const formBadge = document.getElementById('form-badge');
+      const formDesc = document.getElementById('form-description');
+      const formCta = document.getElementById('form-cta');
+      const formUrl = document.getElementById('form-url');
+      const formLocation = document.getElementById('form-location');
+      const formOrder = document.getElementById('form-order');
+      const formStatus = document.getElementById('form-status');
+      const formImageUpload = document.getElementById('form-image-upload');
+      const uploadBtnLabel = document.getElementById('upload-btn-label');
+      const formImageUrl = document.getElementById('form-image-url');
+      const formImageFilename = document.getElementById('form-image-filename');
+      const saveBannerBtn = document.getElementById('save-banner-btn');
+      const saveBannerLabel = document.getElementById('save-banner-label');
+
+      const formLiveImg = document.getElementById('form-live-img');
+      const formLiveBadge = document.getElementById('form-live-badge');
+      const formLiveTitle = document.getElementById('form-live-title');
+      const formLiveDesc = document.getElementById('form-live-desc');
+      const formLiveCta = document.getElementById('form-live-cta');
+
+      const errTitle = document.getElementById('err-title');
+      const errImage = document.getElementById('err-image');
+
+      // Preview Modal
+      const previewOverlay = document.getElementById('preview-modal-overlay');
+      const previewSubtitle = document.getElementById('preview-modal-subtitle');
+      const previewImg = document.getElementById('preview-img');
+      const previewLocationPill = document.getElementById('preview-location-pill');
+      const previewTitle = document.getElementById('preview-title');
+      const previewDesc = document.getElementById('preview-desc');
+      const previewCta = document.getElementById('preview-cta');
+      const previewUrl = document.getElementById('preview-url');
+      const previewPlacementNote = document.getElementById('preview-placement-note');
+      const previewStatusNote = document.getElementById('preview-status-note');
+      const storefrontFrame = document.getElementById('storefront-frame');
+      const previewDesktopBtn = document.getElementById('preview-desktop-btn');
+      const previewMobileBtn = document.getElementById('preview-mobile-btn');
+
+      // Confirm Modal
+      const confirmOverlay = document.getElementById('confirm-modal-overlay');
+      const confirmTitle = document.getElementById('confirm-title');
+      const confirmMessage = document.getElementById('confirm-message');
+      const confirmProceedBtn = document.getElementById('confirm-proceed-btn');
+      const confirmIconWrap = document.getElementById('confirm-icon-wrap');
+
+      function placementLabel(val) {
+        return PLACEMENT_LABELS[val] || val || 'Homepage Hero';
+      }
+
+      function showToast(msg, isError = false) {
+        const toast = document.getElementById('toast');
+        const icon = document.getElementById('toast-icon');
+        document.getElementById('toast-message').textContent = msg;
+        icon.setAttribute('data-lucide', isError ? 'alert-circle' : 'check-circle-2');
+        icon.className = `w-4 h-4 shrink-0 ${isError ? 'text-rose-400' : 'text-primary-blue'}`;
+        toast.hidden = false;
+        lucide.createIcons();
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toast.hidden = true; }, 3400);
+      }
+
+      function animateCounter(el, target) {
+        const end = Number(target) || 0;
+        if (reducedMotion) {
+          el.textContent = String(end);
+          return;
+        }
+        const start = Number(el.textContent) || 0;
+        if (start === end) {
+          el.textContent = String(end);
+          return;
+        }
+        const duration = 360;
+        const startTime = performance.now();
+        function step(now) {
+          const t = Math.min(1, (now - startTime) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = String(Math.round(start + (end - start) * eased));
+          if (t < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+
+      function getStatusBadge(isActive) {
+        if (Number(isActive) === 1) {
+          return `<span class="inline-flex items-center gap-1.5 px-sm py-0.5 rounded-full bg-success-bg text-on-success-bg font-label text-label-sm whitespace-nowrap shadow-xs"><span class="w-1.5 h-1.5 rounded-full bg-on-success-bg shrink-0"></span><span class="whitespace-nowrap">Active</span></span>`;
+        }
+        return `<span class="inline-flex items-center gap-1.5 px-sm py-0.5 rounded-full bg-neutral-bg text-on-neutral-bg font-label text-label-sm whitespace-nowrap shadow-xs"><span class="w-1.5 h-1.5 rounded-full bg-on-neutral-bg shrink-0"></span><span class="whitespace-nowrap">Inactive</span></span>`;
+      }
+
+      function updateKPIs() {
+        const total = banners.length;
+        const active = banners.filter(b => Number(b.is_active) === 1).length;
+        const inactive = total - active;
+        animateCounter(kpiTotal, total);
+        animateCounter(kpiActive, active);
+        animateCounter(kpiInactive, inactive);
+      }
+
+      function getFilteredBanners() {
+        const q = searchInput.value.trim().toLowerCase();
+        const st = statusFilter.value;
+        const loc = locationFilter.value;
+        const sortBy = sortFilter.value;
+
+        let list = banners.filter(b => {
+          const title = (b.title || '').toLowerCase();
+          const sub = (b.subtitle || '').toLowerCase();
+          const badge = (b.badge_text || '').toLowerCase();
+          const matchQ = !q || title.includes(q) || sub.includes(q) || badge.includes(q);
+          const matchSt = st === 'all' || String(Number(b.is_active)) === st;
+          const matchLoc = loc === 'all' || b.placement === loc;
+          return matchQ && matchSt && matchLoc;
+        });
+
+        if (sortBy === 'order') {
+          list.sort((a, b) => (Number(a.sort_order) - Number(b.sort_order)) || (Number(a.id) - Number(b.id)));
+        } else if (sortBy === 'newest') {
+          list.sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0) || (Number(b.id) - Number(a.id)));
+        } else if (sortBy === 'oldest') {
+          list.sort((a, b) => new Date(a.created_at || 0) - new Date(b.created_at || 0) || (Number(a.id) - Number(b.id)));
+        }
+        return list;
+      }
+
+      function renderBanners() {
+        updateKPIs();
+        errorEl.hidden = true;
+        loadingEl.hidden = true;
+
+        const filtered = getFilteredBanners();
+        const sortLabel = sortFilter.options[sortFilter.selectedIndex].text.replace('Sort: ', '');
+        resultsCountEl.textContent = `Showing ${filtered.length} of ${banners.length} banners • Ordered by ${sortLabel}`;
+
+        if (filtered.length === 0) {
+          gridEl.hidden = true;
+          emptyEl.hidden = false;
+          lucide.createIcons();
+          return;
+        }
+
+        emptyEl.hidden = true;
+        gridEl.hidden = false;
+
+        gridEl.innerHTML = filtered.map(b => {
+          const isActive = Number(b.is_active) === 1;
+          const toggleLabel = isActive ? 'Deactivate' : 'Activate';
+          const toggleIcon = isActive ? 'pause' : 'play';
+          const imgSrc = AdminUI.frontendImg(b.image_url);
+          const locLabel = placementLabel(b.placement);
+          const updatedText = b.updated_at ? AdminUI.date(b.updated_at) : (b.created_at ? AdminUI.date(b.created_at) : '—');
+
+          return `
+            <article data-banner-id="${b.id}" class="banner-card bg-card-background border border-border rounded-lg overflow-hidden flex flex-col justify-between hover:border-border-strong shadow-xs">
+              <div>
+                <!-- 16:9 Image Preview -->
+                <div class="relative aspect-video bg-surface-subtle overflow-hidden group border-b border-border">
+                  <img src="${AdminUI.esc(imgSrc)}" alt="${AdminUI.esc(b.title)}" onerror="this.src='../frontend/assets/images/banners/sambalpuri-banner-2.jpg'" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300">
+                  <div class="absolute top-sm left-sm flex items-center gap-xs">
+                    <span class="inline-flex items-center gap-1 px-sm py-0.5 rounded bg-primary-navy/85 text-on-primary-navy font-caption text-caption-xs tabular-nums">
+                      <i data-lucide="grip-vertical" class="w-3 h-3" aria-hidden="true"></i>
+                      Order #${Number(b.sort_order) || 0}
+                    </span>
+                  </div>
+                  <div class="absolute top-sm right-sm">
+                    ${getStatusBadge(b.is_active)}
+                  </div>
+                </div>
+
+                <!-- Card Body -->
+                <div class="p-lg flex flex-col gap-sm">
+                  <div class="flex items-start justify-between gap-sm">
+                    <div class="min-w-0">
+                      ${b.badge_text ? `<span class="inline-block font-caption text-caption-xs uppercase tracking-wider text-primary-action mb-0.5">${AdminUI.esc(b.badge_text)}</span>` : ''}
+                      <h2 class="font-title text-title-md text-main-text leading-snug">${AdminUI.esc(b.title)}</h2>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0" aria-label="Reorder banner">
+                      <button type="button" data-action="move-up" data-id="${b.id}" title="Move up in order" aria-label="Move ${AdminUI.esc(b.title)} up" class="p-1 rounded border border-border text-secondary-text hover:text-main-text hover:bg-surface-subtle transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+                        <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+                      </button>
+                      <button type="button" data-action="move-down" data-id="${b.id}" title="Move down in order" aria-label="Move ${AdminUI.esc(b.title)} down" class="p-1 rounded border border-border text-secondary-text hover:text-main-text hover:bg-surface-subtle transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+                        <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
+                      </button>
+                    </div>
+                  </div>
+
+                  <p class="font-body text-body-sm text-secondary-text line-clamp-2">${AdminUI.esc(b.subtitle || 'No subtitle provided.')}</p>
+
+                  <!-- Placement & Updated Metadata -->
+                  <div class="flex flex-wrap items-center gap-xs pt-xs">
+                    <span class="inline-flex items-center gap-1 px-sm py-0.5 rounded bg-surface-subtle border border-border font-label text-label-sm text-main-text whitespace-nowrap">
+                      <i data-lucide="layout-template" class="w-3 h-3 text-primary-blue" aria-hidden="true"></i>
+                      <span>${AdminUI.esc(locLabel)}</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1 px-sm py-0.5 rounded bg-surface-subtle border border-border font-label text-label-sm text-secondary-text tabular-nums whitespace-nowrap">
+                      <i data-lucide="clock" class="w-3 h-3" aria-hidden="true"></i>
+                      <span>Updated ${AdminUI.esc(updatedText)}</span>
+                    </span>
+                  </div>
+
+                  <div class="flex items-center justify-between gap-sm pt-xs text-body-sm font-body text-secondary-text">
+                    <span class="truncate"><strong class="font-medium text-main-text">CTA:</strong> ${AdminUI.esc(b.cta_text || '—')}</span>
+                    <span class="truncate text-primary-action font-label text-label-sm">${AdminUI.esc(b.cta_link || '—')}</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card Action Footer -->
+              <div class="px-lg py-md bg-surface-subtle border-t border-border flex flex-wrap items-center justify-between gap-sm">
+                <div class="flex items-center gap-xs">
+                  <button type="button" data-action="preview" data-id="${b.id}" class="inline-flex items-center gap-1.5 px-sm py-1.5 rounded bg-card-background border border-border text-main-text hover:bg-neutral-bg font-label text-label-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+                    <i data-lucide="eye" class="w-3.5 h-3.5 text-primary-blue" aria-hidden="true"></i>
+                    <span>Preview</span>
+                  </button>
+                  <button type="button" data-action="edit" data-id="${b.id}" class="inline-flex items-center gap-1.5 px-sm py-1.5 rounded bg-card-background border border-border text-main-text hover:bg-neutral-bg font-label text-label-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+                    <i data-lucide="pencil" class="w-3.5 h-3.5 text-secondary-text" aria-hidden="true"></i>
+                    <span>Edit</span>
+                  </button>
+                </div>
+
+                <div class="flex items-center gap-xs">
+                  <button type="button" data-action="toggle" data-id="${b.id}" class="inline-flex items-center gap-1.5 px-sm py-1.5 rounded bg-card-background border border-border text-main-text hover:bg-neutral-bg font-label text-label-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+                    <i data-lucide="${toggleIcon}" class="w-3.5 h-3.5 ${isActive ? 'text-on-warning-bg' : 'text-on-success-bg'}" aria-hidden="true"></i>
+                    <span>${toggleLabel}</span>
+                  </button>
+                  <button type="button" data-action="delete" data-id="${b.id}" aria-label="Delete ${AdminUI.esc(b.title)}" class="inline-flex items-center justify-center w-8 h-8 rounded bg-card-background border border-border text-on-error-bg hover:bg-error-bg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        lucide.createIcons();
+      }
+
+      async function loadBanners(showSkeleton = false) {
+        if (showSkeleton) {
+          gridEl.hidden = true;
+          emptyEl.hidden = true;
+          errorEl.hidden = true;
+          loadingEl.hidden = false;
+        }
+        const res = await MeherAdminAPI.banners.list();
+        if (!res.ok || !res.data || !res.data.success) {
+          loadingEl.hidden = true;
+          gridEl.hidden = true;
+          emptyEl.hidden = true;
+          errorMsgEl.textContent = (res.data && res.data.message) ? res.data.message : 'Unable to fetch banners from server.';
+          errorEl.hidden = false;
+          lucide.createIcons();
+          return;
+        }
+        banners = Array.isArray(res.data.data && res.data.data.banners) ? res.data.data.banners : [];
+        renderBanners();
+      }
+
+      async function loadHeaderContext() {
+        const res = await MeherAdminAPI.dashboard.overview();
+        if (!res.ok || !res.data || !res.data.success) return;
+        const d = res.data.data || {};
+        const pendingOrders = Number(d.kpis && d.kpis.pending_orders) || 0;
+        const badgeEl = document.getElementById('sidebar-pending-orders');
+        if (badgeEl && pendingOrders > 0) {
+          badgeEl.textContent = String(pendingOrders);
+          badgeEl.classList.remove('hidden');
+        }
+
+        const notifList = document.getElementById('notif-list');
+        const notifDot = document.getElementById('notif-dot');
+        const notifCount = document.getElementById('notif-count-label');
+        const alerts = [];
+        if (pendingOrders > 0) {
+          alerts.push({ href: 'orders.html', title: `${pendingOrders} pending order(s)`, sub: 'Awaiting review in Orders Management' });
+        }
+        const lowStock = Array.isArray(d.low_stock) ? d.low_stock.length : 0;
+        if (lowStock > 0) {
+          alerts.push({ href: 'products.html', title: `${lowStock} low stock product(s)`, sub: 'Check inventory thresholds' });
+        }
+        const newSugg = Array.isArray(d.recent_suggestions) ? d.recent_suggestions.length : 0;
+        if (newSugg > 0) {
+          alerts.push({ href: 'suggestions.html', title: `${newSugg} recent suggestion(s)`, sub: 'Customer feedback received' });
+        }
+
+        if (alerts.length > 0) {
+          notifDot.classList.remove('hidden');
+          notifCount.textContent = `${alerts.length} alert${alerts.length > 1 ? 's' : ''}`;
+          notifList.innerHTML = alerts.map(a => `
+            <a href="${a.href}" class="block px-lg py-md hover:bg-surface-subtle transition-colors">
+              <p class="font-label text-label-md text-main-text">${AdminUI.esc(a.title)}</p>
+              <p class="font-body text-body-sm text-secondary-text">${AdminUI.esc(a.sub)}</p>
+            </a>
+          `).join('');
+        } else {
+          notifDot.classList.add('hidden');
+          notifCount.textContent = '0 alerts';
+          notifList.innerHTML = '<div class="px-lg py-md text-body-sm text-secondary-text">All caught up!</div>';
+        }
+      }
+
+      // Live Preview inside Add/Edit Drawer
+      function syncDrawerLivePreview() {
+        formLiveTitle.textContent = formTitle.value.trim() || 'Banner Headline';
+        formLiveDesc.textContent = formDesc.value.trim() || 'Promotional description will appear here.';
+        formLiveCta.textContent = formCta.value.trim() || 'Explore Collection';
+        formLiveBadge.textContent = formBadge.value.trim() || placementLabel(formLocation.value);
+      }
+
+      function setDrawerPresetBorder(selectedPath) {
+        document.querySelectorAll('.preset-thumb').forEach(btn => {
+          const isSelected = btn.getAttribute('data-preset-img') === selectedPath;
+          btn.classList.toggle('border-2', isSelected);
+          btn.classList.toggle('border-primary-blue', isSelected);
+          btn.classList.toggle('border', !isSelected);
+          btn.classList.toggle('border-border', !isSelected);
+        });
+      }
+
+      function openDrawer(banner = null) {
+        errTitle.hidden = true;
+        errImage.hidden = true;
+        formImageUpload.value = '';
+
+        if (banner) {
+          drawerTitle.textContent = 'Edit Banner';
+          formId.value = banner.id;
+          formTitle.value = banner.title || '';
+          formBadge.value = banner.badge_text || '';
+          formDesc.value = banner.subtitle || '';
+          formCta.value = banner.cta_text || '';
+          formUrl.value = banner.cta_link || '';
+          formLocation.value = banner.placement || 'hero';
+          formOrder.value = banner.sort_order ?? 1;
+          formStatus.value = String(Number(banner.is_active) === 1 ? 1 : 0);
+          formImageUrl.value = banner.image_url || '';
+          formLiveImg.src = AdminUI.frontendImg(banner.image_url);
+          formImageFilename.textContent = (banner.image_url || '').split('/').pop() || 'existing-banner.jpg';
+          setDrawerPresetBorder(banner.image_url || '');
+        } else {
+          const defaultImg = 'assets/images/banners/sambalpuri-banner-2.jpg';
+          drawerTitle.textContent = 'Add New Banner';
+          formId.value = '';
+          formTitle.value = '';
+          formBadge.value = '';
+          formDesc.value = '';
+          formCta.value = 'Shop Collections';
+          formUrl.value = 'pages/shop.html';
+          formLocation.value = 'hero';
+          formOrder.value = banners.length + 1;
+          formStatus.value = '1';
+          formImageUrl.value = defaultImg;
+          formLiveImg.src = AdminUI.frontendImg(defaultImg);
+          formImageFilename.textContent = 'sambalpuri-banner-2.jpg';
+          setDrawerPresetBorder(defaultImg);
+        }
+
+        syncDrawerLivePreview();
+        drawerOverlay.hidden = false;
+        formTitle.focus();
+      }
+
+      function closeDrawer() {
+        drawerOverlay.hidden = true;
+      }
+
+      function openPreviewModal(banner) {
+        const locLabel = placementLabel(banner.placement);
+        previewSubtitle.textContent = `${locLabel} • Live customer-facing appearance`;
+        previewImg.src = AdminUI.frontendImg(banner.image_url);
+        previewLocationPill.textContent = banner.badge_text || locLabel;
+        previewTitle.textContent = banner.title || '';
+        previewDesc.textContent = banner.subtitle || '';
+        previewCta.querySelector('span').textContent = banner.cta_text || 'Explore Collection';
+        previewUrl.textContent = banner.cta_link || 'pages/shop.html';
+        previewPlacementNote.textContent = `Placement: ${locLabel} • Display Order #${Number(banner.sort_order) || 0}`;
+
+        const isActive = Number(banner.is_active) === 1;
+        previewStatusNote.textContent = isActive
+          ? 'Active on Meher Handloom Storefront'
+          : 'Inactive (Hidden from Storefront)';
+        previewStatusNote.className = `font-label text-label-sm ${isActive ? 'text-on-success-bg' : 'text-on-warning-bg'}`;
+
+        previewOverlay.hidden = false;
+        lucide.createIcons();
+      }
+
+      function openConfirmModal({ title, message, proceedText, isDanger, onConfirm }) {
+        confirmTitle.textContent = title;
+        confirmMessage.textContent = message;
+        confirmProceedBtn.textContent = proceedText;
+
+        if (isDanger) {
+          confirmIconWrap.className = 'w-10 h-10 rounded-full bg-error-bg text-on-error-bg flex items-center justify-center shrink-0';
+          confirmProceedBtn.className = 'px-lg py-sm rounded bg-on-error-bg text-on-primary-action font-label text-label-md hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue';
+        } else {
+          confirmIconWrap.className = 'w-10 h-10 rounded-full bg-warning-bg text-on-warning-bg flex items-center justify-center shrink-0';
+          confirmProceedBtn.className = 'px-lg py-sm rounded bg-primary-action text-on-primary-action font-label text-label-md hover:bg-primary-blue transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue';
+        }
+
+        pendingConfirmAction = onConfirm;
+        confirmOverlay.hidden = false;
+      }
+
+      // Filter & Search Listeners
+      searchInput.addEventListener('input', () => {
+        if (headerSearchInput) headerSearchInput.value = searchInput.value;
+        renderBanners();
+      });
+      if (headerSearchInput) {
+        headerSearchInput.addEventListener('input', () => {
+          searchInput.value = headerSearchInput.value;
+          renderBanners();
+        });
+      }
+      [statusFilter, locationFilter, sortFilter].forEach(el => {
+        el.addEventListener('change', renderBanners);
+      });
+
+      function clearAllFilters() {
+        searchInput.value = '';
+        if (headerSearchInput) headerSearchInput.value = '';
+        statusFilter.value = 'all';
+        locationFilter.value = 'all';
+        sortFilter.value = 'order';
+        renderBanners();
+      }
+
+      clearFiltersBtn.addEventListener('click', clearAllFilters);
+      document.getElementById('empty-clear-btn').addEventListener('click', clearAllFilters);
+
+      document.getElementById('add-banner-btn').addEventListener('click', () => openDrawer(null));
+      document.getElementById('empty-add-btn').addEventListener('click', () => openDrawer(null));
+      document.getElementById('close-drawer-btn').addEventListener('click', closeDrawer);
+      document.getElementById('cancel-drawer-btn').addEventListener('click', closeDrawer);
+
+      // Drawer Live Preview
+      [formTitle, formBadge, formDesc, formCta, formLocation].forEach(el => {
+        el.addEventListener('input', syncDrawerLivePreview);
+        el.addEventListener('change', syncDrawerLivePreview);
+      });
+
+      formImageUrl.addEventListener('input', () => {
+        const val = formImageUrl.value.trim();
+        if (val) {
+          formLiveImg.src = AdminUI.frontendImg(val);
+          formImageFilename.textContent = val.split('/').pop() || val;
+          setDrawerPresetBorder(val);
+          errImage.hidden = true;
+        }
+      });
+
+      document.querySelectorAll('.preset-thumb').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const path = btn.getAttribute('data-preset-img');
+          formImageUrl.value = path;
+          formLiveImg.src = AdminUI.frontendImg(path);
+          formImageFilename.textContent = path.split('/').pop();
+          setDrawerPresetBorder(path);
+          errImage.hidden = true;
+        });
+      });
+
+      // Server-side Image Upload
+      formImageUpload.addEventListener('change', async e => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        isUploadingImage = true;
+        uploadBtnLabel.textContent = 'Uploading...';
+        saveBannerBtn.disabled = true;
+        errImage.hidden = true;
+
+        const fd = new FormData();
+        fd.append('image', file);
+        const res = await MeherAdminAPI.banners.uploadImg(fd);
+
+        isUploadingImage = false;
+        uploadBtnLabel.textContent = 'Upload Image (JPG, PNG, WEBP)';
+        saveBannerBtn.disabled = false;
+
+        if (!res.ok || !res.data || !res.data.success || !res.data.data?.image_url) {
+          showToast((res.data && res.data.message) || 'Image upload failed.', true);
+          return;
+        }
+
+        const uploadedPath = res.data.data.image_url;
+        formImageUrl.value = uploadedPath;
+        formLiveImg.src = AdminUI.frontendImg(uploadedPath);
+        formImageFilename.textContent = file.name;
+        setDrawerPresetBorder('');
+        showToast('Banner image uploaded');
+      });
+
+      // Save Banner (Create or Update)
+      bannerForm.addEventListener('submit', async e => {
+        e.preventDefault();
+        if (isUploadingImage) return;
+
+        const titleVal = formTitle.value.trim();
+        const imageVal = formImageUrl.value.trim();
+        let valid = true;
+
+        if (!titleVal) {
+          errTitle.hidden = false;
+          valid = false;
+        } else {
+          errTitle.hidden = true;
+        }
+
+        if (!imageVal) {
+          errImage.hidden = false;
+          valid = false;
+        } else {
+          errImage.hidden = true;
+        }
+
+        if (!valid) return;
+
+        const existingId = formId.value ? Number(formId.value) : null;
+        const payload = {
+          placement: formLocation.value,
+          badge_text: formBadge.value.trim(),
+          title: titleVal,
+          subtitle: formDesc.value.trim(),
+          cta_text: formCta.value.trim(),
+          cta_link: formUrl.value.trim(),
+          image_url: imageVal,
+          is_active: Number(formStatus.value) === 1 ? 1 : 0,
+          sort_order: Math.max(0, parseInt(formOrder.value, 10) || 0),
+        };
+
+        saveBannerBtn.disabled = true;
+        saveBannerLabel.textContent = existingId ? 'Updating...' : 'Saving...';
+
+        const res = existingId
+          ? await MeherAdminAPI.banners.update(existingId, payload)
+          : await MeherAdminAPI.banners.create(payload);
+
+        saveBannerBtn.disabled = false;
+        saveBannerLabel.textContent = 'Save Banner';
+
+        if (!res.ok || !res.data || !res.data.success) {
+          showToast((res.data && res.data.message) || 'Failed to save banner.', true);
+          return;
+        }
+
+        showToast(existingId ? `Updated "${payload.title}"` : `Added "${payload.title}"`);
+        closeDrawer();
+        await loadBanners(false);
+      });
+
+      // Grid Card Actions
+      gridEl.addEventListener('click', async e => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const action = btn.getAttribute('data-action');
+        const id = Number(btn.getAttribute('data-id'));
+        const banner = banners.find(b => Number(b.id) === id);
+        if (!banner) return;
+
+        if (action === 'preview') {
+          openPreviewModal(banner);
+        } else if (action === 'edit') {
+          openDrawer(banner);
+        } else if (action === 'toggle') {
+          const nextActive = Number(banner.is_active) === 1 ? 0 : 1;
+          const nextLabel = nextActive ? 'Active' : 'Inactive';
+          openConfirmModal({
+            title: `${nextActive ? 'Activate' : 'Deactivate'} Banner`,
+            message: `Are you sure you want to set "${banner.title}" to ${nextLabel}?`,
+            proceedText: nextActive ? 'Activate Banner' : 'Deactivate Banner',
+            isDanger: false,
+            onConfirm: async () => {
+              const res = await MeherAdminAPI.banners.update(id, {
+                placement: banner.placement,
+                badge_text: banner.badge_text || '',
+                title: banner.title,
+                subtitle: banner.subtitle || '',
+                cta_text: banner.cta_text || '',
+                cta_link: banner.cta_link || '',
+                image_url: banner.image_url,
+                is_active: nextActive,
+                sort_order: Number(banner.sort_order) || 0,
+              });
+              if (!res.ok || !res.data || !res.data.success) {
+                showToast((res.data && res.data.message) || 'Failed to update banner status.', true);
+                return;
+              }
+              showToast(`Banner set to ${nextLabel}`);
+              await loadBanners(false);
+            }
+          });
+        } else if (action === 'delete') {
+          openConfirmModal({
+            title: 'Delete Promotional Banner',
+            message: `This will permanently remove "${banner.title}" from the storefront and admin dashboard.`,
+            proceedText: 'Delete Banner',
+            isDanger: true,
+            onConfirm: async () => {
+              const res = await MeherAdminAPI.banners.remove(id);
+              if (!res.ok || !res.data || !res.data.success) {
+                showToast((res.data && res.data.message) || 'Failed to delete banner.', true);
+                return;
+              }
+              showToast(`Deleted "${banner.title}"`);
+              await loadBanners(false);
+            }
+          });
+        } else if (action === 'move-up' || action === 'move-down') {
+          const curOrder = Number(banner.sort_order) || 0;
+          const nextOrder = action === 'move-up' ? Math.max(0, curOrder - 1) : curOrder + 1;
+          if (nextOrder === curOrder) return;
+          const res = await MeherAdminAPI.banners.update(id, {
+            placement: banner.placement,
+            badge_text: banner.badge_text || '',
+            title: banner.title,
+            subtitle: banner.subtitle || '',
+            cta_text: banner.cta_text || '',
+            cta_link: banner.cta_link || '',
+            image_url: banner.image_url,
+            is_active: Number(banner.is_active) === 1 ? 1 : 0,
+            sort_order: nextOrder,
+          });
+          if (!res.ok || !res.data || !res.data.success) {
+            showToast((res.data && res.data.message) || 'Failed to reorder banner.', true);
+            return;
+          }
+          showToast(`Display order updated to #${nextOrder}`);
+          await loadBanners(false);
+        }
+      });
+
+      // Preview Modal Controls
+      document.getElementById('close-preview-btn').addEventListener('click', () => {
+        previewOverlay.hidden = true;
+      });
+      previewDesktopBtn.addEventListener('click', () => {
+        storefrontFrame.classList.remove('max-w-sm');
+        storefrontFrame.classList.add('w-full');
+        previewDesktopBtn.className = 'px-sm py-1 rounded bg-card-background text-main-text shadow-xs font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue';
+        previewMobileBtn.className = 'px-sm py-1 rounded text-secondary-text hover:text-main-text font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue';
+      });
+      previewMobileBtn.addEventListener('click', () => {
+        storefrontFrame.classList.add('max-w-sm');
+        previewMobileBtn.className = 'px-sm py-1 rounded bg-card-background text-main-text shadow-xs font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue';
+        previewDesktopBtn.className = 'px-sm py-1 rounded text-secondary-text hover:text-main-text font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue';
+      });
+
+      // Confirm Modal Controls
+      document.getElementById('confirm-cancel-btn').addEventListener('click', () => {
+        confirmOverlay.hidden = true;
+        pendingConfirmAction = null;
+      });
+      confirmProceedBtn.addEventListener('click', async () => {
+        const fn = pendingConfirmAction;
+        confirmOverlay.hidden = true;
+        pendingConfirmAction = null;
+        if (typeof fn === 'function') await fn();
+      });
+
+      // Refresh & Retry
+      document.getElementById('refresh-banners-btn').addEventListener('click', async () => {
+        await loadBanners(true);
+        showToast('Banners refreshed');
+      });
+      document.getElementById('retry-banners-btn').addEventListener('click', () => loadBanners(true));
+
+      // Sidebar & Header Dropdowns
+      const sidebar = document.getElementById('sidebar');
+      const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+      document.getElementById('open-sidebar-btn').addEventListener('click', () => {
+        sidebar.classList.remove('-translate-x-full');
+        sidebarBackdrop.classList.remove('hidden');
+      });
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        sidebarBackdrop.classList.add('hidden');
+      }
+      document.getElementById('close-sidebar-btn').addEventListener('click', closeSidebar);
+      sidebarBackdrop.addEventListener('click', closeSidebar);
+
+      const notifBtn = document.getElementById('notif-btn');
+      const notifMenu = document.getElementById('notif-menu');
+      const profileBtn = document.getElementById('profile-btn');
+      const profileMenu = document.getElementById('profile-menu');
+
+      notifBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        const next = notifMenu.hidden;
+        notifMenu.hidden = !next;
+        notifBtn.setAttribute('aria-expanded', String(next));
+        profileMenu.hidden = true;
+        profileBtn.setAttribute('aria-expanded', 'false');
+      });
+
+      profileBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        const next = profileMenu.hidden;
+        profileMenu.hidden = !next;
+        profileBtn.setAttribute('aria-expanded', String(next));
+        notifMenu.hidden = true;
+        notifBtn.setAttribute('aria-expanded', 'false');
+      });
+
+      document.addEventListener('click', () => {
+        notifMenu.hidden = true;
+        notifBtn.setAttribute('aria-expanded', 'false');
+        profileMenu.hidden = true;
+        profileBtn.setAttribute('aria-expanded', 'false');
+      });
+
+      // Logout
+      document.querySelectorAll('[data-logout-btn]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          await MeherAdminAPI.auth.logout();
+          window.location.href = 'login.html';
+        });
+      });
+
+      // Auth & Init
+      async function init() {
+        lucide.createIcons();
+        const meRes = await MeherAdminAPI.auth.me();
+        if (!meRes.ok || !meRes.data || !meRes.data.success || !meRes.data.data?.admin) {
+          window.location.href = 'login.html';
+          return;
+        }
+        const admin = meRes.data.data.admin;
+        const name = admin.name || 'Admin';
+        document.getElementById('admin-display-name').textContent = name;
+        document.getElementById('admin-display-role').textContent = (admin.role || 'admin').replace('_', ' ').replace(/\b\w/g, c => c.toUpperCase());
+        document.getElementById('admin-avatar-initials').textContent = name.charAt(0).toUpperCase();
+
+        await Promise.all([loadBanners(true), loadHeaderContext()]);
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

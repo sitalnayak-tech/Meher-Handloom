@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Shop authentic handwoven Odisha sarees, Sambalpuri sarees, cotton sarees, silk sarees, dress sets and fabrics at Meher Handloom.">
+  <title>Shop All Products — Meher Handloom</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261211d">
+  <link rel="stylesheet" href="../assets/css/animations.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css?v=20261209d">
+  <style>
+    .filter-mobile-btn {
+      display: none;
+    }
+
+    @media (max-width: 991.98px) {
+      .filter-mobile-btn {
+        display: flex !important;
+      }
+    }
+
+    .cart-page-img {
+      width: 70px;
+      height: 88px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .cart-page-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--color-text-primary);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Announcement Bar -->
+  <div id="announcementBar" class="announcement-bar">
+    <div class="container-fluid">
+      <div class="container">
+        <div class="d-flex align-items-center w-100" style="overflow:hidden;">
+          <div class="announcement-ticker"
+            style="display:flex;gap:4rem;white-space:nowrap;animation:marquee 32s linear infinite;">
+            <span>Free shipping on orders above ₹999</span>
+            <span>Authentic Handwoven Odisha Textiles</span>
+            <span>Direct from the Weavers — No Middlemen</span>
+            <span>New Festive Collection Now Available</span>
+            <span>Free shipping on orders above ₹999</span>
+            <span>Authentic Handwoven Odisha Textiles</span>
+            <span>Direct from the Weavers — No Middlemen</span>
+            <span>New Festive Collection Now Available</span>
+          </div>
+        </div>
+        <button id="announcementClose" class="announcement-close ms-3 flex-shrink-0" aria-label="Close announcement">
+          <i class="bi bi-x"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+
+      <!-- Logo -->
+      <a href="../index.html" class="site-logo" aria-label="Meher Handloom Home">
+        <img src="../assets/images/logo/meher-handloom-logo.svg" alt="Meher Handloom" width="180" height="52"
+          onerror="this.outerHTML='<span style=\'font-family:var(--font-heading);font-size:1.3rem;font-weight:800;color:var(--color-brand-red);\'>Meher Handloom</span>'">
+      </a>
+
+      <!-- Primary Navigation -->
+      <nav class="primary-nav" aria-label="Main Navigation">
+        <div class="nav-item">
+          <a href="../index.html" class="nav-link">Home</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="shop.html" class="nav-link">Shop <i class="bi bi-chevron-down nav-arrow"></i></a>
+          <div class="nav-dropdown">
+            <a href="shop.html">All Products</a>
+            <a href="sarees.html">All Sarees</a>
+            <a href="sambalpuri-sarees.html">Sambalpuri Sarees</a>
+            <a href="cotton-sarees.html">Cotton Sarees</a>
+            <a href="silk-sarees.html">Silk Sarees</a>
+            <a href="dress-sets.html">Dress Sets</a>
+            <a href="fabrics.html">Fabrics</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="store.html" class="nav-link">Store</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="sarees.html" class="nav-link">Sarees <i class="bi bi-chevron-down nav-arrow"></i></a>
+          <div class="nav-dropdown">
+            <a href="sambalpuri-sarees.html">Sambalpuri Sarees</a>
+            <a href="cotton-sarees.html">Cotton Sarees</a>
+            <a href="silk-sarees.html">Silk Sarees</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="dress-sets.html" class="nav-link">Dress Sets</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="about-us.html" class="nav-link">About</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="contact-us.html" class="nav-link">Contact</a>
+        </div>
+
+        <div class="nav-item">
+          <a href="suggestion.html" class="nav-link">Suggestion Box</a>
+        </div>
+      </nav>
+
+      <!-- Search + Actions -->
+      <div class="header-actions">
+        <!-- Search Bar (desktop) -->
+        <div class="search-bar-wrapper d-none d-xl-block">
+          <i class="bi bi-search search-icon"></i>
+          <input type="text" placeholder="Search sarees, fabrics…" aria-label="Search" id="headerSearchInput"
+            data-search-open readonly>
+        </div>
+
+        <!-- Search icon (smaller screens) -->
+        <button class="header-action-btn d-xl-none" data-search-open aria-label="Search">
+          <i class="bi bi-search"></i>
+        </button>
+
+        <!-- Login / Register buttons (shown when logged out) -->
+        <div class="nav-auth-buttons" id="navAuthButtons">
+          <a href="login.html" class="btn-nav-login">
+            <i class="bi bi-box-arrow-in-right"></i> Login
+          </a>
+          <a href="register.html" class="btn-nav-register">
+            <i class="bi bi-person-plus"></i> Register
+          </a>
+        </div>
+
+        <!-- User menu pill (shown when logged in) -->
+        <div class="nav-user-menu" id="navUserMenu" hidden>
+          <button class="nav-user-trigger" aria-haspopup="true" aria-expanded="false">
+            <div class="nav-user-avatar" id="navUserInitial">U</div>
+            <span class="nav-user-name" id="navUserName">Account</span>
+            <i class="bi bi-chevron-down" style="font-size:0.65rem;color:var(--color-text-muted);"></i>
+          </button>
+          <div class="nav-user-dropdown">
+            <a href="my-account.html"><i class="bi bi-grid"></i> Dashboard</a>
+            <a href="my-orders.html"><i class="bi bi-bag"></i> My Orders</a>
+            <a href="wishlist.html"><i class="bi bi-heart"></i> Wishlist</a>
+            <a href="order-tracking.html"><i class="bi bi-geo-alt"></i> Track Order</a>
+            <div class="dropdown-divider"></div>
+            <button id="navLogoutBtn" class="logout-btn"><i class="bi bi-box-arrow-right"></i> Logout</button>
+          </div>
+        </div>
+
+        <!-- Account icon (hidden on desktop when auth buttons visible, shown on mobile) -->
+        <a href="login.html" class="header-action-btn d-lg-none" id="headerAccountLink" aria-label="My Account"
+          title="My Account">
+          <i class="bi bi-person"></i>
+        </a>
+
+        <!-- Wishlist -->
+        <a href="wishlist.html" class="header-action-btn" aria-label="Wishlist" title="Wishlist">
+          <i class="bi bi-heart"></i>
+          <span class="badge wishlist-badge" aria-live="polite">0</span>
+        </a>
+
+        <!-- Cart -->
+        <a href="cart.html" class="header-action-btn cart-action-btn" aria-label="Shopping Bag" title="Shopping Bag">
+          <i class="bi bi-bag"></i>
+          <span class="badge cart-badge" aria-live="polite">0</span>
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Open Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Overlay -->
+  <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile Navigation">
+    <div class="mobile-nav-header">
+      <img src="../assets/images/logo/meher-handloom-logo.svg" alt="Meher Handloom" height="42"
+        onerror="this.outerHTML='<span style=\'font-family:var(--font-heading);font-weight:800;color:var(--color-brand-red);font-size:1.1rem;\'>Meher Handloom</span>'">
+      <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close Menu">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <div class="mobile-nav-body">
+      <a href="../index.html" class="mobile-nav-link">Home</a>
+
+      <a class="mobile-nav-link" data-toggle="mobileShopMenu" href="#">
+        Shop <i class="bi bi-chevron-right nav-arrow ms-auto"></i>
+      </a>
+      <div class="mobile-nav-submenu" id="mobileShopMenu">
+        <a href="shop.html">All Products</a>
+        <a href="sambalpuri-sarees.html">Sambalpuri Sarees</a>
+        <a href="cotton-sarees.html">Cotton Sarees</a>
+        <a href="silk-sarees.html">Silk Sarees</a>
+        <a href="dress-sets.html">Dress Sets</a>
+        <a href="fabrics.html">Fabrics</a>
+            <a href="fabrics.html">Fabrics</a>
+      </div>
+
+      <a href="store.html" class="mobile-nav-link">Store</a>
+
+      <a href="sarees.html" class="mobile-nav-link">Sarees</a>
+      <a href="dress-sets.html" class="mobile-nav-link">Dress Sets</a>
+      <a href="about-us.html" class="mobile-nav-link">About Us</a>
+      <a href="contact-us.html" class="mobile-nav-link">Contact</a>
+      <a href="suggestion.html" class="mobile-nav-link">Suggestion Box</a>
+
+      <div style="padding: 1.5rem 1.5rem 0.5rem; border-top: 1px solid var(--color-cream); margin-top: 0.5rem;">
+        <a href="login.html" class="btn btn-primary w-full mb-2">
+          <i class="bi bi-person"></i> Sign In
+        </a>
+        <a href="register.html" class="btn btn-outline w-full">
+          <i class="bi bi-person-plus"></i> Create Account
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Search Overlay -->
+  <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-overlay-inner">
+      <form class="search-overlay-input-wrap" id="searchForm">
+        <i class="bi bi-search" style="font-size:1.3rem;color:var(--color-text-muted);"></i>
+        <input type="search" id="searchOverlayInput" placeholder="Search for sarees, fabrics, collections…"
+          autocomplete="off" aria-label="Search products">
+        <button type="button" id="searchOverlayClose" aria-label="Close search">
+          <i class="bi bi-x-lg" style="font-size:1.2rem;color:var(--color-text-muted);"></i>
+        </button>
+      </form>
+      <div id="searchResults" style="max-width:700px;margin:1rem auto 0;"></div>
+    </div>
+  </div>
+
+  <div class="info-page-hero">
+    <div class="container">
+      <h1>All Sambalpuri Collections</h1>
+      <p>Authentic handwoven Sambalpuri Ikat sarees, cottons, silks, dress sets &amp; fabrics</p>
+    </div>
+  </div>
+
+  <section class="section-padding shop-layout-section" style="padding-top:2rem;">
+    <div class="container">
+      <div class="row">
+        <!-- Products Area (Full Width) -->
+        <div class="col-12">
+          <div class="sort-bar mb-4">
+            <div class="sort-left">
+              <button type="button" class="filter-trigger-btn" id="openFilterDrawer" aria-label="Open filters"
+                aria-expanded="false" aria-controls="filterDrawer">
+                <i class="bi bi-filter-left" style="font-size:1.15rem;"></i>
+                <span>Filter</span>
+                <span class="filter-count-badge" id="filterCountBadge" style="display:none;">0</span>
+              </button>
+              <span id="productCountLabel" class="product-count-label">Loading products…</span>
+            </div>
+            <div class="sort-right">
+              <select id="sortSelect" class="sort-select" aria-label="Sort products">
+                <option value="popular">Sort By: Popularity</option>
+                <option value="newest">Sort By: Newest First</option>
+                <option value="price-asc">Sort By: Price Low to High</option>
+                <option value="price-desc">Sort By: Price High to Low</option>
+                <option value="rating">Sort By: Top Rated</option>
+              </select>
+            </div>
+          </div>
+          <div id="activeFiltersBar" class="d-flex flex-wrap gap-2 mb-4"></div>
+          <div class="row g-4 row-cols-2 row-cols-md-3 row-cols-lg-4" id="productsGrid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Left-side Slide-in Filter Drawer -->
+  <div class="filter-drawer-overlay" id="filterDrawerOverlay"></div>
+  <aside class="filter-drawer" id="filterDrawer" role="dialog" aria-modal="true" aria-label="Filter Products">
+    <div class="filter-drawer-header">
+      <div>
+        <h3 class="filter-drawer-title">Filter Products</h3>
+        <p class="filter-drawer-subtitle">Find your perfect match</p>
+      </div>
+      <button type="button" class="filter-drawer-close" id="closeFilterDrawer" aria-label="Close filters">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <div class="filter-drawer-body">
+      <!-- Category -->
+      <div class="filter-section">
+        <div class="filter-title">
+          <span class="filter-title-left"><i class="bi bi-grid"></i> Category</span>
+          <i class="bi bi-chevron-down filter-chevron"></i>
+        </div>
+        <div class="filter-accordion-body">
+          <div class="filter-options">
+            <label class="filter-option"><input type="checkbox" data-filter-type="category"
+                data-filter-value="Sambalpuri Sarees"> Sambalpuri Sarees</label>
+            <label class="filter-option"><input type="checkbox" data-filter-type="category"
+                data-filter-value="Dress Sets"> Sambalpuri Dress Sets</label>
+            <label class="filter-option"><input type="checkbox" data-filter-type="category"
+                data-filter-value="Cotton Sarees"> Cotton Sarees</label>
+            <label class="filter-option"><input type="checkbox" data-filter-type="category"
+                data-filter-value="Silk Sarees"> Silk Sarees</label>
+            <label class="filter-option"><input type="checkbox" data-filter-type="category" data-filter-value="Fabrics">
+              Fabrics</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Price Range -->
+      <div class="filter-section">
+        <div class="filter-title">
+          <span class="filter-title-left"><i class="bi bi-currency-rupee"></i> Price Range</span>
+          <i class="bi bi-chevron-down filter-chevron"></i>
+        </div>
+        <div class="filter-accordion-body">
+          <div class="price-range-wrap">
+            <div class="price-range-labels"
+              style="margin-top:0;margin-bottom:0.5rem;font-weight:600;color:var(--color-text-primary);">
+              <span id="priceMinLabel">₹0</span>
+              <span id="priceMaxLabel">₹15,000+</span>
+            </div>
+            <input type="range" id="priceMax" class="price-range-slider" min="500" max="15000" step="250" value="15000"
+              aria-label="Maximum price">
+          </div>
+        </div>
+      </div>
+
+      <!-- Colour -->
+      <div class="filter-section">
+        <div class="filter-title">
+          <span class="filter-title-left"><i class="bi bi-palette"></i> Colour</span>
+          <i class="bi bi-chevron-down filter-chevron"></i>
+        </div>
+        <div class="filter-accordion-body">
+          <div class="color-filter-options">
+            <button type="button" class="color-swatch" data-filter-color="Red" title="Red" aria-label="Red"
+              aria-pressed="false" style="background:#D92027;"></button>
+            <button type="button" class="color-swatch" data-filter-color="Maroon" title="Maroon" aria-label="Maroon"
+              aria-pressed="false" style="background:#8B1522;"></button>
+            <button type="button" class="color-swatch" data-filter-color="Black" title="Black" aria-label="Black"
+              aria-pressed="false" style="background:#2A2A2A;"></button>
+            <button type="button" class="color-swatch" data-filter-color="Blue" title="Blue" aria-label="Blue"
+              aria-pressed="false" style="background:#1E40AF;"></button>
+            <button type="button" class="color-swatch" data-filter-color="Green" title="Green" aria-label="Green"
+              aria-pressed="false" style="background:#1F7A4C;"></button>
+            <button type="button" class="color-swatch" data-filter-color="Cream" title="Cream &amp; Gold"
+              aria-label="Cream &amp; Gold" aria-pressed="false" style="background:#F3E1B6;"></button>
+            <button type="button" class="color-swatch" data-filter-color="Orange" title="Orange" aria-label="Orange"
+              aria-pressed="false" style="background:#E86A24;"></button>
+            <button type="button" class="color-swatch" data-filter-color="White" title="White" aria-label="White"
+              aria-pressed="false" style="background:#F7F4ED;border-color:#D4C5A5;"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fabric -->
+      <div class="filter-section">
+        <div class="filter-title">
+          <span class="filter-title-left"><i class="bi bi-layers"></i> Fabric</span>
+          <i class="bi bi-chevron-down filter-chevron"></i>
+        </div>
+        <div class="filter-accordion-body">
+          <div class="filter-options">
+            <label class="filter-option"><input type="checkbox" data-filter-type="fabric" data-filter-value="Cotton">
+              Cotton</label>
+            <label class="filter-option"><input type="checkbox" data-filter-type="fabric" data-filter-value="Silk">
+              Silk</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Occasion -->
+      <div class="filter-section">
+        <div class="filter-title">
+          <span class="filter-title-left"><i class="bi bi-star"></i> Occasion</span>
+          <i class="bi bi-chevron-down filter-chevron"></i>
+        </div>
+        <div class="filter-accordion-body">
+          <div class="filter-options">
+            <label class="filter-option"><input type="checkbox" data-filter-type="occasion" data-filter-value="Wedding">
+              Wedding</label>
+            <label class="filter-option"><input type="checkbox" data-filter-type="occasion" data-filter-value="Festive">
+              Festive</label>
+            <label class="filter-option"><input type="checkbox" data-filter-type="occasion" data-filter-value="Casual">
+              Casual</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Availability -->
+      <div class="filter-section">
+        <div class="filter-title">
+          <span class="filter-title-left"><i class="bi bi-bag-check"></i> Availability</span>
+          <i class="bi bi-chevron-down filter-chevron"></i>
+        </div>
+        <div class="filter-accordion-body">
+          <div class="filter-options">
+            <label class="filter-option"><input type="checkbox" data-filter-type="inStock" data-filter-value="true"> In
+              Stock Only</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-drawer-footer">
+      <button type="button" class="btn btn-outline" id="clearDrawerFilters">Clear All</button>
+      <button type="button" class="btn btn-primary" id="applyFiltersBtn">Apply Filters <i
+          class="bi bi-arrow-right"></i></button>
+    </div>
+  </aside>
+
+  <!-- Cart Drawer -->
+  <div class="cart-drawer-overlay" id="cartDrawerOverlay"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-header">
+      <h2 class="cart-drawer-title">My Bag</h2>
+      <button class="cart-drawer-close" id="cartDrawerClose"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="cart-drawer-body" id="cartDrawerBody"></div>
+    <div class="cart-drawer-footer" id="cartDrawerFooter">
+      <div class="cart-summary-row"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
+      <div class="cart-summary-row"><span>Shipping</span><span id="cartShipping">₹99</span></div>
+      <div class="cart-total-row"><span>Total</span><span id="cartTotal">₹0</span></div>
+      <a href="checkout.html" class="btn btn-primary w-full mb-2"><i class="bi bi-lock"></i> Checkout</a>
+      <a href="cart.html" class="btn btn-outline w-full">View Cart</a>
+    </div>
+  </div>
+
+  <!-- Quick View Modal -->
+  <div class="modal-overlay" id="quickViewModal">
+    <div class="modal-box">
+      <button class="modal-close" id="quickViewClose"><i class="bi bi-x-lg"></i></button>
+      <div class="modal-body-inner"></div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="backToTop"><i class="bi bi-arrow-up"></i></button>
+  <div class="whatsapp-float" id="whatsappFloat">
+    <a href="https://wa.me/91XXXXXXXXXX" class="whatsapp-btn" target="_blank" rel="noopener noreferrer"
+      aria-label="WhatsApp">
+      <i class="bi bi-whatsapp"></i>
+    </a>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-grid">
+
+          <!-- Brand Column -->
+          <div class="footer-col footer-col-brand">
+            <img src="../assets/images/logo/meher-handloom-logo.svg" alt="Meher Handloom" class="footer-brand-logo"
+              onerror="this.outerHTML='<div style=\'font-family:var(--font-heading);font-size:1.5rem;font-weight:800;color:var(--color-brand-red);margin-bottom:1.25rem;\'>Meher Handloom</div>'">
+            <p class="footer-brand-desc">
+              Authentic handwoven textiles from the master weavers of Odisha. Connecting you directly with India's
+              finest handloom heritage since 2004.
+            </p>
+            <div class="footer-social">
+              <a href="#" class="footer-social-link" aria-label="Facebook" target="_blank" rel="noopener">
+                <i class="bi bi-facebook"></i>
+              </a>
+              <a href="#" class="footer-social-link" aria-label="Instagram" target="_blank" rel="noopener">
+                <i class="bi bi-instagram"></i>
+              </a>
+              <a href="#" class="footer-social-link" aria-label="WhatsApp" target="_blank" rel="noopener">
+                <i class="bi bi-whatsapp"></i>
+              </a>
+              <a href="#" class="footer-social-link" aria-label="YouTube" target="_blank" rel="noopener">
+                <i class="bi bi-youtube"></i>
+              </a>
+              <a href="#" class="footer-social-link" aria-label="Pinterest" target="_blank" rel="noopener">
+                <i class="bi bi-pinterest"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="footer-col">
+            <h3 class="footer-heading">Shop</h3>
+            <ul class="footer-links">
+              <li><a href="sambalpuri-sarees.html" class="footer-link">Sambalpuri Sarees</a></li>
+              <li><a href="cotton-sarees.html" class="footer-link">Cotton Sarees</a></li>
+              <li><a href="silk-sarees.html" class="footer-link">Silk Sarees</a></li>
+              <li><a href="dress-sets.html" class="footer-link">Dress Sets</a></li>
+              <li><a href="fabrics.html" class="footer-link">Fabrics</a></li>
+              <li><a href="shop.html" class="footer-link">View All</a></li>
+            </ul>
+          </div>
+
+          <!-- Customer Service -->
+          <div class="footer-col">
+            <h3 class="footer-heading">Account</h3>
+            <ul class="footer-links">
+              <li><a href="login.html" class="footer-link">Sign In</a></li>
+              <li><a href="register.html" class="footer-link">Create Account</a></li>
+              <li><a href="my-orders.html" class="footer-link">My Orders</a></li>
+              <li><a href="wishlist.html" class="footer-link">Wishlist</a></li>
+              <li><a href="cart.html" class="footer-link">My Bag</a></li>
+            </ul>
+          </div>
+
+          <!-- Info + Contact -->
+          <div class="footer-col footer-col-info">
+            <h3 class="footer-heading">Information</h3>
+            <ul class="footer-links">
+              <li><a href="about-us.html" class="footer-link">About Meher Handloom</a></li>
+              <li><a href="contact-us.html" class="footer-link">Contact Us</a></li>
+              <li><a href="faq.html" class="footer-link">FAQs</a></li>
+              <li><a href="suggestion.html" class="footer-link">Suggestion Box</a></li>
+              <li><a href="shipping-policy.html" class="footer-link">Shipping Policy</a></li>
+              <li><a href="return-refund-policy.html" class="footer-link">Returns &amp; Refunds</a></li>
+              <li><a href="privacy-policy.html" class="footer-link">Privacy Policy</a></li>
+              <li><a href="terms-conditions.html" class="footer-link">Terms &amp; Conditions</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col footer-col-contact">
+            <h3 class="footer-heading">Contact</h3>
+            <div class="footer-contact-item">
+              <i class="bi bi-geo-alt"></i>
+              <span>Odisha, India<br><small style="opacity:0.7;">(Full address to be updated)</small></span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="bi bi-telephone"></i>
+              <a href="tel:+" style="color:inherit;">+91 XXXXX XXXXX</a>
+            </div>
+            <div class="footer-contact-item">
+              <i class="bi bi-envelope"></i>
+              <a href="mailto:info@meherhandloom.com" style="color:inherit;">info@meherhandloom.com</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <p class="footer-copyright">
+          © 2026 Meher Handloom. All rights reserved. Made with <i class="bi bi-heart-fill"
+            style="color:var(--color-brand-red);font-size:0.7em;"></i> in Odisha, India.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/main.js?v=20261208l"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/authentication.js?v=20261208c"></script>
+  <script src="../assets/js/navigation.js"></script>
+  <script src="../assets/js/wishlist.js"></script>
+  <script src="../assets/js/cart.js?v=20261209"></script>
+  <script src="../assets/js/products.js?v=20261209"></script>
+  <script src="../assets/js/filters.js?v=20261209i"></script>
+  <script src="../assets/js/animations.js?v=20261208j"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const result = await MeherProductLoader.loadAll();
+      MeherFilters.init(result.products || []);
+
+      // ── Shop Suggestion Box ──────────────────────────────────
+      document.getElementById('sSugImage')?.addEventListener('change', function () {
+        const errEl = document.getElementById('sSugImageError');
+        errEl.style.display = 'none';
+        const file = this.files[0];
+        if (!file) return;
+        if (!['image/jpeg', 'image/jpg', 'image/png', 'image/webp'].includes(file.type)) {
+          errEl.textContent = 'Only JPG, PNG or WEBP images allowed.'; errEl.style.display = 'block'; this.value = '';
+        } else if (file.size > 5 * 1024 * 1024) {
+          errEl.textContent = 'Image must not exceed 5 MB.'; errEl.style.display = 'block'; this.value = '';
+        }
+      });
+
+      let sSubmitting = false;
+      document.getElementById('shopSuggestionForm')?.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        if (sSubmitting) return;
+        let valid = true;
+        const checks = [
+          { id: 'sSugName', label: 'Full Name', min: 2 },
+          { id: 'sSugPhone', label: 'Phone', phone: true },
+          { id: 'sSugLocation', label: 'Location', dropdown: true },
+          { id: 'sSugMessage', label: 'Suggestion', min: 10 },
+        ];
+        checks.forEach(({ id, label, min, dropdown, phone }) => {
+          const el = document.getElementById(id);
+          const val = el?.value.trim();
+          const errEl = el?.closest('[class*="col"]')?.querySelector('.form-error');
+          let err = null;
+          if (!val || (dropdown && el.value === '')) err = `${label} is required.`;
+          else if (phone && !/^[6-9]\d{9}$/.test(val.replace(/[\s\-]/g, ''))) err = 'Enter a valid 10-digit number.';
+          else if (min && val.length < min) err = `Min. ${min} characters required.`;
+          if (errEl) {
+            if (err) { errEl.style.display = 'flex'; errEl.innerHTML = `<i class="bi bi-exclamation-circle"></i> <span>${err}</span>`; el.classList.add('error'); valid = false; }
+            else { errEl.style.display = 'none'; el.classList.remove('error'); }
+          }
+        });
+        if (!valid) return;
+        const btn = document.getElementById('sSugSubmitBtn');
+        sSubmitting = true; btn.disabled = true;
+        btn.innerHTML = '<span style="display:inline-block;width:14px;height:14px;border:2px solid rgba(0,0,0,0.2);border-top-color:#1a1209;border-radius:50%;animation:spin 0.8s linear infinite;"></span>';
+        const res = await MeherAPI.suggestions.submit(new FormData(this));
+        sSubmitting = false; btn.disabled = false;
+        btn.innerHTML = '<i class="bi bi-send"></i> Submit';
+        if (res.ok && res.data.success) {
+          document.getElementById('shopSugFormWrap').style.display = 'none';
+          document.getElementById('shopSugSuccess').style.display = '';
+        } else {
+          MeherToast.error('Submission Failed', res.data.message || 'Please try again.');
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

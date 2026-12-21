@@ -1,0 +1,15 @@
+Options -Indexes
+RewriteEngine On
+
+<IfModule mod_dir.c>
+  DirectorySlash Off
+</IfModule>
+
+# Block direct access to config and logs directories
+RewriteRule ^config/ - [F,L]
+RewriteRule ^logs/   - [F,L]
+
+# Route ALL requests (including those matching real directories) through index.php
+# This is needed because placeholder /api/* folders exist on disk
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [QSA,L]

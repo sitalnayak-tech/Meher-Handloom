@@ -1,0 +1,152 @@
+/* ============================================================
+   MEHER HANDLOOM — Membership Styles
+   Theme: Ivory (#FDFAF5), Deep Red (#B01C2E), Champagne Gold (#C9A96E)
+   ============================================================ */
+
+.membership-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(125deg, #24090c 0%, #5e111b 52%, #1c120e 100%);
+  color: #fff;
+  padding: 5rem 0 4.25rem;
+}
+
+.membership-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.09;
+  background-image: radial-gradient(#C9A96E 1.25px, transparent 1.25px);
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+
+.membership-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.38rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 169, 110, 0.45);
+  background: rgba(201, 169, 110, 0.14);
+  color: var(--color-gold-light, #E8D5AE);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.membership-pass-card {
+  position: relative;
+  border-radius: 18px;
+  padding: 2rem;
+  background: linear-gradient(135deg, #1c120e 0%, #3a1116 55%, #1c120e 100%);
+  color: #fff;
+  border: 1px solid rgba(201, 169, 110, 0.48);
+  box-shadow: 0 24px 48px rgba(18, 8, 6, 0.28);
+  overflow: hidden;
+}
+
+.membership-pass-card::after {
+  content: '';
+  position: absolute;
+  top: -40%;
+  right: -18%;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 169, 110, 0.22) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.membership-code-badge {
+  display: inline-block;
+  padding: 0.35rem 0.85rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(201, 169, 110, 0.4);
+  font-family: monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-gold-light, #E8D5AE);
+}
+
+.membership-benefit-card {
+  background: #fff;
+  border: 1px solid var(--color-beige, #E8DFD3);
+  border-radius: 16px;
+  padding: 1.75rem 1.5rem;
+  height: 100%;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.membership-benefit-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 34px rgba(28, 18, 14, 0.08);
+  border-color: var(--color-gold, #C9A96E);
+}
+
+.membership-benefit-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(176, 28, 46, 0.08);
+  color: var(--color-brand-red, #B01C2E);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  margin-bottom: 1rem;
+}
+
+.membership-step-card {
+  background: #fff;
+  border: 1px solid var(--color-beige, #E8DFD3);
+  border-radius: 16px;
+  padding: 1.75rem 1.5rem;
+  height: 100%;
+}
+
+.membership-step-num {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-brand-red, #B01C2E);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.9rem;
+}
+
+/* Homepage Promo Section */
+.home-membership-banner {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(115deg, #25080c 0%, #6d1421 52%, #1d120e 100%);
+  color: #fff;
+  border-radius: 20px;
+  padding: 3rem 2.75rem;
+  border: 1px solid rgba(201, 169, 110, 0.35);
+  box-shadow: 0 20px 44px rgba(28, 18, 14, 0.14);
+}
+
+/* Checkout Member Banner */
+.checkout-member-box {
+  background: linear-gradient(135deg, #fdfaf5 0%, #f6efe6 100%);
+  border: 1px solid rgba(201, 169, 110, 0.55);
+  border-radius: 12px;
+  padding: 1rem 1.15rem;
+}
+
+@media (max-width: 767.98px) {
+  .membership-hero {
+    padding: 3.5rem 0 3rem;
+  }
+  .home-membership-banner {
+    padding: 2rem 1.5rem;
+  }
+}

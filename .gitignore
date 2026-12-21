@@ -1,0 +1,19 @@
+# Local configuration with secrets/credentials
+backend/config/config.php
+.env
+.env.*
+
+# Logs
+backend/logs/*.log
+*.log
+
+# User uploads (keep .htaccess)
+backend/uploads/suggestions/*
+!backend/uploads/suggestions/.htaccess
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/
