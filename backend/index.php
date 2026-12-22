@@ -11,6 +11,26 @@ define('BASE_PATH', __DIR__);
 
 // Config must come first
 require_once BASE_PATH . '/config/config.php';
+
+// Ensure safe defaults for constants omitted in minimal/production config.php files
+if (!defined('DB_CHARSET'))          define('DB_CHARSET', 'utf8mb4');
+if (!defined('APP_NAME'))            define('APP_NAME', 'Meher Handloom');
+if (!defined('APP_ENV'))             define('APP_ENV', 'production');
+if (!defined('APP_DEBUG'))           define('APP_DEBUG', false);
+if (!defined('APP_VERSION'))         define('APP_VERSION', '2.0.0');
+if (!defined('SESSION_LIFETIME'))    define('SESSION_LIFETIME', 86400);
+if (!defined('RESET_TOKEN_TTL'))     define('RESET_TOKEN_TTL', 3600);
+if (!defined('RATE_LIMIT_AUTH'))     define('RATE_LIMIT_AUTH', 10);
+if (!defined('RATE_LIMIT_WINDOW'))   define('RATE_LIMIT_WINDOW', 300);
+if (!defined('FREE_SHIPPING_ABOVE')) define('FREE_SHIPPING_ABOVE', 999);
+if (!defined('SHIPPING_CHARGE'))     define('SHIPPING_CHARGE', 99);
+if (!defined('RAZORPAY_CURRENCY'))   define('RAZORPAY_CURRENCY', 'INR');
+if (!defined('MAIL_ENABLED'))        define('MAIL_ENABLED', false);
+if (!defined('MAIL_FROM_NAME'))      define('MAIL_FROM_NAME', 'Meher Handloom');
+if (!defined('UPLOAD_BASE_PATH'))    define('UPLOAD_BASE_PATH', dirname(BASE_PATH) . '/backend/uploads/');
+if (!defined('MAX_UPLOAD_SIZE'))     define('MAX_UPLOAD_SIZE', 5 * 1024 * 1024);
+if (!defined('ALLOWED_IMAGE_MIME'))  define('ALLOWED_IMAGE_MIME', ['image/jpeg', 'image/jpg', 'image/png', 'image/webp']);
+
 require_once BASE_PATH . '/config/database.php';
 
 // Helpers

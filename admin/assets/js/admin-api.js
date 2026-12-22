@@ -9,7 +9,10 @@ const MeherAdminAPI = {
     const proto = window.location.protocol;
     const host  = window.location.hostname;
     const port  = window.location.port ? ':' + window.location.port : '';
-    return `${proto}//${host}${port}/MeherHandloom/backend`;
+    const path  = window.location.pathname;
+    const idx   = path.indexOf('/admin/');
+    const base  = idx !== -1 ? path.slice(0, idx) : (path.endsWith('/admin') ? path.slice(0, -6) : '');
+    return `${proto}//${host}${port}${base}/backend`;
   },
 
   async request(method, endpoint, body = null, isFormData = false) {

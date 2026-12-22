@@ -7,12 +7,15 @@
 'use strict';
 
 const MeherAPI = {
-  // Auto-detect backend URL based on current page location
+  // Auto-detect backend URL based on current page location (works on XAMPP subfolder & root deployments)
   get BASE_URL() {
     const proto = window.location.protocol;
     const host  = window.location.hostname;
     const port  = window.location.port ? ':' + window.location.port : '';
-    return `${proto}//${host}${port}/MeherHandloom/backend`;
+    const path  = window.location.pathname;
+    const idx   = path.indexOf('/frontend/');
+    const base  = idx !== -1 ? path.slice(0, idx) : '';
+    return `${proto}//${host}${port}${base}/backend`;
   },
 
   _csrfToken: null,

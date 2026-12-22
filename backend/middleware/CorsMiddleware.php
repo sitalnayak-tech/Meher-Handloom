@@ -14,6 +14,13 @@ class CorsMiddleware
             FRONTEND_URL,
         ];
 
+        $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+            || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+        $currentHost = $_SERVER['HTTP_HOST'] ?? '';
+        if ($currentHost !== '') {
+            $allowed[] = ($isHttps ? 'https' : 'http') . '://' . $currentHost;
+        }
+
         $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 
         // In development allow any localhost origin
