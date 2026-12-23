@@ -48,6 +48,10 @@ const MeherAPI = {
       const response = await fetch(url, options);
       const json     = await response.json();
 
+      if (json?.data?.csrf_token) {
+        this._csrfToken = json.data.csrf_token;
+      }
+
       if (!response.ok && !json) {
         throw new Error(`HTTP ${response.status}`);
       }
@@ -84,7 +88,14 @@ const MeherAPI = {
   auth: {
     register: (body) => MeherAPI.post('/api/auth/register', body),
     login:    (body) => MeherAPI.post('/api/auth/login',    body),
-    logout:   ()     => MeherAPI.post('/api/auth/logout',   {}),
+    logout:   async () => {
+      if (!MeherAPI._csrfToken) {
+        await MeherAPI.fetchCsrfToken();
+      }
+      const res = await MeherAPI.post('/api/auth/logout', {});
+      MeherAPI._csrfToken = null;
+      return res;
+    },
     me:       ()     => MeherAPI.get('/api/auth/me'),
     updateProfile:    (body) => MeherAPI.request('PUT', '/api/auth/profile', body),
     forgotPassword:   (body) => MeherAPI.post('/api/auth/forgot-password', body),

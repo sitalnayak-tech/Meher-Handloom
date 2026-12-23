@@ -85,6 +85,15 @@ const MeherCart = {
   /* ---- CRUD ---- */
 
   add(product) {
+    if (!window.MeherAuth?.isLoggedIn()) {
+      window.MeherAuthModal?.open({
+        type: 'cart',
+        product,
+        message: 'Please login to add this product to your shopping bag.',
+      });
+      return false;
+    }
+
     const cart = this.items;
     const pid = String(product.id);
     const existing = cart.find(i => String(i.id) === pid);
@@ -95,7 +104,7 @@ const MeherCart = {
     if (existing) {
       if (existing.qty >= limit) {
         MeherToast.warning('Maximum Quantity Reached', `Only ${limit} unit(s) can be added for this item.`);
-        return this;
+        return false;
       }
       existing.qty = Math.min(existing.qty + addQty, limit);
     } else {
@@ -124,6 +133,10 @@ const MeherCart = {
     const numericId = parseInt(pid, 10);
     if (window.MeherAPI && numericId > 0) {
       MeherAPI.cart.add({ product_id: numericId, qty: addQty }).then(res => {
+        if (res.status === 401) {
+          window.MeherAuth?.clearClientState();
+          return;
+        }
         if (res.ok && res.data?.success) {
           const serverItems = res.data.data?.cart?.items || [];
           if (serverItems.length) {
@@ -133,10 +146,19 @@ const MeherCart = {
       }).catch(() => {});
     }
 
-    return this;
+    return true;
   },
 
   async buyNow(product, triggerBtn = null) {
+    if (!window.MeherAuth?.isLoggedIn()) {
+      window.MeherAuthModal?.open({
+        type: 'buyNow',
+        product,
+        message: 'Please login to continue to checkout.',
+      });
+      return false;
+    }
+
     if (triggerBtn) triggerBtn.disabled = true;
 
     // Add product without overwriting existing cart items and without opening drawer
@@ -728,8 +750,9 @@ const MeherCart = {
         if (addBtn && !addBtn.disabled) {
           e.preventDefault();
           const productData = this._extractProductFromButton(addBtn);
-          this.add(productData);
-          this.openDrawer();
+          if (this.add(productData)) {
+            this.openDrawer();
+          }
           return;
         }
 

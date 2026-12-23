@@ -31,6 +31,7 @@ define('SESSION_SECRET',   getenv('SESSION_SECRET')   ?: 'replace_with_a_secure_
 define('CSRF_SECRET',      getenv('CSRF_SECRET')      ?: 'replace_with_a_csrf_random_string');
 define('SESSION_LIFETIME', (int)(getenv('SESSION_LIFETIME') ?: 86400));
 define('ADMIN_REMEMBER_LIFETIME', (int)(getenv('ADMIN_REMEMBER_LIFETIME') ?: 31536000));
+define('CUSTOMER_REMEMBER_LIFETIME', (int)(getenv('CUSTOMER_REMEMBER_LIFETIME') ?: 31536000));
 define('RESET_TOKEN_TTL',  (int)(getenv('RESET_TOKEN_TTL')  ?: 3600));
 
 // ── File Uploads ──────────────────────────────────────────────

@@ -365,8 +365,8 @@ function applyAuthUI(user) {
       mobileAuthBox.innerHTML = mobileAuthBox.dataset.guestHtml;
     }
 
-    // If this page requires auth (checkout, wishlist, account) store it for post-login redirect
-    const authRequired = ['checkout.html', 'wishlist.html', 'my-account.html', 'my-orders.html'];
+    // If this page requires auth (checkout, wishlist, account, cart, orders) store it for post-login redirect
+    const authRequired = ['checkout.html', 'wishlist.html', 'my-account.html', 'my-orders.html', 'order-tracking.html', 'cart.html'];
     const currentPage  = window.location.pathname.split('/').pop();
     if (authRequired.includes(currentPage)) {
       sessionStorage.setItem('meher_login_redirect', window.location.href);
@@ -374,11 +374,397 @@ function applyAuthUI(user) {
   }
 }
 
+/* ============================================================
+   GLOBAL CUSTOMER AUTH STATE & LOGIN MODAL
+   ============================================================ */
+const AUTH_PROTECTED_PAGES = [
+  'checkout.html',
+  'wishlist.html',
+  'my-account.html',
+  'my-orders.html',
+  'order-tracking.html',
+  'cart.html',
+];
+
+window.MeherAuth = {
+  _customer: null,
+  _verified: false,
+
+  isLoggedIn() {
+    if (this._verified) return Boolean(this._customer);
+    try {
+      const u = JSON.parse(localStorage.getItem('meher_user') || 'null');
+      return Boolean(u && u.loggedIn);
+    } catch {
+      return false;
+    }
+  },
+
+  setCustomer(customer) {
+    this._customer = customer || null;
+    this._verified = true;
+    if (customer) {
+      const userObj = {
+        name:     customer.name || 'Customer',
+        email:    customer.email || '',
+        loggedIn: true,
+      };
+      localStorage.setItem('meher_user', JSON.stringify(userObj));
+      applyAuthUI(userObj);
+    } else {
+      this.clearClientState();
+    }
+  },
+
+  clearClientState() {
+    this._customer = null;
+    this._verified = true;
+    localStorage.removeItem('meher_user');
+    localStorage.removeItem('meher_cart');
+    localStorage.removeItem('meher_wishlist');
+    applyAuthUI(null);
+    if (window.MeherCart) window.MeherCart.syncUI();
+    if (window.MeherWishlist) window.MeherWishlist.syncUI();
+  },
+};
+
+window.MeherAuthModal = {
+  _pendingAction: null,
+  _modalEl: null,
+
+  _inPages() {
+    return window.location.pathname.includes('/pages/');
+  },
+
+  _ensureModal() {
+    if (this._modalEl) return this._modalEl;
+
+    if (!document.getElementById('meher-auth-modal-styles')) {
+      const style = document.createElement('style');
+      style.id = 'meher-auth-modal-styles';
+      style.textContent = `
+        .mh-auth-backdrop {
+          position: fixed; inset: 0; z-index: 1050;
+          background: rgba(28, 21, 18, 0.58);
+          backdrop-filter: blur(4px);
+          display: flex; align-items: center; justify-content: center;
+          padding: 1rem; opacity: 0; pointer-events: none;
+          transition: opacity 0.25s ease;
+        }
+        .mh-auth-backdrop.open { opacity: 1; pointer-events: auto; }
+        .mh-auth-dialog {
+          width: 100%; max-width: 440px; max-height: 92vh; overflow-y: auto;
+          background: #FDFAF5; color: #2A1F1A;
+          border: 1px solid rgba(201, 169, 110, 0.35);
+          border-radius: 16px;
+          box-shadow: 0 24px 60px rgba(24, 15, 10, 0.28);
+          padding: 1.75rem; position: relative;
+          transform: translateY(14px) scale(0.98);
+          transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .mh-auth-backdrop.open .mh-auth-dialog { transform: translateY(0) scale(1); }
+        .mh-auth-close {
+          position: absolute; top: 1rem; right: 1rem;
+          width: 34px; height: 34px; border-radius: 50%;
+          border: 1px solid rgba(42, 31, 26, 0.14);
+          background: #fff; color: #2A1F1A;
+          display: inline-flex; align-items: center; justify-content: center;
+          cursor: pointer; transition: background 0.15s ease;
+        }
+        .mh-auth-close:hover { background: #F5EFE4; }
+        .mh-auth-title {
+          font-family: 'Playfair Display', Georgia, serif;
+          font-size: 1.45rem; font-weight: 700; margin: 0 0 0.35rem;
+          color: #2A1F1A; padding-right: 2rem;
+        }
+        .mh-auth-subtitle {
+          font-size: 0.9rem; color: #6F5F54; margin: 0 0 1.15rem; line-height: 1.45;
+        }
+        .mh-auth-tabs {
+          display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;
+          background: #EFE7D8; padding: 0.28rem; border-radius: 10px;
+          margin-bottom: 1.2rem;
+        }
+        .mh-auth-tab {
+          border: 0; background: transparent; padding: 0.55rem 0.75rem;
+          border-radius: 8px; font-weight: 600; font-size: 0.88rem;
+          color: #6F5F54; cursor: pointer; transition: all 0.18s ease;
+        }
+        .mh-auth-tab.active {
+          background: #fff; color: #7C1D26;
+          box-shadow: 0 2px 8px rgba(42, 31, 26, 0.08);
+        }
+        .mh-auth-submit {
+          width: 100%; border: 0; border-radius: 8px;
+          padding: 0.72rem 1rem; font-weight: 600; font-size: 0.92rem;
+          background: #7C1D26; color: #fff; cursor: pointer;
+          transition: background 0.18s ease;
+        }
+        .mh-auth-submit:hover:not(:disabled) { background: #64151D; }
+        .mh-auth-submit:disabled { opacity: 0.7; cursor: wait; }
+        .mh-auth-error {
+          display: none; font-size: 0.83rem; color: #991B1B;
+          background: #FEF2F2; border: 1px solid #FECACA;
+          border-radius: 8px; padding: 0.55rem 0.75rem; margin-bottom: 0.9rem;
+        }
+      `;
+      document.head.appendChild(style);
+    }
+
+    const forgotHref = this._inPages() ? 'forgot-password.html' : 'pages/forgot-password.html';
+    const wrapper = document.createElement('div');
+    wrapper.id = 'meherAuthModal';
+    wrapper.className = 'mh-auth-backdrop';
+    wrapper.setAttribute('role', 'dialog');
+    wrapper.setAttribute('aria-modal', 'true');
+    wrapper.setAttribute('aria-labelledby', 'mhAuthModalTitle');
+    wrapper.innerHTML = `
+      <div class="mh-auth-dialog">
+        <button type="button" class="mh-auth-close" id="mhAuthModalClose" aria-label="Close login modal">
+          <i class="bi bi-x-lg"></i>
+        </button>
+        <h2 class="mh-auth-title" id="mhAuthModalTitle">Sign in to Meher Handloom</h2>
+        <p class="mh-auth-subtitle" id="mhAuthModalSubtitle">Please login to continue.</p>
+
+        <div class="mh-auth-tabs" role="tablist">
+          <button type="button" class="mh-auth-tab active" data-mh-tab="login" role="tab" aria-selected="true">Sign In</button>
+          <button type="button" class="mh-auth-tab" data-mh-tab="register" role="tab" aria-selected="false">Create Account</button>
+        </div>
+
+        <div class="mh-auth-error" id="mhAuthModalError" role="alert"></div>
+
+        <form id="mhModalLoginForm" novalidate>
+          <div class="form-group mb-3">
+            <label class="form-label" for="mhModalLoginEmail">Email Address</label>
+            <div class="input-with-icon">
+              <i class="bi bi-envelope input-icon"></i>
+              <input type="email" id="mhModalLoginEmail" name="email" class="form-control" placeholder="you@example.com" required autocomplete="email">
+            </div>
+            <div class="form-error"></div>
+          </div>
+          <div class="form-group mb-2">
+            <label class="form-label" for="mhModalLoginPass">Password</label>
+            <div class="input-with-icon">
+              <i class="bi bi-lock input-icon"></i>
+              <input type="password" id="mhModalLoginPass" name="password" class="form-control" placeholder="Enter your password" required autocomplete="current-password">
+              <button type="button" class="password-toggle" aria-label="Show password"><i class="bi bi-eye"></i></button>
+            </div>
+            <div class="form-error"></div>
+          </div>
+          <div class="d-flex justify-content-end mb-3">
+            <a href="${forgotHref}" style="font-size:0.82rem;color:#7C1D26;text-decoration:none;">Forgot password?</a>
+          </div>
+          <button type="submit" class="mh-auth-submit">Sign In &amp; Continue</button>
+        </form>
+
+        <form id="mhModalRegisterForm" style="display:none;" novalidate>
+          <div class="form-group mb-2">
+            <label class="form-label" for="mhModalRegName">Full Name</label>
+            <div class="input-with-icon">
+              <i class="bi bi-person input-icon"></i>
+              <input type="text" id="mhModalRegName" name="name" class="form-control" placeholder="Your full name" required autocomplete="name">
+            </div>
+            <div class="form-error"></div>
+          </div>
+          <div class="form-group mb-2">
+            <label class="form-label" for="mhModalRegEmail">Email Address</label>
+            <div class="input-with-icon">
+              <i class="bi bi-envelope input-icon"></i>
+              <input type="email" id="mhModalRegEmail" name="email" class="form-control" placeholder="you@example.com" required autocomplete="email">
+            </div>
+            <div class="form-error"></div>
+          </div>
+          <div class="form-group mb-2">
+            <label class="form-label" for="mhModalRegPhone">Phone Number</label>
+            <div class="input-with-icon">
+              <i class="bi bi-phone input-icon"></i>
+              <input type="tel" id="mhModalRegPhone" name="phone" class="form-control" placeholder="10-digit mobile number" required autocomplete="tel">
+            </div>
+            <div class="form-error"></div>
+          </div>
+          <div class="form-group mb-2">
+            <label class="form-label" for="mhModalRegPass">Password</label>
+            <div class="input-with-icon">
+              <i class="bi bi-lock input-icon"></i>
+              <input type="password" id="mhModalRegPass" name="password" class="form-control" placeholder="Minimum 8 characters" required autocomplete="new-password">
+              <button type="button" class="password-toggle" aria-label="Show password"><i class="bi bi-eye"></i></button>
+            </div>
+            <div class="form-error"></div>
+          </div>
+          <div class="form-group mb-3">
+            <label class="form-label" for="mhModalRegConfirm">Confirm Password</label>
+            <div class="input-with-icon">
+              <i class="bi bi-lock-fill input-icon"></i>
+              <input type="password" id="mhModalRegConfirm" name="confirm_password" class="form-control" placeholder="Re-enter password" required autocomplete="new-password">
+              <button type="button" class="password-toggle" aria-label="Show password"><i class="bi bi-eye"></i></button>
+            </div>
+            <div class="form-error"></div>
+          </div>
+          <button type="submit" class="mh-auth-submit">Create Account &amp; Continue</button>
+        </form>
+      </div>
+    `;
+    document.body.appendChild(wrapper);
+    this._modalEl = wrapper;
+
+    wrapper.querySelectorAll('.password-toggle').forEach(btn => {
+      btn.addEventListener('click', function () {
+        const input = this.closest('.input-with-icon')?.querySelector('input[type]');
+        if (!input) return;
+        const isPassword = input.type === 'password';
+        input.type = isPassword ? 'text' : 'password';
+        const icon = this.querySelector('i');
+        if (icon) {
+          icon.classList.toggle('bi-eye', !isPassword);
+          icon.classList.toggle('bi-eye-slash', isPassword);
+        }
+        this.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+      });
+    });
+
+    const loginForm = wrapper.querySelector('#mhModalLoginForm');
+    const regForm   = wrapper.querySelector('#mhModalRegisterForm');
+    const errBox    = wrapper.querySelector('#mhAuthModalError');
+
+    wrapper.querySelectorAll('[data-mh-tab]').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.mhTab;
+        errBox.style.display = 'none';
+        wrapper.querySelectorAll('[data-mh-tab]').forEach(t => {
+          const active = t.dataset.mhTab === target;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        loginForm.style.display = target === 'login' ? '' : 'none';
+        regForm.style.display   = target === 'register' ? '' : 'none';
+      });
+    });
+
+    wrapper.querySelector('#mhAuthModalClose').addEventListener('click', () => this.close());
+    wrapper.addEventListener('click', (e) => {
+      if (e.target === wrapper) this.close();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && wrapper.classList.contains('open')) this.close();
+    });
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errBox.style.display = 'none';
+      const emailInput = loginForm.querySelector('[name="email"]');
+      const passInput  = loginForm.querySelector('[name="password"]');
+      const ok = FormValidator.validateField(emailInput, [FormValidator.rules.required, FormValidator.rules.email])
+        && FormValidator.validateField(passInput, [FormValidator.rules.required]);
+      if (!ok) return;
+
+      const btn = loginForm.querySelector('[type="submit"]');
+      btn.disabled = true;
+      const origText = btn.textContent;
+      btn.textContent = 'Signing in...';
+
+      const res = await MeherAPI.auth.login({
+        email:    emailInput.value.trim(),
+        password: passInput.value,
+      });
+
+      btn.disabled = false;
+      btn.textContent = origText;
+
+      if (res.ok && res.data?.success) {
+        await this._onAuthSuccess(res.data.data?.customer);
+      } else {
+        errBox.textContent = res.data?.message || 'Invalid email or password.';
+        errBox.style.display = 'block';
+      }
+    });
+
+    regForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errBox.style.display = 'none';
+      const f = {
+        name:     regForm.querySelector('[name="name"]'),
+        email:    regForm.querySelector('[name="email"]'),
+        phone:    regForm.querySelector('[name="phone"]'),
+        password: regForm.querySelector('[name="password"]'),
+        confirm:  regForm.querySelector('[name="confirm_password"]'),
+      };
+      let valid = true;
+      valid = FormValidator.validateField(f.name, [FormValidator.rules.required, FormValidator.rules.minLength(2)]) && valid;
+      valid = FormValidator.validateField(f.email, [FormValidator.rules.required, FormValidator.rules.email]) && valid;
+      valid = FormValidator.validateField(f.phone, [FormValidator.rules.required, FormValidator.rules.phone]) && valid;
+      valid = FormValidator.validateField(f.password, [FormValidator.rules.required, FormValidator.rules.password]) && valid;
+      valid = FormValidator.validateField(f.confirm, [FormValidator.rules.required, (v) => v === f.password.value || 'Passwords do not match.']) && valid;
+      if (!valid) return;
+
+      const btn = regForm.querySelector('[type="submit"]');
+      btn.disabled = true;
+      const origText = btn.textContent;
+      btn.textContent = 'Creating account...';
+
+      const res = await MeherAPI.auth.register({
+        name:             f.name.value.trim(),
+        email:            f.email.value.trim(),
+        phone:            f.phone.value.trim(),
+        password:         f.password.value,
+        confirm_password: f.confirm.value,
+      });
+
+      btn.disabled = false;
+      btn.textContent = origText;
+
+      if (res.ok && res.data?.success) {
+        await this._onAuthSuccess(res.data.data?.customer);
+      } else {
+        errBox.textContent = res.data?.message || 'Registration failed. Please check your details.';
+        errBox.style.display = 'block';
+      }
+    });
+
+    return wrapper;
+  },
+
+  open({ type, product, message } = {}) {
+    this._pendingAction = type ? { type, product } : null;
+    const modal = this._ensureModal();
+    const sub = modal.querySelector('#mhAuthModalSubtitle');
+    const err = modal.querySelector('#mhAuthModalError');
+    if (sub && message) sub.textContent = message;
+    if (err) err.style.display = 'none';
+    modal.classList.add('open');
+    setTimeout(() => modal.querySelector('#mhModalLoginEmail')?.focus(), 80);
+  },
+
+  close() {
+    if (this._modalEl) this._modalEl.classList.remove('open');
+  },
+
+  async _onAuthSuccess(customer) {
+    const action = this._pendingAction;
+    this._pendingAction = null;
+    window.MeherAuth.setCustomer(customer || { name: 'Customer', email: '' });
+    this.close();
+    MeherToast.success('Welcome!', `Signed in as ${customer?.name || 'Customer'}`);
+
+    if (window.MeherCart) await window.MeherCart.syncFromServer();
+    if (window.MeherWishlist) await window.MeherWishlist.syncFromServer();
+
+    if (!action || !action.product) return;
+    if (action.type === 'wishlist' && window.MeherWishlist) {
+      window.MeherWishlist.add(action.product);
+    } else if (action.type === 'cart' && window.MeherCart) {
+      if (window.MeherCart.add(action.product)) {
+        window.MeherCart.openDrawer();
+      }
+    } else if (action.type === 'buyNow' && window.MeherCart) {
+      await window.MeherCart.buyNow(action.product);
+    }
+  },
+};
+
 async function handleLogoutClick(e) {
   e.preventDefault();
   if (window.MeherAPI) await MeherAPI.auth.logout();
-  localStorage.removeItem('meher_user');
-  applyAuthUI(null);
+  window.MeherAuth.clearClientState();
   MeherToast.info('Logged Out', 'You have been signed out.');
   const inPages = window.location.pathname.includes('/pages/');
   setTimeout(() => { window.location.href = inPages ? 'login.html' : 'pages/login.html'; }, 700);
@@ -417,17 +803,21 @@ async function initAuthState() {
     btn.addEventListener('click', handleLogoutClick);
   });
 
-  // Sync with live PHP session when backend is reachable
+  // Sync with live PHP session (and restore via MH_CUSTOMER_REMEMBER if PHP session expired)
   if (window.MeherAPI) {
     const res = await MeherAPI.auth.me();
     if (res.ok && res.data?.success && res.data.data?.customer) {
-      const c = res.data.data.customer;
-      const synced = { name: c.name || 'Customer', email: c.email || '', loggedIn: true };
-      localStorage.setItem('meher_user', JSON.stringify(synced));
-      applyAuthUI(synced);
+      window.MeherAuth.setCustomer(res.data.data.customer);
+      if (window.MeherCart) await window.MeherCart.syncFromServer();
+      if (window.MeherWishlist) await window.MeherWishlist.syncFromServer();
     } else if (res.status === 401) {
-      localStorage.removeItem('meher_user');
-      applyAuthUI(null);
+      window.MeherAuth.clearClientState();
+      const currentPage = window.location.pathname.split('/').pop();
+      if (AUTH_PROTECTED_PAGES.includes(currentPage)) {
+        sessionStorage.setItem('meher_login_redirect', window.location.href);
+        const inPages = window.location.pathname.includes('/pages/');
+        window.location.replace(inPages ? 'login.html' : 'pages/login.html');
+      }
     }
   }
 }

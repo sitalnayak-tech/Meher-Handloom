@@ -11,6 +11,7 @@ class OrderController
     // POST /api/checkout/validate — validate cart + coupon before payment
     public function validateCheckout(array $params): void
     {
+        AuthMiddleware::require();
         $body = Helpers::requestBody();
 
         $cartItems = $body['items'] ?? [];
@@ -75,7 +76,7 @@ class OrderController
     // POST /api/orders
     public function store(array $params): void
     {
-        $customerId = AuthMiddleware::optional();
+        $customerId = AuthMiddleware::require();
         $body       = Helpers::requestBody();
 
         // Validate shipping details
@@ -283,7 +284,7 @@ class OrderController
     // GET /api/orders/{number}/tracking
     public function tracking(array $params): void
     {
-        $customerId = AuthMiddleware::optional();
+        $customerId = AuthMiddleware::require();
         $number     = $params['number'] ?? '';
 
         $stmt = $this->db->prepare(

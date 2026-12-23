@@ -20,7 +20,34 @@ const MeherWishlist = {
 
   /* ---- CRUD ---- */
 
+  async syncFromServer() {
+    if (!window.MeherAPI || !window.MeherAuth?.isLoggedIn()) return;
+    try {
+      const res = await MeherAPI.wishlist.get();
+      if (!res.ok || !res.data?.success) return;
+      const serverItems = res.data.data?.items || res.data.data?.wishlist || [];
+      if (Array.isArray(serverItems)) {
+        this.items = serverItems.map(item => ({
+          id:       String(item.product_id ?? item.id),
+          name:     item.name || 'Product',
+          price:    parseFloat(item.price || 0),
+          image:    item.image || item.primary_image || '',
+          category: item.category_name || item.category || '',
+          addedAt:  Date.now(),
+        }));
+      }
+    } catch {}
+  },
+
   add(product) {
+    if (!window.MeherAuth?.isLoggedIn()) {
+      window.MeherAuthModal?.open({
+        type: 'wishlist',
+        product,
+        message: 'Please login to add products to your wishlist.',
+      });
+      return false;
+    }
     const list = this.items;
     if (!this.has(product.id)) {
       list.push({
@@ -33,17 +60,45 @@ const MeherWishlist = {
       });
       this.items = list;
       MeherToast.success('Added to Wishlist', product.name);
+      const pid = parseInt(product.id, 10);
+      if (window.MeherAPI && pid > 0) {
+        MeherAPI.wishlist.toggle({ product_id: pid }).then(res => {
+          if (res.status === 401) {
+            window.MeherAuth?.clearClientState();
+          }
+        }).catch(() => {});
+      }
     }
-    return this;
+    return true;
   },
 
   remove(id) {
+    if (!window.MeherAuth?.isLoggedIn()) {
+      window.MeherAuthModal?.open({
+        type: 'wishlist',
+        product: { id },
+        message: 'Please login to manage your wishlist.',
+      });
+      return false;
+    }
     this.items = this.items.filter(i => String(i.id) !== String(id));
     MeherToast.info('Removed from Wishlist', '');
-    return this;
+    const pid = parseInt(id, 10);
+    if (window.MeherAPI && pid > 0) {
+      MeherAPI.wishlist.remove(pid).catch(() => {});
+    }
+    return true;
   },
 
   toggle(product) {
+    if (!window.MeherAuth?.isLoggedIn()) {
+      window.MeherAuthModal?.open({
+        type: 'wishlist',
+        product,
+        message: 'Please login to add products to your wishlist.',
+      });
+      return null;
+    }
     if (this.has(product.id)) {
       this.remove(product.id);
       return false; // was removed
@@ -237,7 +292,7 @@ const MeherWishlist = {
       const wasAdded = this.toggle(product);
 
       // Heart burst animation
-      if (wasAdded) {
+      if (wasAdded === true) {
         btn.classList.add('heart-burst');
         btn.addEventListener('animationend', () => btn.classList.remove('heart-burst'), { once: true });
         this._emitParticles(btn);

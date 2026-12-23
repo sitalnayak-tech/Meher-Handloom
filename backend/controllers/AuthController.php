@@ -62,9 +62,13 @@ class AuthController
         $customerId = (int)$this->db->lastInsertId();
 
         AuthMiddleware::login($customerId, $name);
+        CustomerTokenService::issueToken($customerId);
 
         Response::created(
-            ['customer' => $this->safeCustomer($customerId)],
+            [
+                'customer'   => $this->safeCustomer($customerId),
+                'csrf_token' => AuthMiddleware::csrfToken(),
+            ],
             'Account created successfully. Welcome to Meher Handloom!'
         );
     }
@@ -107,9 +111,13 @@ class AuthController
                  ->execute([$customer['id']]);
 
         AuthMiddleware::login((int)$customer['id'], $customer['name']);
+        CustomerTokenService::issueToken((int)$customer['id']);
 
         Response::success(
-            ['customer' => $this->safeCustomer((int)$customer['id'])],
+            [
+                'customer'   => $this->safeCustomer((int)$customer['id']),
+                'csrf_token' => AuthMiddleware::csrfToken(),
+            ],
             'Welcome back, ' . $customer['name'] . '!'
         );
     }
@@ -117,6 +125,7 @@ class AuthController
     // POST /api/auth/logout
     public function logout(array $params): void
     {
+        AuthMiddleware::csrf();
         AuthMiddleware::logout();
         Response::success(null, 'You have been logged out.');
     }
@@ -125,7 +134,18 @@ class AuthController
     public function me(array $params): void
     {
         $customerId = AuthMiddleware::require();
-        Response::success(['customer' => $this->safeCustomer($customerId)]);
+        $stmt = $this->db->prepare("SELECT is_active FROM customers WHERE id = ? LIMIT 1");
+        $stmt->execute([$customerId]);
+        $row = $stmt->fetch();
+        if (!$row || !(int)$row['is_active']) {
+            AuthMiddleware::logout();
+            Response::unauthorized('Customer account unavailable.');
+        }
+
+        Response::success([
+            'customer'   => $this->safeCustomer($customerId),
+            'csrf_token' => AuthMiddleware::csrfToken(),
+        ]);
     }
 
     // PUT /api/auth/profile
@@ -246,6 +266,7 @@ class AuthController
             $this->db->prepare("UPDATE password_reset_tokens SET used_at = NOW() WHERE id = ?")
                      ->execute([$resetRow['id']]);
             $this->db->commit();
+            CustomerTokenService::revokeAllForCustomer((int)$resetRow['customer_id']);
         } catch (PDOException $e) {
             $this->db->rollBack();
             Helpers::log('Reset password error: ' . $e->getMessage(), 'ERROR');

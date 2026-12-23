@@ -25,7 +25,7 @@ class PaymentController
     // POST /api/payments/create  { order_number }
     public function create(array $params): void
     {
-        $customerId = AuthMiddleware::optional();
+        $customerId = AuthMiddleware::require();
         $body       = Helpers::requestBody();
 
         $v = Validator::make($body)
@@ -44,6 +44,10 @@ class PaymentController
 
         if (!$order) {
             Response::notFound('Order not found.');
+        }
+
+        if ($order['customer_id'] !== null && (int)$order['customer_id'] !== $customerId) {
+            Response::forbidden();
         }
 
         if ($order['payment_status'] === 'paid') {
@@ -84,6 +88,7 @@ class PaymentController
     // POST /api/payments/verify  { razorpay_order_id, razorpay_payment_id, razorpay_signature, order_number }
     public function verify(array $params): void
     {
+        AuthMiddleware::require();
         $body = Helpers::requestBody();
 
         $v = Validator::make($body)
@@ -127,6 +132,10 @@ class PaymentController
 
         if (!$order) {
             Response::notFound('Order not found.');
+        }
+
+        if ($order['customer_id'] !== null && (int)$order['customer_id'] !== $customerId) {
+            Response::forbidden();
         }
 
         // Idempotency — don't double-process

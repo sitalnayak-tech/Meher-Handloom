@@ -151,19 +151,15 @@ class CartController
 
     // ── Helpers ────────────────────────────────────────────────
 
-    /** Get or create a cart session for the current visitor */
+    /** Get or create a cart session for the authenticated customer */
     private function getOrCreateCart(): int
     {
-        // Start session to track cart
-        AuthMiddleware::csrfToken(); // ensures session is started
+        $customerId = AuthMiddleware::require();
+        AuthMiddleware::csrfToken(); // ensures CSRF token is initialized
 
-        $customerId = AuthMiddleware::optional();
-
-        // For logged-in users, find their cart
-        if ($customerId) {
-            $stmt = $this->db->prepare(
-                "SELECT id FROM cart_sessions WHERE customer_id = ? LIMIT 1"
-            );
+        $stmt = $this->db->prepare(
+            "SELECT id FROM cart_sessions WHERE customer_id = ? LIMIT 1"
+        );
             $stmt->execute([$customerId]);
             $cart = $stmt->fetch();
 
@@ -187,31 +183,10 @@ class CartController
                 }
             }
 
-            // Create new cart for customer
-            $this->db->prepare(
-                "INSERT INTO cart_sessions (session_key, customer_id) VALUES (?, ?)"
-            )->execute([Helpers::uuid(), $customerId]);
-
-            return (int)$this->db->lastInsertId();
-        }
-
-        // Guest cart — use session key
-        if (empty($_SESSION['cart_key'])) {
-            $_SESSION['cart_key'] = Helpers::uuid();
-        }
-        $key = $_SESSION['cart_key'];
-
-        $stmt = $this->db->prepare(
-            "SELECT id FROM cart_sessions WHERE session_key = ? LIMIT 1"
-        );
-        $stmt->execute([$key]);
-        $cart = $stmt->fetch();
-
-        if ($cart) return (int)$cart['id'];
-
+        // Create new cart for customer
         $this->db->prepare(
-            "INSERT INTO cart_sessions (session_key, customer_id) VALUES (?, NULL)"
-        )->execute([$key]);
+            "INSERT INTO cart_sessions (session_key, customer_id) VALUES (?, ?)"
+        )->execute([Helpers::uuid(), $customerId]);
 
         return (int)$this->db->lastInsertId();
     }

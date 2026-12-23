@@ -4,10 +4,13 @@
  * Session-based auth. Call require() to protect any endpoint.
  */
 
+require_once BASE_PATH . '/services/CustomerTokenService.php';
+
 class AuthMiddleware
 {
     /**
      * Require a logged-in customer.
+     * Restores the customer session from a valid persistent token cookie if the PHP session expired.
      * Returns the customer_id on success, terminates with 401 on failure.
      */
     public static function require(): int
@@ -15,6 +18,14 @@ class AuthMiddleware
         self::startSession();
 
         $customerId = $_SESSION['customer_id'] ?? null;
+
+        if (!$customerId) {
+            $restored = CustomerTokenService::restoreCustomerFromCookie();
+            if ($restored !== null) {
+                self::login($restored['id'], $restored['name']);
+                $customerId = $restored['id'];
+            }
+        }
 
         if (!$customerId) {
             Response::unauthorized('You must be logged in to access this resource.');
@@ -30,6 +41,13 @@ class AuthMiddleware
     {
         self::startSession();
         $id = $_SESSION['customer_id'] ?? null;
+        if (!$id) {
+            $restored = CustomerTokenService::restoreCustomerFromCookie();
+            if ($restored !== null) {
+                self::login($restored['id'], $restored['name']);
+                $id = $restored['id'];
+            }
+        }
         return $id ? (int)$id : null;
     }
 
@@ -43,21 +61,31 @@ class AuthMiddleware
         $_SESSION['customer_id']   = $customerId;
         $_SESSION['customer_name'] = $customerName;
         $_SESSION['logged_in_at']  = time();
+        if (empty($_SESSION['csrf_token'])) {
+            $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+        }
     }
 
     /**
-     * Logout: destroy session.
+     * Logout: revoke persistent token and destroy session.
      */
     public static function logout(): void
     {
+        CustomerTokenService::revokeCurrentToken();
         self::startSession();
         $_SESSION = [];
         if (ini_get('session.use_cookies')) {
             $p = session_get_cookie_params();
             setcookie(
                 session_name(), '',
-                time() - 42000,
-                $p['path'], $p['domain'], $p['secure'], $p['httponly']
+                [
+                    'expires'  => time() - 42000,
+                    'path'     => $p['path'],
+                    'domain'   => $p['domain'],
+                    'secure'   => $p['secure'],
+                    'httponly' => $p['httponly'],
+                    'samesite' => $p['samesite'] ?? 'Lax',
+                ]
             );
         }
         session_destroy();
