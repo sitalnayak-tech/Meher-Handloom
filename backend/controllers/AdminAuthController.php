@@ -46,14 +46,19 @@ class AdminAuthController
 
         $this->db->prepare("UPDATE admins SET last_login = NOW() WHERE id = ?")->execute([$admin['id']]);
         AdminAuthMiddleware::login((int)$admin['id'], $admin['name'], $admin['role']);
+        AdminTokenService::issueToken((int)$admin['id']);
 
         unset($admin['password_hash']);
-        Response::success(['admin' => $admin], 'Admin signed in successfully.');
+        Response::success([
+            'admin'      => $admin,
+            'csrf_token' => AdminAuthMiddleware::csrfToken(),
+        ], 'Admin signed in successfully.');
     }
 
     // POST /api/admin/auth/logout
     public function logout(array $params): void
     {
+        AdminAuthMiddleware::verifyCsrf();
         AdminAuthMiddleware::logout();
         Response::success(null, 'Admin logged out.');
     }
@@ -75,7 +80,10 @@ class AdminAuthController
             Response::unauthorized('Admin account unavailable.');
         }
 
-        Response::success(['admin' => $admin]);
+        Response::success([
+            'admin'      => $admin,
+            'csrf_token' => AdminAuthMiddleware::csrfToken(),
+        ]);
     }
 
     // PUT /api/admin/auth/profile
@@ -105,6 +113,8 @@ class AdminAuthController
             $hash = password_hash($newPass, PASSWORD_BCRYPT);
             $this->db->prepare("UPDATE admins SET name = ?, password_hash = ? WHERE id = ?")
                 ->execute([$name, $hash, $sessionAdmin['id']]);
+            AdminTokenService::revokeAllForAdmin($sessionAdmin['id']);
+            AdminTokenService::issueToken($sessionAdmin['id']);
         } else {
             $this->db->prepare("UPDATE admins SET name = ? WHERE id = ?")
                 ->execute([$name, $sessionAdmin['id']]);

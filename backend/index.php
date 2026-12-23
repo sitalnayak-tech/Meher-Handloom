@@ -19,6 +19,7 @@ if (!defined('APP_ENV'))             define('APP_ENV', 'production');
 if (!defined('APP_DEBUG'))           define('APP_DEBUG', false);
 if (!defined('APP_VERSION'))         define('APP_VERSION', '2.0.0');
 if (!defined('SESSION_LIFETIME'))    define('SESSION_LIFETIME', 86400);
+if (!defined('ADMIN_REMEMBER_LIFETIME')) define('ADMIN_REMEMBER_LIFETIME', 31536000);
 if (!defined('RESET_TOKEN_TTL'))     define('RESET_TOKEN_TTL', 3600);
 if (!defined('RATE_LIMIT_AUTH'))     define('RATE_LIMIT_AUTH', 10);
 if (!defined('RATE_LIMIT_WINDOW'))   define('RATE_LIMIT_WINDOW', 300);

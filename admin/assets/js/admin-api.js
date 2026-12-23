@@ -15,12 +15,18 @@ const MeherAdminAPI = {
     return `${proto}//${host}${port}${base}/backend`;
   },
 
+  _csrfToken: null,
+
   async request(method, endpoint, body = null, isFormData = false) {
     const options = {
       method,
       credentials: 'include',
       headers: {},
     };
+
+    if (this._csrfToken && method !== 'GET' && method !== 'HEAD') {
+      options.headers['X-CSRF-Token'] = this._csrfToken;
+    }
 
     if (body !== null && method !== 'GET' && method !== 'HEAD') {
       if (isFormData) {
@@ -34,6 +40,9 @@ const MeherAdminAPI = {
     try {
       const response = await fetch(`${this.BASE_URL}${endpoint}`, options);
       const json = await response.json().catch(() => ({}));
+      if (json?.data?.csrf_token) {
+        this._csrfToken = json.data.csrf_token;
+      }
       return { ok: response.ok, status: response.status, data: json };
     } catch (err) {
       console.error(`[MeherAdminAPI] ${method} ${endpoint}`, err);
@@ -53,7 +62,14 @@ const MeherAdminAPI = {
 
   auth: {
     login:         (body) => MeherAdminAPI.post('/api/admin/auth/login', body),
-    logout:        ()     => MeherAdminAPI.post('/api/admin/auth/logout', {}),
+    logout:        async () => {
+      if (!MeherAdminAPI._csrfToken) {
+        await MeherAdminAPI.auth.me();
+      }
+      const res = await MeherAdminAPI.post('/api/admin/auth/logout', {});
+      MeherAdminAPI._csrfToken = null;
+      return res;
+    },
     me:            ()     => MeherAdminAPI.get('/api/admin/auth/me'),
     updateProfile: (body) => MeherAdminAPI.put('/api/admin/auth/profile', body),
   },
