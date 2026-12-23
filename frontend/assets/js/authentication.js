@@ -389,15 +389,50 @@ const AUTH_PROTECTED_PAGES = [
 window.MeherAuth = {
   _customer: null,
   _verified: false,
+  _verifyPromise: null,
 
   isLoggedIn() {
+    return this._verified && Boolean(this._customer);
+  },
+
+  async ensureVerified() {
     if (this._verified) return Boolean(this._customer);
-    try {
-      const u = JSON.parse(localStorage.getItem('meher_user') || 'null');
-      return Boolean(u && u.loggedIn);
-    } catch {
+    if (this._verifyPromise) return this._verifyPromise;
+    if (!window.MeherAPI) {
+      this._verified = true;
+      this._customer = null;
       return false;
     }
+    this._verifyPromise = (async () => {
+      try {
+        const res = await MeherAPI.auth.me();
+        if (res.ok && res.data?.success && res.data.data?.customer) {
+          this.setCustomer(res.data.data.customer);
+          return true;
+        }
+        this.clearClientState();
+        return false;
+      } catch {
+        this._verified = true;
+        this._customer = null;
+        return false;
+      } finally {
+        this._verifyPromise = null;
+      }
+    })();
+    return this._verifyPromise;
+  },
+
+  async requireAuth({ type, product, message } = {}) {
+    const ok = await this.ensureVerified();
+    if (ok) return true;
+    if (window.MeherAuthModal) {
+      window.MeherAuthModal.open({ type, product, message });
+    } else {
+      const inPages = window.location.pathname.includes('/pages/');
+      window.location.href = inPages ? 'login.html' : 'pages/login.html';
+    }
+    return false;
   },
 
   setCustomer(customer) {
@@ -750,9 +785,9 @@ window.MeherAuthModal = {
 
     if (!action || !action.product) return;
     if (action.type === 'wishlist' && window.MeherWishlist) {
-      window.MeherWishlist.add(action.product);
+      await window.MeherWishlist.add(action.product);
     } else if (action.type === 'cart' && window.MeherCart) {
-      if (window.MeherCart.add(action.product)) {
+      if (await window.MeherCart.add(action.product)) {
         window.MeherCart.openDrawer();
       }
     } else if (action.type === 'buyNow' && window.MeherCart) {
@@ -805,13 +840,11 @@ async function initAuthState() {
 
   // Sync with live PHP session (and restore via MH_CUSTOMER_REMEMBER if PHP session expired)
   if (window.MeherAPI) {
-    const res = await MeherAPI.auth.me();
-    if (res.ok && res.data?.success && res.data.data?.customer) {
-      window.MeherAuth.setCustomer(res.data.data.customer);
+    const loggedIn = await window.MeherAuth.ensureVerified();
+    if (loggedIn) {
       if (window.MeherCart) await window.MeherCart.syncFromServer();
       if (window.MeherWishlist) await window.MeherWishlist.syncFromServer();
-    } else if (res.status === 401) {
-      window.MeherAuth.clearClientState();
+    } else {
       const currentPage = window.location.pathname.split('/').pop();
       if (AUTH_PROTECTED_PAGES.includes(currentPage)) {
         sessionStorage.setItem('meher_login_redirect', window.location.href);

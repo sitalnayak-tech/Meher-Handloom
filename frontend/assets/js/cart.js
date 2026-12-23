@@ -13,10 +13,16 @@ const MeherCart = {
   _initialized: false,
 
   get items() {
+    if (!window.MeherAuth?.isLoggedIn()) return [];
     return MeherUtils.getLocal(this.STORAGE_KEY, []);
   },
 
   set items(val) {
+    if (!window.MeherAuth?.isLoggedIn()) {
+      localStorage.removeItem(this.STORAGE_KEY);
+      this.syncUI();
+      return;
+    }
     MeherUtils.setLocal(this.STORAGE_KEY, val);
     this.syncUI();
   },
@@ -84,15 +90,13 @@ const MeherCart = {
 
   /* ---- CRUD ---- */
 
-  add(product) {
-    if (!window.MeherAuth?.isLoggedIn()) {
-      window.MeherAuthModal?.open({
-        type: 'cart',
-        product,
-        message: 'Please login to add this product to your shopping bag.',
-      });
-      return false;
-    }
+  async add(product) {
+    const authed = await window.MeherAuth?.requireAuth({
+      type: 'cart',
+      product,
+      message: 'Please login to add this product to your shopping bag.',
+    });
+    if (!authed) return false;
 
     const cart = this.items;
     const pid = String(product.id);
@@ -150,14 +154,12 @@ const MeherCart = {
   },
 
   async buyNow(product, triggerBtn = null) {
-    if (!window.MeherAuth?.isLoggedIn()) {
-      window.MeherAuthModal?.open({
-        type: 'buyNow',
-        product,
-        message: 'Please login to continue to checkout.',
-      });
-      return false;
-    }
+    const authed = await window.MeherAuth?.requireAuth({
+      type: 'buyNow',
+      product,
+      message: 'Please login to continue to checkout.',
+    });
+    if (!authed) return false;
 
     if (triggerBtn) triggerBtn.disabled = true;
 
@@ -745,12 +747,12 @@ const MeherCart = {
       document.getElementById('cartDrawerOverlay')?.addEventListener('click', () => this.closeDrawer());
 
       // Event delegation so dynamically rendered/filtered/sorted cards always work
-      document.addEventListener('click', (e) => {
+      document.addEventListener('click', async (e) => {
         const addBtn = e.target.closest('[data-add-to-cart]');
         if (addBtn && !addBtn.disabled) {
           e.preventDefault();
           const productData = this._extractProductFromButton(addBtn);
-          if (this.add(productData)) {
+          if (await this.add(productData)) {
             this.openDrawer();
           }
           return;
@@ -760,7 +762,7 @@ const MeherCart = {
         if (buyBtn && !buyBtn.disabled) {
           e.preventDefault();
           const productData = this._extractProductFromButton(buyBtn);
-          this.buyNow(productData, buyBtn);
+          await this.buyNow(productData, buyBtn);
         }
       });
 

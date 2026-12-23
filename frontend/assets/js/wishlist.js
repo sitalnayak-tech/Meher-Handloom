@@ -10,10 +10,16 @@ const MeherWishlist = {
   STORAGE_KEY: 'meher_wishlist',
 
   get items() {
+    if (!window.MeherAuth?.isLoggedIn()) return [];
     return MeherUtils.getLocal(this.STORAGE_KEY, []);
   },
 
   set items(val) {
+    if (!window.MeherAuth?.isLoggedIn()) {
+      localStorage.removeItem(this.STORAGE_KEY);
+      this.syncUI();
+      return;
+    }
     MeherUtils.setLocal(this.STORAGE_KEY, val);
     this.syncUI();
   },
@@ -39,15 +45,13 @@ const MeherWishlist = {
     } catch {}
   },
 
-  add(product) {
-    if (!window.MeherAuth?.isLoggedIn()) {
-      window.MeherAuthModal?.open({
-        type: 'wishlist',
-        product,
-        message: 'Please login to add products to your wishlist.',
-      });
-      return false;
-    }
+  async add(product) {
+    const authed = await window.MeherAuth?.requireAuth({
+      type: 'wishlist',
+      product,
+      message: 'Please login to add products to your wishlist.',
+    });
+    if (!authed) return false;
     const list = this.items;
     if (!this.has(product.id)) {
       list.push({
@@ -72,15 +76,13 @@ const MeherWishlist = {
     return true;
   },
 
-  remove(id) {
-    if (!window.MeherAuth?.isLoggedIn()) {
-      window.MeherAuthModal?.open({
-        type: 'wishlist',
-        product: { id },
-        message: 'Please login to manage your wishlist.',
-      });
-      return false;
-    }
+  async remove(id) {
+    const authed = await window.MeherAuth?.requireAuth({
+      type: 'wishlist',
+      product: { id },
+      message: 'Please login to manage your wishlist.',
+    });
+    if (!authed) return false;
     this.items = this.items.filter(i => String(i.id) !== String(id));
     MeherToast.info('Removed from Wishlist', '');
     const pid = parseInt(id, 10);
@@ -90,20 +92,18 @@ const MeherWishlist = {
     return true;
   },
 
-  toggle(product) {
-    if (!window.MeherAuth?.isLoggedIn()) {
-      window.MeherAuthModal?.open({
-        type: 'wishlist',
-        product,
-        message: 'Please login to add products to your wishlist.',
-      });
-      return null;
-    }
+  async toggle(product) {
+    const authed = await window.MeherAuth?.requireAuth({
+      type: 'wishlist',
+      product,
+      message: 'Please login to add products to your wishlist.',
+    });
+    if (!authed) return null;
     if (this.has(product.id)) {
-      this.remove(product.id);
+      await this.remove(product.id);
       return false; // was removed
     } else {
-      this.add(product);
+      await this.add(product);
       return true; // was added
     }
   },
@@ -277,9 +277,10 @@ const MeherWishlist = {
     this.syncUI();
 
     // Delegate click on wishlist buttons
-    document.addEventListener('click', (e) => {
+    document.addEventListener('click', async (e) => {
       const btn = e.target.closest('[data-wishlist-btn]');
       if (!btn) return;
+      e.preventDefault();
 
       const product = {
         id:       btn.dataset.productId,
@@ -289,7 +290,7 @@ const MeherWishlist = {
         category: btn.dataset.productCategory || '',
       };
 
-      const wasAdded = this.toggle(product);
+      const wasAdded = await this.toggle(product);
 
       // Heart burst animation
       if (wasAdded === true) {

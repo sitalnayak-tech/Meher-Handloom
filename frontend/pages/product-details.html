@@ -384,15 +384,14 @@
   });
 
   // Add to cart
-  document.getElementById('addToCartBtn')?.addEventListener('click', () => {
-    MeherCart.add({ id: product.id, name: product.name, price: product.price, image: product.image, qty });
-    MeherCart.openDrawer();
+  document.getElementById('addToCartBtn')?.addEventListener('click', async () => {
+    const added = await MeherCart.add({ id: product.id, name: product.name, price: product.price, image: product.image, qty });
+    if (added) MeherCart.openDrawer();
   });
 
   // Buy Now
-  document.getElementById('buyNowBtn')?.addEventListener('click', () => {
-    MeherCart.add({ id: product.id, name: product.name, price: product.price, image: product.image, qty });
-    window.location.href = 'checkout.html';
+  document.getElementById('buyNowBtn')?.addEventListener('click', async () => {
+    await MeherCart.buyNow({ id: product.id, name: product.name, price: product.price, image: product.image, qty });
   });
 
   // PIN code check
