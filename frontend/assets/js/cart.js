@@ -702,10 +702,14 @@ const MeherCart = {
 
   _resolveImage(src) {
     if (!src) return this._placeholder();
+    const path = String(src).trim();
     const inPages = window.location.pathname.includes('/pages/');
-    if (inPages && src.startsWith('assets/')) return '../' + src;
-    if (!inPages && src.startsWith('../assets/')) return src.slice(3);
-    return src;
+    if (/^(https?:)?\/\//i.test(path) || path.startsWith('data:') || path.startsWith('/')) return path;
+    if (path.startsWith('backend/')) return (inPages ? '../../' : '../') + path;
+    if (path.startsWith('uploads/')) return (inPages ? '../../backend/' : '../backend/') + path;
+    if (inPages && path.startsWith('assets/')) return '../' + path;
+    if (!inPages && path.startsWith('../assets/')) return path.slice(3);
+    return path;
   },
 
   _placeholder() {

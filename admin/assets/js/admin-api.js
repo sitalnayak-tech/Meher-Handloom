@@ -149,8 +149,11 @@ const AdminUI = {
 
   frontendImg(path) {
     if (!path) return '../frontend/assets/images/products/pasapali-sambalpuri.jpg';
-    if (path.startsWith('http') || path.startsWith('../')) return path;
-    return '../frontend/' + path.replace(/^\/+/, '');
+    const clean = String(path).trim();
+    if (/^(https?:)?\/\//i.test(clean) || clean.startsWith('data:') || clean.startsWith('../') || clean.startsWith('/')) return clean;
+    if (clean.startsWith('backend/')) return '../' + clean;
+    if (clean.startsWith('uploads/')) return '../backend/' + clean;
+    return '../frontend/' + clean.replace(/^\/+/, '');
   },
 
   toast(message, type = 'success') {

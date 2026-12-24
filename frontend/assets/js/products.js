@@ -11,8 +11,18 @@
    ============================================================ */
 function resolveMeherImagePath(src) {
   const fallback = 'assets/images/products/pasapali-sambalpuri.jpg';
-  const path = src || fallback;
-  if (path.startsWith('assets/') && window.location.pathname.includes('/pages/')) {
+  const path = String(src || '').trim() || fallback;
+  const inPages = window.location.pathname.includes('/pages/');
+  if (/^(https?:)?\/\//i.test(path) || path.startsWith('data:') || path.startsWith('/')) {
+    return path;
+  }
+  if (path.startsWith('backend/')) {
+    return (inPages ? '../../' : '../') + path;
+  }
+  if (path.startsWith('uploads/')) {
+    return (inPages ? '../../backend/' : '../backend/') + path;
+  }
+  if (path.startsWith('assets/') && inPages) {
     return '../' + path;
   }
   return path;

@@ -15,7 +15,7 @@ class ProductController
     {
         $q          = $_GET;
         $page       = max(1, (int)($q['page']     ?? 1));
-        $perPage    = min(48, max(4, (int)($q['per_page'] ?? 12)));
+        $perPage    = min(100, max(4, (int)($q['per_page'] ?? 48)));
         $offset     = ($page - 1) * $perPage;
 
         $where  = ['p.is_active = 1'];
@@ -65,7 +65,7 @@ class ProductController
 
         // Sort
         $sortMap = [
-            'popular'    => 'p.sold_count DESC, p.is_bestseller DESC',
+            'popular'    => 'p.sold_count DESC, p.is_bestseller DESC, p.created_at DESC',
             'newest'     => 'p.created_at DESC',
             'price-asc'  => 'p.price ASC',
             'price-desc' => 'p.price DESC',
@@ -149,7 +149,7 @@ class ProductController
     public function newArrivals(array $params): void
     {
         $this->fetchList(
-            "p.is_new_arrival = 1 AND c.slug IN ('sambalpuri-sarees', 'dress-sets')",
+            "p.is_new_arrival = 1",
             [],
             8,
             'p.created_at DESC'

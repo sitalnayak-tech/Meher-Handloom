@@ -164,11 +164,21 @@ const MeherWishlist = {
   _resolveImage(src) {
     const fallback = 'assets/images/products/pasapali-sambalpuri.jpg';
     const inPages = window.location.pathname.includes('/pages/');
-    let path = src || fallback;
+    const path = String(src || '').trim() || fallback;
+    if (/^(https?:)?\/\//i.test(path) || path.startsWith('data:') || path.startsWith('/')) {
+      return path;
+    }
+    if (path.startsWith('backend/')) {
+      return (inPages ? '../../' : '../') + path;
+    }
+    if (path.startsWith('uploads/')) {
+      return (inPages ? '../../backend/' : '../backend/') + path;
+    }
     if (inPages && path.startsWith('assets/')) {
-      path = '../' + path;
-    } else if (!inPages && path.startsWith('../assets/')) {
-      path = path.slice(3);
+      return '../' + path;
+    }
+    if (!inPages && path.startsWith('../assets/')) {
+      return path.slice(3);
     }
     return path;
   },

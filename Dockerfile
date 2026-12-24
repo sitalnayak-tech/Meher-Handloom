@@ -15,9 +15,9 @@ RUN if [ ! -f /var/www/html/backend/config/config.php ] && [ -f /var/www/html/ba
         cp /var/www/html/backend/config/config.example.php /var/www/html/backend/config/config.php; \
     fi
 
-# Set permissions for uploads/logs
-RUN mkdir -p /var/www/html/backend/logs /var/www/html/backend/uploads/suggestions \
-    && chown -R www-data:www-data /var/www/html/backend/logs /var/www/html/backend/uploads
+# Set permissions for uploads/logs and product images
+RUN mkdir -p /var/www/html/backend/logs /var/www/html/backend/uploads/suggestions /var/www/html/backend/uploads/products /var/www/html/frontend/assets/images/products \
+    && chown -R www-data:www-data /var/www/html/backend/logs /var/www/html/backend/uploads /var/www/html/frontend/assets/images/products
 
 # Use Render's PORT environment variable
 CMD ["sh", "-c", "sed -i \"s/Listen 80/Listen ${PORT:-80}/g\" /etc/apache2/ports.conf && sed -i \"s/:80/:${PORT:-80}/g\" /etc/apache2/sites-available/000-default.conf && apache2-foreground"]
